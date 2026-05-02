@@ -98,19 +98,19 @@ section { padding: 5rem 0; position: relative; }
 .meta-panel { background: var(--bg3); border: 1px solid var(--border-l); padding: 1.5rem; }
 .meta-row { display: flex; padding: 0.5rem 0; border-bottom: 1px solid var(--border); align-items: baseline; gap: 0.8rem; }
 .meta-row:last-child { border-bottom: none; }
-.meta-k { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream-d); min-width: 85px; flex-shrink: 0; }
-.meta-v { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.06em; color: var(--tc); }
+.meta-k { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream-d); min-width: 85px; flex-shrink: 0; }
+.meta-v { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; color: var(--tc); }
 
 /* CREDITS */
 .cred-label { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--tc-d); margin-bottom: 0.9rem; }
 .cred-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); }
 .cred { background: var(--bg3); padding: 1rem 1.2rem; border-top: 2px solid var(--border-l); }
 .cred.feat { background: var(--bg4); border-top-color: var(--tc); }
-.cred-stamp { font-family: var(--mono); font-size: 0.48rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tc); margin-bottom: 0.4rem; }
-.cred-game { font-family: var(--disp); font-size: 1.25rem; letter-spacing: 0.04em; color: var(--cream); line-height: 1.1; margin-bottom: 0.2rem; }
+.cred-stamp { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tc); margin-bottom: 0.4rem; }
+.cred-game { font-family: var(--disp); font-size: 1.4rem; letter-spacing: 0.04em; color: var(--cream); line-height: 1.1; margin-bottom: 0.2rem; }
 .cred.feat .cred-game { color: var(--tc-b); }
-.cred-studio { font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.06em; color: var(--cream-d); line-height: 1.5; display: block; }
-.cred-eng { font-family: var(--mono); font-size: 0.5rem; letter-spacing: 0.06em; color: var(--tc-d); display: block; margin-top: 0.2rem; }
+.cred-studio { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; color: var(--cream-d); line-height: 1.5; display: block; }
+.cred-eng { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.06em; color: var(--tc-d); display: block; margin-top: 0.2rem; }
 
 /* IMAGE + CALLOUT SIDE-BY-SIDE */
 .img-annotated {
@@ -209,13 +209,15 @@ footer a:hover { color: var(--tc); }
   <a class="nav-id" href="#top">Jonathan Rebar</a>
   <ul>
     <li><a href="#about">Overview</a></li>
-    <li><a href="#s01">Menus</a></li>
+    <li><a href="#s01">Landing</a></li>
+    <li><a href="#s02">Campaign</a></li>
     <li><a href="#s03">HUD</a></li>
     <li><a href="#s04">Tooltips</a></li>
+    <li><a href="#s06">Options</a></li>
     <li><a href="#s05">Rebinding</a></li>
     <li><a href="#s07">Replay</a></li>
     <li><a href="#s08">Tooling</a></li>
-    <li><a class="nav-ext" href="index.html">Quest Portfolio →</a></li>
+    <li><a class="nav-ext" href="quest.html">Quest Portfolio →</a></li>
   </ul>
 </nav>
 
@@ -250,14 +252,14 @@ footer a:hover { color: var(--tc); }
     <div class="sec-label">Overview</div>
     <div class="about-grid">
       <div class="about-blurb reveal">
-        <p>Jonathan Rebar is a senior UI systems engineer with 15+ years of game industry experience. Credits include <strong>Avowed</strong>, <strong>The Outer Worlds</strong>, <strong>Stormgate</strong>, <strong>Bioshock Collection</strong>, <strong>Sunset Overdrive PC</strong>, and <strong>Borderlands 3</strong>.</p>
-        <p>The work shown here focuses on systems built for <strong>Stormgate</strong> (Frost Giant Studios, 2022–2024): various components within the in-game HUD, menu architecture, the tooltip view model, input remapping foundations, designer tooling, and the replay interface.</p>
+        <p>Jonathan Rebar is a senior UI systems engineer with 15+ years of game industry experience. Credits include Avowed, The Outer Worlds, Stormgate, Bioshock Collection, Sunset Overdrive PC, and Borderlands 3.</p>
+        <p>The work shown here focuses on systems built for Stormgate (Frost Giant Studios, 2022–2024): various components within the in-game HUD, menu architecture, the tooltip view model, input remapping foundations, designer tooling, and the replay interface.</p>
       </div>
       <div class="meta-panel reveal">
         <div class="meta-row"><span class="meta-k">Studio</span><span class="meta-v">Frost Giant Studios</span></div>
         <div class="meta-row"><span class="meta-k">Title</span><span class="meta-v">Stormgate (Early Access)</span></div>
         <div class="meta-row"><span class="meta-k">Engine</span><span class="meta-v">Unreal Engine 5</span></div>
-        <div class="meta-row"><span class="meta-k">Framework</span><span class="meta-v">CommonUI / UMG / Slate</span></div>
+        <div class="meta-row"><span class="meta-k">Framework</span><span class="meta-v">CommonUI / UMG / Slate / MVVM</span></div>
         <div class="meta-row"><span class="meta-k">Input</span><span class="meta-v">Enhanced Input</span></div>
         <div class="meta-row"><span class="meta-k">Architecture</span><span class="meta-v">MVVM</span></div>
         <div class="meta-row"><span class="meta-k">Period</span><span class="meta-v">2022–2024</span></div>
@@ -322,7 +324,6 @@ footer a:hover { color: var(--tc); }
 
     <div class="img-annotated reveal">
       <div class="img-side">
-        <div class="img-label">Frontend.png — Main Landing Screen</div>
         <img src="img/Frontend.png" alt="Stormgate main menu — labeled UI zones" loading="lazy">
       </div>
       <div class="callouts">
@@ -351,7 +352,7 @@ footer a:hover { color: var(--tc); }
           <div class="cb"></div>
           <div class="cc">
             <div class="cl">Live Content Panel</div>
-            <p>Three independent data sources: a <strong>web-hosted announcement string</strong> updatable in real time without a build; <strong>live weekly challenge data</strong> from a web service; and <strong>static content cards</strong> (patch-updatable) that launch external pages for roadmap, known issues, and onboarding.</p>
+            <p>Three independent data sources: a web-hosted announcement string updatable in real time without a build; live weekly challenge data from a web service; and static content cards (patch-updatable) that launch external pages for roadmap, known issues, and onboarding.</p>
           </div>
         </div>
       </div>
@@ -370,7 +371,6 @@ footer a:hover { color: var(--tc); }
 
     <div class="img-annotated reveal">
       <div class="img-side">
-        <div class="img-label">CampaignScreen.png — Mission Select</div>
         <img src="img/CampaignScreen.png" alt="Stormgate campaign screen — labeled UI zones" loading="lazy">
       </div>
       <div class="callouts">
@@ -385,7 +385,7 @@ footer a:hover { color: var(--tc); }
           <div class="cb"></div>
           <div class="cc">
             <div class="cl">Shared View Model</div>
-            <p>Mission list entries, the right-side detail panel, and the contextual actions below are all bound to a <strong>single view model</strong>. That VM carries config data for all three green-boxed areas simultaneously — the list button, the detail content (title, description, background image), and the action buttons. Designers configure one data object and the entire screen responds.</p>
+            <p>Mission list entries, the right-side detail panel, and the contextual actions below are all bound to a single view model. That VM carries config data for all three green-boxed areas simultaneously — the list button, the detail content (title, description, background image), and the action buttons. Designers configure one data object and the entire screen responds.</p>
           </div>
         </div>
         <div class="callout ct">
@@ -400,10 +400,9 @@ footer a:hover { color: var(--tc); }
 
     <div class="sub-block">
       <div class="sub-title">Mission Briefing Screen</div>
-      <p class="sub-intro">A discrete mission data object is referenced by the campaign screen and <strong>passed into the briefing screen on entry</strong> as a clean handoff. The briefing screen's view model binds to it on arrival — the two screens share no internal state.</p>
+      <p class="sub-intro">A discrete mission data object is referenced by the campaign screen and passed into the briefing screen on entry as a clean handoff. The briefing screen's view model binds to it on arrival — the two screens share no internal state.</p>
       <div class="img-annotated reveal">
         <div class="img-side">
-          <div class="img-label">MissionBriefing.png — Pre-Mission Briefing</div>
           <img src="img/MissionBriefing.png" alt="Stormgate mission briefing — labeled UI zones" loading="lazy">
         </div>
         <div class="callouts">
@@ -445,7 +444,6 @@ footer a:hover { color: var(--tc); }
 
     <div class="img-annotated reveal">
       <div class="img-side">
-        <div class="img-label">InGameUI.png — In-Game HUD, Campaign (tooltip open, structure selected)</div>
         <img src="img/InGameUI.png" alt="Stormgate in-game HUD — labeled UI zones" loading="lazy">
       </div>
       <div class="callouts">
@@ -460,7 +458,7 @@ footer a:hover { color: var(--tc); }
           <div class="cb"></div>
           <div class="cc">
             <div class="cl">Command Bar</div>
-            <p>The primary in-game control surface: a <strong>resource header</strong> (game clock, primary and secondary resources, supply); <strong>macro buttons (Q–T)</strong> that fire at the nearest appropriate building without requiring a direct selection; and a <strong>context-sensitive command grid</strong> (two rows of five) that reconfigures entirely on selection change. The grid architecture supports per-faction, per-structure, and per-unit remapping.</p>
+            <p>The primary in-game control surface: a resource header (game clock, primary and secondary resources, supply); macro buttons (Q–T) that fire at the nearest appropriate building without requiring a direct selection; and a context-sensitive command grid (two rows of five) that reconfigures entirely on selection change. The grid architecture supports per-faction, per-structure, and per-unit remapping.</p>
           </div>
         </div>
         <div class="callout cp">
@@ -484,7 +482,6 @@ footer a:hover { color: var(--tc); }
       <div class="sub-title">Unit Info Panel &amp; Multi-Select</div>
       <div class="img-annotated reveal">
         <div class="img-side">
-          <div class="img-label">InGame2.png — In-Game HUD, clean view (unit selected)</div>
           <img src="img/InGame2.png" alt="Stormgate in-game HUD clean view — labeled UI zones" loading="lazy">
         </div>
         <div class="callouts">
@@ -499,7 +496,7 @@ footer a:hover { color: var(--tc); }
             <div class="cb"></div>
             <div class="cc">
               <div class="cl">Unit Info Panel</div>
-              <p>Adapts its layout to selection state. <strong>Single unit:</strong> attack and armor values, type specifiers (Mechanical, Light, etc.), and up to three upgrade or ability slots. <strong>Multi-unit:</strong> groups selected units by type with a portrait per group; health and energy bars render per group in real time. Changing focus within the panel updates the command card to show that group's abilities.</p>
+              <p>Adapts its layout to selection state. Single unit: attack and armor values, type specifiers (Mechanical, Light, etc.), and up to three upgrade or ability slots. Multi-unit: groups selected units by type with a portrait per group; health and energy bars render per group in real time. Changing focus within the panel updates the command card to show that group's abilities.</p>
             </div>
           </div>
           <div class="callout ct">
@@ -518,7 +515,6 @@ footer a:hover { color: var(--tc); }
       <p class="sub-intro">The group selection panel links in-world selection state to three synchronized UI areas. Switching focus between unit groups updates all three simultaneously — no duplicate bindings, no per-group wiring.</p>
       <div class="img-annotated reveal">
         <div class="img-side">
-          <div class="img-label">InGameGroupSelect.png — Multi-unit group selection active</div>
           <img src="img/InGameGroupSelect.png" alt="Stormgate group selection — labeled UI zones" loading="lazy">
         </div>
         <div class="callouts">
@@ -556,11 +552,10 @@ footer a:hover { color: var(--tc); }
   <div class="container">
     <div class="sec-label">System 04 / 08</div>
     <div class="sec-title">Tooltip System</div>
-    <p class="sec-intro">Every tooltip in the game — unit, structure, upgrade, weapon, armor, active ability — is driven by a <strong>single view model</strong> bound to the currently hovered or selected entity. The same VM handles all tooltip types; the data object it binds to determines which optional fields appear and which calculations run.</p>
+    <p class="sec-intro">Every tooltip in the game — unit, structure, upgrade, weapon, armor, active ability — is driven by a single view model bound to the currently hovered or selected entity. The same VM handles all tooltip types; the data object it binds to determines which optional fields appear and which calculations run.</p>
 
     <div class="img-annotated reveal">
       <div class="img-side">
-        <div class="img-label">ToltipsAndBars.png — Tooltip anatomy (Infernal faction)</div>
         <img src="img/ToltipsAndBars.png" alt="Stormgate tooltip anatomy — labeled UI zones" loading="lazy">
       </div>
       <div class="callouts">
@@ -575,14 +570,14 @@ footer a:hover { color: var(--tc); }
           <div class="cb"></div>
           <div class="cc">
             <div class="cl">Ability Name + Hotkey</div>
-            <p>The hotkey pulls directly from <strong>Enhanced Input</strong> by referencing the ability's gameplay tag, which is stored in the unit's archetype data. If the player changes their binding, the tooltip reflects it immediately — always reading live input state, never a static value.</p>
+            <p>The hotkey pulls directly from Enhanced Input by referencing the ability's gameplay tag, which is stored in the unit's archetype data. If the player changes their binding, the tooltip reflects it immediately — always reading live input state, never a static value.</p>
           </div>
         </div>
         <div class="callout cg">
           <div class="cb"></div>
           <div class="cc">
             <div class="cl">Description + Requirements</div>
-            <p>Rendered through a <strong>custom rich text parsing system</strong> supporting real-time calculations. Upgrade data is fetched by object path from unit data and applied mathematically to reflect current ability state as upgrades are built. Missing requirements (structures not yet constructed) are flagged inline.</p>
+            <p>Rendered through a custom rich text parsing system supporting real-time calculations. Upgrade data is fetched by object path from unit data and applied mathematically to reflect current ability state as upgrades are built. Missing requirements (structures not yet constructed) are flagged inline.</p>
           </div>
         </div>
         <div class="callout ct">
@@ -602,7 +597,7 @@ footer a:hover { color: var(--tc); }
         <div class="tg-item">
           <img src="img/TooltipUnit.png" alt="Stormgate unit tooltip" loading="lazy">
           <div class="tg-title">Unit Tooltip</div>
-          <p class="tg-desc">Tiered attribute system — Attack Power, Durability, Speed as qualitative tiers with numeric value in parentheses. Combat tags and faction identifiers are <strong>colored by gameplay tag assignment</strong>, not hardcoded. Optional fields (requirements, train time, multi-resource cost) appear only when the unit's data specifies them.</p>
+          <p class="tg-desc">Tiered attribute system — Attack Power, Durability, Speed as qualitative tiers with numeric value in parentheses. Combat tags and faction identifiers are colored by gameplay tag assignment, not hardcoded. Optional fields (requirements, train time, multi-resource cost) appear only when the unit's data specifies them.</p>
         </div>
         <div class="tg-item">
           <img src="img/TooltipBase2.png" alt="Stormgate upgrade tooltip — base state" loading="lazy">
@@ -612,12 +607,12 @@ footer a:hover { color: var(--tc); }
         <div class="tg-item">
           <img src="img/TooltipModified.png" alt="Stormgate upgrade tooltip — post-upgrade" loading="lazy">
           <div class="tg-title">Upgrade — Post-Upgrade</div>
-          <p class="tg-desc">After the upgrade is applied, the affected value <strong>recalculates at display time</strong> and renders in a distinct color. The parser fetches upgrade data by object path, applies the mathematical operation against the base value, and renders the result inline — no static override, no per-upgrade authoring.</p>
+          <p class="tg-desc">After the upgrade is applied, the affected value recalculates at display time and renders in a distinct color. The parser fetches upgrade data by object path, applies the mathematical operation against the base value, and renders the result inline — no static override, no per-upgrade authoring.</p>
         </div>
         <div class="tg-item">
           <img src="img/TooltipLongRequirements.png" alt="Stormgate research tooltip" loading="lazy">
           <div class="tg-title">Research Tooltip</div>
-          <p class="tg-desc">Entity reference coloring: unit type names in the description are colored by their faction or type gameplay tag. The requirements list scales to accommodate multiple entries; unmet requirements render in red. <strong>Chained prerequisites</strong> are supported — a requirement can reference another research object, not just structures.</p>
+          <p class="tg-desc">Entity reference coloring: unit type names in the description are colored by their faction or type gameplay tag. The requirements list scales to accommodate multiple entries; unmet requirements render in red. Chained prerequisites are supported — a requirement can reference another research object, not just structures.</p>
         </div>
         <div class="tg-item">
           <img src="img/TooltipOptionals.png" alt="Stormgate active ability tooltip" loading="lazy">
@@ -627,7 +622,7 @@ footer a:hover { color: var(--tc); }
         <div class="tg-item">
           <img src="img/TooltipStructure.png" alt="Stormgate structure tooltip" loading="lazy">
           <div class="tg-title">Structure Tooltip</div>
-          <p class="tg-desc">Structure-specific fields surface here that don't appear on unit or ability tooltips: Morph Time, Produced Power (contributes to the power grid), and a <strong>Cannot Attack</strong> flag as a colored tag. Same view model, different data type, different optional field set.</p>
+          <p class="tg-desc">Structure-specific fields surface here that don't appear on unit or ability tooltips: Morph Time, Produced Power (contributes to the power grid), and a Cannot Attack flag as a colored tag. Same view model, different data type, different optional field set.</p>
         </div>
       </div>
     </div>
@@ -641,11 +636,10 @@ footer a:hover { color: var(--tc); }
   <div class="container">
     <div class="sec-label">System 05 / 08</div>
     <div class="sec-title">Input Remapping</div>
-    <p class="sec-intro">The remapping system supports two binding strategies: <strong>Grid mode</strong> for positional bindings that apply universally across all unit types, and <strong>By Command mode</strong> for granular per-faction, per-structure, per-unit customization. The data architecture and remapping structure were designed and implemented; the player-facing UI was scoped but cut when the studio went through layoffs.</p>
+    <p class="sec-intro">The remapping system supports two binding strategies: Grid mode for positional bindings that apply universally across all unit types, and By Command mode for granular per-faction, per-structure, per-unit customization. The data architecture and remapping structure were designed and implemented; the player-facing UI was scoped but cut when the studio went through layoffs.</p>
 
     <div class="img-annotated reveal">
       <div class="img-side">
-        <div class="img-label">HotkeyBinding.png — Grid Mode</div>
         <img src="img/HotkeyBinding.png" alt="Stormgate hotkey binding — Grid mode" loading="lazy">
       </div>
       <div class="callouts">
@@ -664,7 +658,6 @@ footer a:hover { color: var(--tc); }
       <p class="sub-intro">By Command mode exposes the full remapping hierarchy: per-faction, per-structure type, and per-unit type. A selected slot in any command card drives the binding assignment row at the bottom, which knows exactly which card and position was selected.</p>
       <div class="img-annotated reveal">
         <div class="img-side">
-          <div class="img-label">hotkeybindingability2.png — By Command Mode</div>
           <img src="img/hotkeybindingability2.png" alt="Stormgate hotkey binding — By Command mode" loading="lazy">
         </div>
         <div class="callouts">
@@ -686,7 +679,7 @@ footer a:hover { color: var(--tc); }
             <div class="cb"></div>
             <div class="cc">
               <div class="cl">Active Binding Assignment</div>
-              <p>The bottom row shows the selected slot's binding (Build Sentry Post), its primary key, and the <strong>ASSIGN ALL</strong> option. ASSIGN ALL propagates the binding to the same grid position across all command cards in the selected faction — a fast way to establish a consistent key for that slot before making individual overrides.</p>
+              <p>The bottom row shows the selected slot's binding (Build Sentry Post), its primary key, and the ASSIGN ALL option. ASSIGN ALL propagates the binding to the same grid position across all command cards in the selected faction — a fast way to establish a consistent key for that slot before making individual overrides.</p>
             </div>
           </div>
         </div>
@@ -706,7 +699,6 @@ footer a:hover { color: var(--tc); }
 
     <div class="img-annotated reveal">
       <div class="img-side">
-        <div class="img-label">Settings.png — Video Options</div>
         <img src="img/Settings.png" alt="Stormgate settings screen — labeled UI zones" loading="lazy">
       </div>
       <div class="callouts">
@@ -754,7 +746,6 @@ footer a:hover { color: var(--tc); }
 
     <div class="img-annotated reveal">
       <div class="img-side">
-        <div class="img-label">Replay.png — Standard View</div>
         <img src="img/Replay.png" alt="Stormgate replay widget — standard" loading="lazy">
       </div>
       <div class="callouts">
@@ -793,7 +784,7 @@ footer a:hover { color: var(--tc); }
       <div class="replay-state">
         <img src="img/replayExpanded.png" alt="Stormgate replay widget — expanded" loading="lazy">
         <div class="state-label">Expanded — Timeline Scrubber</div>
-        <p class="state-note">The expanded state adds a timeline scrubber below the time display, showing current position against total replay length. <strong>Draggable</strong> to jump to any point in the replay without playing through to it.</p>
+        <p class="state-note">The expanded state adds a timeline scrubber below the time display, showing current position against total replay length. Draggable to jump to any point in the replay without playing through to it.</p>
       </div>
       <div class="replay-state">
         <img src="img/replayCollapsed.png" alt="Stormgate replay widget — collapsed" loading="lazy">
@@ -807,7 +798,6 @@ footer a:hover { color: var(--tc); }
       <p class="sub-intro">The replay browser reads header data embedded in each replay file — no separate database lookup required. The listing component is the same one used for custom lobbies and matchmaking, configured for a file system data source.</p>
       <div class="img-annotated reveal">
         <div class="img-side">
-          <div class="img-label">ReplayMenu.png — Replay Browser</div>
           <img src="img/ReplayMenu.png" alt="Stormgate replay browser — labeled UI zones" loading="lazy">
         </div>
         <div class="callouts">
@@ -822,7 +812,7 @@ footer a:hover { color: var(--tc); }
             <div class="cb"></div>
             <div class="cc">
               <div class="cl">Details Panel</div>
-              <p>Populates from the selected replay file's embedded header data alongside file system metadata — match title, date, duration, team and player results. <strong>No separate database lookup</strong> required; the file carries its own display information.</p>
+              <p>Populates from the selected replay file's embedded header data alongside file system metadata — match title, date, duration, team and player results. No separate database lookup required; the file carries its own display information.</p>
             </div>
           </div>
           <div class="callout ct">
@@ -845,11 +835,10 @@ footer a:hover { color: var(--tc); }
   <div class="container">
     <div class="sec-label">System 08 / 08</div>
     <div class="sec-title">Localization Tooling</div>
-    <p class="sec-intro">A custom string authoring workflow built directly into Unreal's data asset editor. Designers author localized strings, manage Perforce checkout, and edit CSV files without leaving the editor — and the <strong>deref</strong> system embedded in string markup resolves live unit data values at display time, eliminating manually maintained numeric values in tooltip text.</p>
+    <p class="sec-intro">A custom string authoring workflow built directly into Unreal's data asset editor. Designers author localized strings, manage Perforce checkout, and edit CSV files without leaving the editor — and the deref system embedded in string markup resolves live unit data values at display time, eliminating manually maintained numeric values in tooltip text.</p>
 
     <div class="img-annotated reveal">
       <div class="img-side">
-        <div class="img-label">EditorWithString.png — Ability Data Asset with String Field</div>
         <img src="img/EditorWithString.png" alt="Stormgate editor localization field — labeled UI zones" loading="lazy">
       </div>
       <div class="callouts">
@@ -857,7 +846,7 @@ footer a:hover { color: var(--tc); }
           <div class="cb"></div>
           <div class="cc">
             <div class="cl">Localized String Field</div>
-            <p>A custom string field widget built for data assets that surfaces the full localization workflow without leaving the editor. Displays the bound string and namespace, provides buttons to copy the string ID or default line for direct CSV entry, includes a <strong>Perforce checkout + VS Code opener</strong> for the relevant CSV file, and an Add/Edit button that launches the string editor dialog.</p>
+            <p>A custom string field widget built for data assets that surfaces the full localization workflow without leaving the editor. Displays the bound string and namespace, provides buttons to copy the string ID or default line for direct CSV entry, includes a Perforce checkout + VS Code opener for the relevant CSV file, and an Add/Edit button that launches the string editor dialog.</p>
           </div>
         </div>
         <div class="callout cg">
@@ -874,7 +863,6 @@ footer a:hover { color: var(--tc); }
       <div class="sub-title">String Field Widget — Valid State</div>
       <div class="img-annotated reveal">
         <div class="img-side">
-          <div class="img-label">StringSelector.png — String Field with Valid String Selected</div>
           <img src="img/StringSelector.png" alt="Stormgate string selector — labeled UI zones" loading="lazy">
         </div>
         <div class="callouts">
@@ -912,10 +900,9 @@ footer a:hover { color: var(--tc); }
 
     <div class="sub-block">
       <div class="sub-title">String Editor Dialog</div>
-      <p class="sub-intro">The string editor is where localized text is authored — including <strong>deref tags</strong> that resolve live unit data at display time. A deref in a tooltip description always reflects the current value from the unit's archetype, so tooltip text never goes stale when archetype data changes.</p>
+      <p class="sub-intro">The string editor is where localized text is authored — including deref tags that resolve live unit data at display time. A deref in a tooltip description always reflects the current value from the unit's archetype, so tooltip text never goes stale when archetype data changes.</p>
       <div class="img-annotated reveal">
         <div class="img-side">
-          <div class="img-label">StringEditor.png — Add/Edit String Dialog</div>
           <img src="img/StringEditor.png" alt="Stormgate string editor dialog — labeled UI zones" loading="lazy">
         </div>
         <div class="callouts">
@@ -956,7 +943,7 @@ footer a:hover { color: var(--tc); }
 <footer>
   <div class="footer-links">
     <a href="#top">Back to Top</a>
-    <a href="index.html">Quest Design Portfolio</a>
+    <a href="quest.html">Quest Design Portfolio</a>
     <a href="mailto:chorusboy@gmail.com">chorusboy@gmail.com</a>
     <a href="https://linkedin.com/in/jonathanrebar/">LinkedIn</a>
   </div>

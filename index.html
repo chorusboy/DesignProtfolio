@@ -3,1422 +3,204 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Children of the Rim &mdash; Quest Design Portfolio</title>
+<title>Jonathan Rebar — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bg:     #050810; --bg2: #090c18; --bg3: #0e1122; --bg4: #131728;
-  --gold:   #c8a43a; --gold-b: #e8c864; --gold-d: #5c4a18;
-  --cream:  #e0d4bc; --cream-d: #9a8e78;
-  --red:    #8c1c10; --red-b: #c42a18;
-  --border: #1c2036; --border-l: #2a2e44;
-  --mono:   'Share Tech Mono', monospace;
-  --serif:  'Crimson Pro', Georgia, serif;
-  --disp:   'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
-  --purple: #7b2d8b; --blue-l: #5dade2; --blk-d: #8a1f1f;
+  --bg: #050810; --bg2: #080c18; --bg3: #0c1020;
+  --tc:   #00b8c8; --tc-b:  #00d8ec; --tc-d:  #003840;
+  --gold: #c8a43a; --gold-b:#e8c864; --gold-d:#3a2c0a;
+  --cream:#e8e0cc; --cream-d:#b0a898;
+  --border:#181d32; --border-l:#24293e;
+  --mono:'Share Tech Mono', monospace;
+  --serif:'Crimson Pro', Georgia, serif;
+  --disp:'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
 }
 html { scroll-behavior: smooth; }
-body { font-family: var(--serif); background: var(--bg); color: var(--cream); font-size: 18px; line-height: 1.7; overflow-x: hidden; }
-
+body {
+  font-family: var(--serif);
+  background: var(--bg);
+  color: var(--cream);
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
 body::after {
   content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.038;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 400px 400px;
 }
 
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 3rem; height: 52px;
-  background: rgba(5,8,16,0.92); backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+/* HEADER */
+header {
+  padding: 4.5rem 4rem 2.5rem;
+  position: relative;
 }
-.nav-id { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; }
-nav ul { list-style: none; display: flex; gap: 2.2rem; }
-nav a { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-d); text-decoration: none; transition: color 0.2s; }
-nav a:hover { color: var(--gold); }
-.nav-ext { color: var(--gold-d) !important; }
-.nav-ext:hover { color: var(--gold) !important; }
+header::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--tc) 0%, var(--gold) 100%);
+}
+.ident {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-d);
+  margin-bottom: 0.6rem;
+}
+h1 {
+  font-family: var(--disp);
+  font-size: clamp(3.2rem, 6vw, 5.2rem);
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.tagline {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--cream-d);
+  font-style: italic;
+  max-width: 560px;
+}
 
-.hero {
-  min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
-  padding: 8rem 3rem 5rem; position: relative; overflow: hidden;
+/* CARDS */
+.cards {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 2rem 4rem 4rem;
+  align-items: stretch;
+}
+@media (max-width: 800px) {
+  .cards { grid-template-columns: 1fr; padding: 1.5rem 2rem 3rem; }
+  header { padding: 3.5rem 2rem 2rem; }
+}
+
+.card {
+  padding: 2.5rem 2.8rem;
+  border: 1px solid var(--border-l);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  position: relative;
+  transition: border-color 0.25s, background 0.25s;
   background: var(--bg);
 }
-.hero::before {
-  content: ''; position: absolute; top: -20%; left: -10%; width: 65%; height: 90%;
-  background: radial-gradient(ellipse, rgba(200,164,58,0.06) 0%, transparent 70%);
-  pointer-events: none;
+.card:first-child {
+  border-right: none;
 }
-.hero::after {
-  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 160px;
-  background: linear-gradient(0deg, var(--bg) 0%, transparent 100%); pointer-events: none;
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  opacity: 0.7;
+  transition: opacity 0.25s;
 }
-.hero .scan {
-  position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.08) 3px, rgba(0,0,0,0.08) 4px);
+.card:hover::before { opacity: 1; }
+.card:hover { background: var(--bg2); }
+
+.card-ui::before   { background: var(--tc); }
+.card-quest::before { background: var(--gold); }
+
+.card-label {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.1rem;
 }
-.eyebrow { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; margin-bottom: 1.4rem; display: flex; align-items: center; gap: 1.2rem; }
-.eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
-.hero-title { font-family: var(--disp); line-height: 0.92; letter-spacing: 0.01em; margin-bottom: 0.5rem; }
-.hero-title .ep { font-size: clamp(1rem, 2.5vw, 1.8rem); color: var(--cream-d); display: block; }
-.hero-title .main { font-size: clamp(4.5rem, 13vw, 11rem); color: var(--cream); display: block; text-shadow: 0 0 80px rgba(200,164,58,0.1); }
-.hero-title .sub-title { font-size: clamp(2rem, 5vw, 4.5rem); color: var(--gold); display: block; letter-spacing: 0.04em; }
-.hero-sub { font-family: var(--serif); font-size: 1.1rem; font-style: italic; color: var(--cream-d); max-width: 560px; margin: 1.5rem 0 3rem; font-weight: 300; line-height: 1.72; }
+.card-ui    .card-label { color: var(--tc); }
+.card-quest .card-label { color: var(--gold); }
 
-.stats-row { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--border-l); width: fit-content; max-width: 100%; }
-.stat { padding: 1rem 2rem; border-right: 1px solid var(--border-l); min-width: 120px; }
-.stat:last-child { border-right: none; }
-.stat .val { font-family: var(--disp); font-size: 2.6rem; color: var(--gold); line-height: 1; display: block; }
-.stat .lbl { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream-d); display: block; margin-top: 0.2rem; }
-
-section { padding: 7rem 0; position: relative; }
-.container { max-width: 1080px; margin: 0 auto; padding: 0 3rem; }
-
-.sec-label { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.22em; color: var(--gold-d); text-transform: uppercase; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.8rem; }
-.sec-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--gold-d); }
-.sec-title { font-family: var(--disp); font-size: clamp(2.8rem, 6vw, 5rem); color: var(--cream); line-height: 0.95; letter-spacing: 0.02em; margin-bottom: 2.5rem; }
-
-.divider { display: flex; align-items: center; gap: 1.5rem; padding: 0 3rem; max-width: 1080px; margin: 0 auto; }
-.divider::before { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--border-l)); }
-.divider::after  { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border-l), transparent); }
-.divider span { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.2em; color: var(--border-l); white-space: nowrap; padding: 0 0.5rem; }
-
-/* BRIEF */
-#brief { background: var(--bg); }
-.brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); margin-top: 2rem; }
-.brief-cell { padding: 2rem 2.2rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.brief-cell:nth-child(2n) { border-right: none; }
-.brief-cell:nth-last-child(-n+2) { border-bottom: none; }
-.brief-cell h3 { font-family: var(--disp); font-size: 1.5rem; letter-spacing: 0.05em; color: var(--gold); margin-bottom: 0.5rem; }
-.brief-cell p { font-size: 0.95rem; color: var(--cream-d); line-height: 1.7; }
-.brief-cell p strong { color: var(--cream); font-weight: 500; }
-.brief-full { grid-column: span 2; border-right: none !important; }
-
-/* SKILL CHECK COMPONENT */
-.check-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 0.4rem; }
-.check { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.62rem; padding: 0.2rem 0.7rem 0.2rem 0.5rem; background: var(--bg3); border: 1px solid var(--border-l); white-space: nowrap; }
-.check-skill { color: var(--cream); letter-spacing: 0.05em; text-transform: uppercase; }
-.check-diff { display: flex; gap: 2px; align-items: center; }
-.check-diff span { display: inline-block; width: 8px; height: 8px; border-radius: 1px; }
-.dd { background: #7b2d8b; }
-.check-mod { font-size: 0.56rem; letter-spacing: 0.06em; }
-.mod-boost { color: var(--blue-l); }
-.mod-set { color: #e74c3c; }
-
-/* ENCOUNTER BLOCKS */
-#encounters { background: var(--bg2); }
-.enc-block { background: var(--bg); border: 1px solid var(--border); margin-bottom: 2.5rem; }
-.enc-block:last-child { margin-bottom: 0; }
-.enc-head { padding: 1.2rem 1.6rem; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-.enc-title { font-family: var(--disp); font-size: 1.8rem; letter-spacing: 0.04em; color: var(--cream); }
-.enc-body { padding: 1.6rem; }
-.enc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; margin-top: 0.6rem; }
-.enc-col h4 { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-d); margin-bottom: 0.7rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
-.enc-col p, .enc-body > p { font-size: 0.91rem; color: var(--cream-d); line-height: 1.72; }
-.enc-col p + p { margin-top: 0.5rem; }
-.enc-col p strong, .enc-body > p strong { color: var(--cream); font-weight: 500; }
-
-/* CHASE STAGES */
-.chase-stages { margin-top: 1.2rem; display: flex; flex-direction: column; gap: 0; }
-.stage { display: flex; gap: 0; }
-.stage-gutter { display: flex; flex-direction: column; align-items: center; min-width: 3rem; }
-.stage-num { font-family: var(--disp); font-size: 1.6rem; color: var(--border-l); line-height: 1.1; }
-.stage-line { flex: 1; width: 1px; background: var(--border); margin-top: 4px; min-height: 1.5rem; }
-.stage:last-child .stage-line { background: transparent; }
-.stage-body { flex: 1; padding: 0 0 1.4rem 1.2rem; }
-.stage-loc { font-family: var(--disp); font-size: 1.1rem; letter-spacing: 0.04em; color: var(--cream); margin-bottom: 0.2rem; }
-.stage-desc { font-size: 0.87rem; color: var(--cream-d); line-height: 1.65; }
-
-/* RESOLUTION PATHS */
-.paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); margin-top: 1.2rem; }
-.path-card { background: var(--bg2); padding: 1.2rem; border-top: 2px solid var(--border-l); }
-.path-card.path-a { border-top-color: #4a90a4; }
-.path-card.path-b { border-top-color: var(--red-b); }
-.path-card.path-c { border-top-color: var(--gold-d); }
-.path-name { font-family: var(--disp); font-size: 1.15rem; letter-spacing: 0.06em; color: var(--cream); margin-bottom: 0.5rem; }
-.path-card.path-a .path-name { color: #4a90a4; }
-.path-card.path-b .path-name { color: #c84040; }
-.path-card.path-c .path-name { color: var(--gold); }
-.path-desc { font-size: 0.85rem; color: var(--cream-d); line-height: 1.65; }
-.path-desc strong { color: var(--cream); font-weight: 500; }
-
-/* FORCE COMPOSITION */
-.force-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.8rem 0 0.4rem; }
-.force-unit { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em; padding: 0.2rem 0.7rem; border: 1px solid; }
-.fu-minion { border-color: rgba(140,28,16,0.5); color: #e87060; background: rgba(140,28,16,0.1); }
-.fu-rival  { border-color: rgba(200,164,58,0.4); color: var(--gold); background: rgba(200,164,58,0.06); }
-.fu-nemesis { border-color: rgba(123,45,139,0.5); color: #af7ac5; background: rgba(123,45,139,0.1); }
-
-/* INFORMATION ARCHITECTURE */
-#information { background: var(--bg); }
-.info-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 1rem; }
-.info-col h3 { font-family: var(--disp); font-size: 1.8rem; letter-spacing: 0.04em; color: var(--cream); margin-bottom: 0.3rem; }
-.info-col .sub-head { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-d); margin-bottom: 1.2rem; display: block; }
-
-/* WITNESS GRID */
-.witness-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
-.witness { background: var(--bg2); padding: 1rem; }
-.witness h5 { font-family: var(--disp); font-size: 1.05rem; letter-spacing: 0.04em; color: var(--cream); margin-bottom: 0.1rem; }
-.witness .w-role { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-d); display: block; margin-bottom: 0.5rem; }
-.witness p { font-size: 0.82rem; color: var(--cream-d); line-height: 1.6; margin-bottom: 0.4rem; }
-
-/* VARA TIERS */
-.tier-stack { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
-.tier { display: flex; background: var(--bg2); }
-.tier-price { min-width: 90px; padding: 1rem 0.8rem; border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
-.tier-price .amount { font-family: var(--disp); font-size: 1.6rem; color: var(--gold); line-height: 1; }
-.tier-price .unit { font-family: var(--mono); font-size: 0.5rem; letter-spacing: 0.1em; color: var(--gold-d); text-transform: uppercase; }
-.tier-body { flex: 1; padding: 0.8rem 1rem; }
-.tier-body p { font-size: 0.85rem; color: var(--cream-d); line-height: 1.6; }
-.tier-body p strong { color: var(--cream); font-weight: 500; }
-.tier-tag { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream-d); margin-bottom: 0.3rem; display: block; }
-
-/* QUEST TRACKER */
-#tracker { background: var(--bg2); }
-.tracker-note { font-size: 0.88rem; font-style: italic; color: var(--cream-d); max-width: 640px; margin-bottom: 2rem; }
-.tracker-note strong { color: var(--cream); font-weight: 500; font-style: normal; }
-.obj-group { margin-bottom: 1.5rem; }
-.obj { display: flex; gap: 0.8rem; padding: 0.7rem 1rem; background: var(--bg); border: 1px solid var(--border-l); align-items: flex-start; }
-.obj-icon { font-family: var(--mono); font-size: 0.65rem; color: var(--gold-d); min-width: 1.2rem; padding-top: 0.15rem; flex-shrink: 0; }
-.obj-text { font-size: 0.9rem; color: var(--cream-d); line-height: 1.6; }
-.obj-text strong { color: var(--cream); font-weight: 500; }
-.sub-objs { padding-left: 1.5rem; }
-.sub-obj { display: flex; gap: 0.6rem; padding: 0.45rem 0.8rem 0.45rem 1rem; background: var(--bg2); border: 1px solid var(--border); border-top: none; align-items: flex-start; }
-.sub-obj .obj-icon { color: var(--border-l); font-size: 0.58rem; }
-.sub-obj .obj-text { font-size: 0.83rem; color: var(--cream-d); opacity: 0.85; }
-.obj-text em { font-style: normal; font-size: 0.78em; color: var(--gold-d); letter-spacing: 0.02em; }
-
-/* NPC CARDS */
-#personnel { background: var(--bg); }
-.personnel-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 2rem; }
-.pcard { background: var(--bg2); border: 1px solid var(--border); border-top: 2px solid var(--gold-d); padding: 2rem; transition: border-top-color 0.3s, transform 0.3s; }
-.pcard:hover { border-top-color: var(--gold); transform: translateY(-3px); }
-.pcard .stamp { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.2em; color: var(--gold-d); text-transform: uppercase; margin-bottom: 0.8rem; }
-.pcard h3 { font-family: var(--disp); font-size: 2.4rem; letter-spacing: 0.04em; color: var(--cream); line-height: 1; margin-bottom: 0.25rem; }
-.pcard .role { font-family: var(--serif); font-size: 0.9rem; font-style: italic; color: var(--gold); font-weight: 300; margin-bottom: 1.2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
-.pcard p { font-size: 0.92rem; color: var(--cream-d); line-height: 1.72; }
-.pcard p strong { color: var(--cream); font-weight: 500; }
-.stat-block { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
-.sb-label { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-d); margin-bottom: 0.5rem; }
-.sb-skills { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
-.sk { font-family: var(--mono); font-size: 0.6rem; padding: 0.15rem 0.5rem; background: var(--bg3); border: 1px solid var(--border-l); color: var(--cream-d); display: inline-flex; gap: 0.4rem; }
-.sk .sv { color: var(--gold); font-weight: 600; }
-.sb-talents { font-family: var(--mono); font-size: 0.62rem; color: var(--cream-d); line-height: 1.8; }
-.sb-talents strong { color: var(--gold); font-weight: normal; }
-
-/* PARTY */
-#party { background: var(--bg2); }
-.party-intro { font-size: 0.95rem; color: var(--cream-d); max-width: 680px; margin-bottom: 2rem; line-height: 1.72; }
-.party-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
-.party-cell { background: var(--bg); padding: 1.4rem; }
-.party-cell h4 { font-family: var(--disp); font-size: 1.3rem; letter-spacing: 0.04em; color: var(--cream); margin-bottom: 0.2rem; }
-.party-cell .role { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-d); margin-bottom: 0.6rem; display: block; }
-.party-cell p { font-size: 0.87rem; color: var(--cream-d); line-height: 1.6; }
-
-/* TECHNICAL */
-#technical { background: var(--bg); }
-.tech-table { width: 100%; border-collapse: collapse; margin-top: 2rem; font-size: 0.92rem; }
-.tech-table th { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-d); text-align: left; padding: 0.8rem 1.2rem; border-bottom: 1px solid var(--border-l); }
-.tech-table td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--cream-d); line-height: 1.65; }
-.tech-table td:first-child { color: var(--cream); font-weight: 500; white-space: nowrap; width: 200px; }
-.tech-table tr:last-child td { border-bottom: none; }
-.tech-table tr:hover td { background: var(--bg3); }
-
-footer { background: var(--bg); border-top: 1px solid var(--border); padding: 3rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-.footer-l { font-family: var(--disp); font-size: 1.5rem; letter-spacing: 0.06em; color: var(--gold-d); }
-.footer-r { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--border-l); text-align: right; line-height: 2; }
-
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-.d1 { transition-delay: 0.08s; } .d2 { transition-delay: 0.16s; } .d3 { transition-delay: 0.24s; } .d4 { transition-delay: 0.32s; } .d5 { transition-delay: 0.40s; }
-
-/* TAGS */
-.tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-.tag { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 1px; }
-.t-s { background: rgba(46,134,222,0.15); color: #5dade2; border: 1px solid rgba(46,134,222,0.25); }
-.t-c { background: rgba(230,126,34,0.15); color: #e67e22; border: 1px solid rgba(230,126,34,0.25); }
-.t-i { background: rgba(26,188,156,0.12); color: #48c9b0; border: 1px solid rgba(26,188,156,0.22); }
-.t-f { background: rgba(155,89,182,0.15); color: #af7ac5; border: 1px solid rgba(155,89,182,0.25); }
-.t-x { background: rgba(200,164,58,0.12); color: var(--gold); border: 1px solid rgba(200,164,58,0.22); }
-.t-v { background: rgba(231,76,60,0.15); color: #e74c3c; border: 1px solid rgba(231,76,60,0.25); }
-.t-b { background: rgba(140,28,16,0.25); color: #e87060; border: 1px solid rgba(140,28,16,0.4); }
-
-/* MAPS */
-#maps { background: var(--bg2); }
-.maps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2rem; }
-.map-card { background: var(--bg); border: 1px solid var(--border); overflow: hidden; position: relative; }
-.map-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(5,8,16,0.88) 100%); pointer-events: none; }
-.map-card img { width: 100%; height: 200px; object-fit: cover; display: block; filter: brightness(0.7) sepia(0.2); transition: filter 0.4s; }
-.map-card:hover img { filter: brightness(0.9) sepia(0.1); }
-.map-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 1rem; z-index: 1; }
-.map-label strong { font-family: var(--disp); font-size: 1.1rem; letter-spacing: 0.05em; color: var(--cream); display: block; }
-.map-label span { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.1em; color: var(--cream-d); text-transform: uppercase; }
-
-/* MISSING CHILDREN */
-#missing { background: var(--bg2); }
-.children-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 2rem; }
-.child-card { background: var(--bg); padding: 1.4rem; }
-.child-card h4 { font-family: var(--disp); font-size: 1.3rem; letter-spacing: 0.04em; color: var(--cream); margin-bottom: 0.15rem; }
-.child-card .child-id { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-d); margin-bottom: 0.6rem; display: block; }
-.child-card p { font-size: 0.85rem; color: var(--cream-d); line-height: 1.65; }
-.child-card p strong { color: var(--cream); font-weight: 500; }
-.timeline-block { margin-top: 2.5rem; padding: 1.6rem; background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--gold-d); }
-.timeline-block h4 { font-family: var(--disp); font-size: 1.3rem; letter-spacing: 0.04em; color: var(--cream); margin-bottom: 0.8rem; }
-.timeline-block p { font-size: 0.9rem; color: var(--cream-d); line-height: 1.72; }
-.timeline-block p strong { color: var(--cream); font-weight: 500; }
-
-/* CHARACTER HOOKS */
-#hooks { background: var(--bg); }
-.hook-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 2rem; }
-.hook-card { background: var(--bg2); padding: 1.5rem; }
-.hook-card h4 { font-family: var(--disp); font-size: 1.3rem; letter-spacing: 0.04em; color: var(--gold); margin-bottom: 0.5rem; }
-.hook-card p { font-size: 0.88rem; color: var(--cream-d); line-height: 1.68; }
-.hook-card p strong { color: var(--cream); font-weight: 500; }
-.story-hooks { margin-top: 2rem; }
-.story-hooks h3 { font-family: var(--disp); font-size: 1.8rem; letter-spacing: 0.04em; color: var(--cream); margin-bottom: 1rem; }
-.hook-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
-.hook-item { background: var(--bg2); padding: 1rem 1.4rem; display: flex; gap: 1.2rem; align-items: flex-start; }
-.hook-item .hook-label { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); min-width: 140px; padding-top: 0.15rem; flex-shrink: 0; }
-.hook-item p { font-size: 0.88rem; color: var(--cream-d); line-height: 1.65; }
-
-/* INVESTIGATION CONTACTS */
-#contacts { background: var(--bg2); }
-.contact-block { background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--gold-d); padding: 1.4rem 1.6rem; margin-bottom: 1.2rem; }
-.contact-block:last-child { margin-bottom: 0; }
-.contact-block h4 { font-family: var(--disp); font-size: 1.4rem; letter-spacing: 0.04em; color: var(--cream); margin-bottom: 0.2rem; }
-.contact-block .contact-role { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-d); margin-bottom: 0.8rem; display: block; }
-.contact-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 2rem; margin-bottom: 0.8rem; }
-.contact-meta-item h5 { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-d); margin-bottom: 0.3rem; }
-.contact-meta-item p { font-size: 0.84rem; color: var(--cream-d); line-height: 1.6; }
-.contact-meta-item p strong { color: var(--cream); font-weight: 500; }
-
-/* INJECTABLE COMBAT */
-#injectable { background: var(--bg); }
-.combat-enc { background: var(--bg2); border: 1px solid var(--border); margin-bottom: 1.2rem; }
-.combat-enc:last-child { margin-bottom: 0; }
-.combat-enc-head { padding: 0.9rem 1.4rem; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-.combat-enc-num { font-family: var(--disp); font-size: 2rem; color: var(--gold-d); line-height: 1; min-width: 2.5rem; }
-.combat-enc-title { font-family: var(--disp); font-size: 1.4rem; letter-spacing: 0.04em; color: var(--cream); }
-.combat-enc-body { padding: 1.2rem 1.4rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem 1.8rem; }
-.combat-meta h5 { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-d); margin-bottom: 0.4rem; }
-.combat-meta p { font-size: 0.84rem; color: var(--cream-d); line-height: 1.6; }
-.combat-meta p strong { color: var(--cream); font-weight: 500; }
-
-@media (max-width: 900px) {
-  .personnel-grid, .brief-grid, .info-layout, .enc-grid { grid-template-columns: 1fr; }
-  .brief-full { grid-column: span 1; }
-  .paths { grid-template-columns: 1fr; }
-  .party-grid { grid-template-columns: 1fr 1fr; }
-  .maps-grid { grid-template-columns: 1fr 1fr; }
-  nav ul { display: none; }
-  .container { padding: 0 1.5rem; }
-  .hero { padding: 7rem 1.5rem 4rem; }
-  .witness-grid { grid-template-columns: 1fr; }
-  .children-grid { grid-template-columns: 1fr 1fr; }
-  .hook-grid { grid-template-columns: 1fr; }
-  .contact-meta { grid-template-columns: 1fr; }
-  .combat-enc-body { grid-template-columns: 1fr; }
+.card h2 {
+  font-family: var(--disp);
+  font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--cream);
 }
-@media (max-width: 600px) {
-  .maps-grid, .party-grid, .witness-grid, .children-grid { grid-template-columns: 1fr; }
-  .stats-row { flex-direction: column; width: 100%; }
-  .stat { border-right: none; border-bottom: 1px solid var(--border-l); }
-  .stat:last-child { border-bottom: none; }
-  .hook-item { flex-direction: column; gap: 0.4rem; }
-  .hook-item .hook-label { min-width: unset; }
+.card-blurb {
+  font-size: 0.92rem;
+  color: var(--cream-d);
+  line-height: 1.75;
+  flex: 1;
 }
-@media print {
-  nav, body::after, .hero .scan, .hero::before { display: none; }
-  body { background: #fff; color: #111; font-size: 11pt; }
-  .hero { background: #f8f7f3; min-height: auto; padding: 2rem; }
-  .hero-title .main { font-size: 5rem; color: #111; text-shadow: none; }
-  .hero-title .ep, .hero-title .sub-title, .hero-sub { color: #444; }
-  .stat .val { color: #7a5a10; }
-  .brief-cell, .enc-block, .pcard, .party-cell, .map-card { background: #f5f5f3 !important; border-color: #ccc !important; }
-  section { padding: 2rem 0; }
-  #lightbox { display: none; }
-}
+.card-blurb p + p { margin-top: 0.75em; }
 
-/* ── Lightbox ── */
-#lightbox {
-  position: fixed; inset: 0; z-index: 9999;
-  background: rgba(0,0,0,.88);
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none;
-  transition: opacity .22s ease;
+.card-link {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid;
+  transition: background 0.2s, color 0.2s;
 }
-#lightbox.open { opacity: 1; pointer-events: all; }
-#lightbox img {
-  max-width: 92vw; max-height: 90vh;
-  object-fit: contain;
-  border: 1px solid #c8a43a44;
-  box-shadow: 0 0 60px rgba(0,0,0,.8);
-  transform: scale(.95); transition: transform .22s ease;
-}
-#lightbox.open img { transform: scale(1); }
-#lightbox-close {
-  position: absolute; top: 1.2rem; right: 1.4rem;
-  background: none; border: none;
-  color: #c8a43a; font-size: 2rem; line-height: 1;
-  cursor: pointer; opacity: .7; transition: opacity .15s;
-}
-#lightbox-close:hover { opacity: 1; }
-.map-card img { cursor: zoom-in; }
+.card-ui    .card-link { color: var(--tc);   border-color: var(--tc-d);   }
+.card-ui    .card-link:hover { background: var(--tc);   color: var(--bg); border-color: var(--tc); }
+.card-quest .card-link { color: var(--gold); border-color: var(--gold-d); }
+.card-quest .card-link:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
 
-/* ── Resume button ── */
-.resume-btn {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  margin-top: 2rem;
-  padding: 0.55rem 1.4rem;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.15em;
-  text-transform: uppercase; text-decoration: none;
-  background: transparent;
-  transition: background .18s, color .18s;
+/* FOOTER */
+footer {
+  padding: 1.2rem 4rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream-d);
+  opacity: 0.5;
 }
-.resume-btn:hover { background: var(--gold); color: #050810; }
-.resume-btn svg { width: 0.9em; height: 0.9em; fill: currentColor; }
 </style>
 </head>
 <body>
 
-<nav>
-  <span class="nav-id">Mission Dossier &mdash; Children of the Rim</span>
-  <ul>
-    <li><a href="#brief">Brief</a></li>
-    <li><a href="#tracker">Quests</a></li>
-    <li><a href="#party">Party</a></li>
-    <li><a href="#missing">Children</a></li>
-    <li><a href="#hooks">Hooks</a></li>
-    <li><a href="#encounters">Encounters</a></li>
-    <li><a href="#personnel">NPCs</a></li>
-    <li><a href="#information">Infochant</a></li>
-    <li><a href="#contacts">Contacts</a></li>
-    <li><a href="#injectable">Combat</a></li>
-    <li><a href="#maps">Maps</a></li>
-    <li><a href="#technical">Tech</a></li>
-    <li><a class="nav-ext" href="uiux.html">UI Portfolio →</a></li>
-  </ul>
-</nav>
-
-<header class="hero">
-  <div class="scan"></div>
-  <p class="eyebrow">Quest Design Portfolio &nbsp;&middot;&nbsp; Game Master &amp; Campaign Designer</p>
-  <div class="hero-title">
-    <span class="ep">Shadows of the Lost &nbsp;&middot;&nbsp; Episode I</span>
-    <span class="main">Children</span>
-    <span class="sub-title">of the Rim</span>
-  </div>
-  <p class="hero-sub">An investigative campaign built around staged information release, branching encounter resolution, and moral complexity embedded in the party itself. Designed and run as GM over six sessions using FFG Star Wars RPG on Foundry VTT.</p>
-  <div class="stats-row">
-    <div class="stat"><span class="val" data-target="6">0</span><span class="lbl">Sessions</span></div>
-    <div class="stat"><span class="val" data-target="6">0</span><span class="lbl">Players</span></div>
-    <div class="stat"><span class="val" data-target="6">0</span><span class="lbl">Locations</span></div>
-    <div class="stat"><span class="val" data-target="4">0</span><span class="lbl">Key NPCs</span></div>
-  </div>
-  <a class="resume-btn" href="jonathan_rebar_quest_designer.docx" download="Jonathan_Rebar_Resume.docx">
-    <svg viewBox="0 0 16 16"><path d="M8 12l-4-4h2.5V2h3v6H12L8 12zm-5 2h10v-1.5H3V14z"/></svg>
-    Download Resume
-  </a>
+<header>
+  <p class="ident">Portfolio</p>
+  <h1>Jonathan Rebar</h1>
+  <p class="tagline">Senior game engineer — 15+ years shipping UI systems and game experiences.</p>
 </header>
 
-<section id="brief">
-  <div class="container">
-    <div class="sec-label">Mission Brief</div>
-    <h2 class="sec-title">The Operation</h2>
-    <div class="brief-grid">
-      <div class="brief-cell reveal">
-        <h3>The Hook</h3>
-        <p>The party is contracted by <strong>Hondo Ohnaka Transport Solutions</strong> on behalf of a silent partner &mdash; <strong>Threx</strong>, an Ithorian whose adopted daughter Yuli has gone missing. A personal, grounded entry point that immediately connects a player character to the stakes. Hondo himself is present: charismatic, self-interested, transparent about the fact that quiet resolution benefits him as much as the clients.</p>
-      </div>
-      <div class="brief-cell reveal d1">
-        <h3>The Escalation</h3>
-        <p>Yuli is not alone. Five children are missing from Black Spire Outpost, including <strong>Lila</strong>, a nine-year-old from the orbiting <strong>Halcyon</strong> cruise ship, last seen near the docking bays in a yellow jacket. The investigation surfaces an Imperial Remnant operation running covertly through a local freight company &mdash; using civilian infrastructure as cover.</p>
-      </div>
-      <div class="brief-cell reveal d2">
-        <h3>The Design Approach</h3>
-        <p>Four phases of escalating gameplay with changing primary mechanics and location types. Witnesses, droids, and information brokers are each gated behind different skill sets so every character has a lane. A live quest tracker maintained hidden objectives and sub-objectives that revealed as players discovered them. Stat blocks adapted from published FFG sources with targeted adjustments for major characters. Combat played theater of the mind.</p>
-      </div>
-      <div class="brief-cell reveal d3">
-        <h3>The Payoff</h3>
-        <p>The investigation triangulates coordinates deep in Batuu&rsquo;s forest canyons. The party reaches a <strong>hidden Imperial compound</strong> &mdash; a small but permanent structure built into the canyon walls &mdash; where <strong>Captain Visra</strong> is preparing to move the children off-world. The final encounter was designed with three independent resolution paths: stealth extraction, direct assault, or negotiation &mdash; each requiring different skills, each viable.</p>
-      </div>
-      <div class="brief-cell brief-full reveal d4">
-        <h3>The Hidden Layer</h3>
-        <p><strong>Dr. Bon Es, the party&rsquo;s Kaminoan physician, is the architect of the stormtrooper indoctrination program the abducted children are being transported to supply.</strong> He is, without the party&rsquo;s knowledge, the author of the atrocity they were hired to stop. This layer was embedded in the party composition rather than the villain&rsquo;s dossier &mdash; designed to surface as a player-driven revelation, with the children&rsquo;s rescue resolving one story and what the party does with that knowledge seeding another. Captain Varis&rsquo;s spies were aware of Dr. Bon Es&rsquo;s presence; his exposure was a live thread running beneath the campaign.</p>
-      </div>
+<main class="cards">
+
+  <article class="card card-ui">
+    <p class="card-label">UI Systems Engineering</p>
+    <h2>Stormgate<br>UI Systems</h2>
+    <div class="card-blurb">
+      <p>Senior UI systems engineer with 15+ years of game industry experience. Credits include Avowed, The Outer Worlds, Stormgate, Bioshock Collection, Sunset Overdrive PC, and Borderlands 3.</p>
+      <p>Work shown here focuses on systems built for Stormgate (Frost Giant Studios, 2022–2024): in-game HUD, menu architecture, tooltip view model, input remapping, designer tooling, and the replay interface.</p>
     </div>
-  </div>
-</section>
+    <a class="card-link" href="uiux.html">View UI Portfolio &rarr;</a>
+  </article>
 
-<div class="divider"><span>///&nbsp;&nbsp;QUEST TRACKER&nbsp;&nbsp;///</span></div>
-
-<section id="tracker">
-  <div class="container">
-    <div class="sec-label">Objective Design</div>
-    <h2 class="sec-title">Quest Tracker</h2>
-    <p class="tracker-note">The campaign used <strong>Foundry VTT&rsquo;s quest journal module</strong> to maintain a live tracker during play. Main objectives were visible to players from the start. Sub-objectives were revealed in real time as the party uncovered each thread &mdash; reveal conditions are noted inline.</p>
-
-    <div class="obj-group reveal">
-      <div class="obj">
-        <span class="obj-icon">&#9632;</span>
-        <span class="obj-text"><strong>Find the five missing children of Black Spire Outpost.</strong> Contracted through Hondo Ohnaka Transport Solutions by Threx. Marshall Herion Kael is the settlement&rsquo;s law-enforcement contact.</span>
-      </div>
-      <div class="sub-objs">
-        <div class="sub-obj">
-          <span class="obj-icon">&#9633;</span>
-          <span class="obj-text">Speak with witnesses in the residential market: Sarin Talo, Trenn Koldar, Jara Milos, Rix</span>
-        </div>
-        <div class="sub-obj">
-          <span class="obj-icon">&#9633;</span>
-          <span class="obj-text">Contact Cruise Director Lenka Mok (Chandrila Star Line, Halcyon) regarding Lila &mdash; last seen near docking bays, yellow jacket, age 9, interest in droids</span>
-        </div>
-        <div class="sub-obj obj-hidden">
-          <span class="obj-icon">&#9633;</span>
-          <span class="obj-text">Identify and pursue the surveillance droids operating in the residential area <em>(hidden until droid spotted)</em></span>
-        </div>
-        <div class="sub-obj obj-hidden">
-          <span class="obj-icon">&#9633;</span>
-          <span class="obj-text">Recover the encrypted Imperial memory core from the captured droids <em>(hidden until droids captured)</em></span>
-        </div>
-      </div>
+  <article class="card card-quest">
+    <p class="card-label">Quest Design</p>
+    <h2>Children<br>of the Rim</h2>
+    <div class="card-blurb">
+      <p>An investigative campaign built around staged information release, branching encounter resolution, and moral complexity embedded in the party itself.</p>
+      <p>Designed and run as GM over six sessions using FFG Star Wars RPG on Foundry VTT.</p>
     </div>
+    <a class="card-link" href="quest.html">View Quest Design &rarr;</a>
+  </article>
 
-    <div class="obj-group reveal d1">
-      <div class="obj">
-        <span class="obj-icon">&#9632;</span>
-        <span class="obj-text"><strong>Decode the Imperial memory core.</strong></span>
-      </div>
-      <div class="sub-objs">
-        <div class="sub-obj">
-          <span class="obj-icon">&#9633;</span>
-          <span class="obj-text">Find someone capable of decrypting Imperial encryption &mdash; Vara, Smuggler&rsquo;s Alley</span>
-        </div>
-        <div class="sub-obj obj-hidden">
-          <span class="obj-icon">&#9633;</span>
-          <span class="obj-text">Locate <strong>Caelum Rendell</strong>, Imperial Remnant operative &mdash; last seen at Oga&rsquo;s Cantina <em>(hidden until Vara is paid)</em></span>
-        </div>
-      </div>
-    </div>
+</main>
 
-    <div class="obj-group reveal d2">
-      <div class="obj obj-hidden">
-        <span class="obj-icon">&#9632;</span>
-        <span class="obj-text"><strong>Apprehend Caelum Rendell and deliver him to Marshall Kael.</strong> <em>(hidden until Vara&rsquo;s intelligence is purchased)</em></span>
-      </div>
-      <div class="sub-objs">
-        <div class="sub-obj obj-hidden">
-          <span class="obj-icon">&#9633;</span>
-          <span class="obj-text">Identify Rendell in the cantina without alerting him <em>(hidden)</em></span>
-        </div>
-        <div class="sub-obj obj-hidden">
-          <span class="obj-icon">&#9633;</span>
-          <span class="obj-text">Recover the puzzle box &mdash; contains a secondary triangulation transmission <em>(hidden until Rendell searched)</em></span>
-        </div>
-      </div>
-    </div>
+<footer>Jonathan Rebar &mdash; chorusboy@gmail.com &mdash; linkedin.com/in/jonathanrebar</footer>
 
-    <div class="obj-group reveal d3">
-      <div class="obj obj-hidden">
-        <span class="obj-icon">&#9632;</span>
-        <span class="obj-text"><strong>Investigate Zephyr Hauling Co.</strong> &mdash; possible Imperial logistics connection. <em>(hidden until droid chase leads to warehouse)</em></span>
-      </div>
-      <div class="sub-objs">
-        <div class="sub-obj obj-hidden">
-          <span class="obj-icon">&#9633;</span>
-          <span class="obj-text">Obtain deputy credentials from Marshall Kael <em>(hidden; requires Rendell delivered)</em></span>
-        </div>
-        <div class="sub-obj obj-hidden">
-          <span class="obj-icon">&#9633;</span>
-          <span class="obj-text">Examine cargo manifests and records in the back office <em>(hidden)</em></span>
-        </div>
-        <div class="sub-obj obj-hidden">
-          <span class="obj-icon">&#9633;</span>
-          <span class="obj-text">Triangulate coordinates in Batuu&rsquo;s forest canyons <em>(hidden until both memory core and puzzle box combined)</em></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="obj-group reveal d4">
-      <div class="obj obj-hidden">
-        <span class="obj-icon">&#9632;</span>
-        <span class="obj-text"><strong>Reach Captain Visra&rsquo;s landing site and rescue the children.</strong> <em>(hidden until triangulation complete)</em></span>
-      </div>
-      <div class="sub-objs">
-        <div class="sub-obj obj-hidden">
-          <span class="obj-icon">&#9633;</span>
-          <span class="obj-text">Navigate the canyon approach by speeder &mdash; East (stealth) or North (direct) <em>(hidden)</em></span>
-        </div>
-        <div class="sub-obj obj-hidden">
-          <span class="obj-icon">&#9633;</span>
-          <span class="obj-text">Reach the children before the shuttle departs <em>(hidden)</em></span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<div class="divider"><span>///&nbsp;&nbsp;PARTY ROSTER&nbsp;&nbsp;///</span></div>
-
-<section id="party">
-  <div class="container">
-    <div class="sec-label">Player Characters</div>
-    <h2 class="sec-title">The Party</h2>
-    <p class="party-intro">Six player-created characters. Their composition &mdash; mercenaries, a droid, a physician, and a businessman with personal stakes &mdash; directly informed encounter design. Each had a skill lane the investigation was built to serve; no encounter required the full party to succeed.</p>
-    <div class="party-grid">
-      <div class="party-cell reveal">
-        <h4>Gar Tokkan</h4>
-        <span class="role">Corellian Hired Gun</span>
-        <p>Mercenary recruited for results. One of the party&rsquo;s combat leads; his prior history with Threx is the party&rsquo;s initial hook.</p>
-      </div>
-      <div class="party-cell reveal d1">
-        <h4>Gariarroo</h4>
-        <span class="role">Wookiee Mercenary</span>
-        <p>Gar Tokkan&rsquo;s partner. The two arrive together, hired by Threx to find Yuli. Combat-capable core of the party.</p>
-      </div>
-      <div class="party-cell reveal d2">
-        <h4>Eldar</h4>
-        <span class="role">Pantoran Entrepreneur</span>
-        <p>A Black Spire businessman with his own daughter among the missing. Provides the personal stakes that anchor the contract.</p>
-      </div>
-      <div class="party-cell reveal d3">
-        <h4>BR-3X</h4>
-        <span class="role">Droid &mdash; Bodyguard &amp; Bounty Hunter</span>
-        <p>Eldar&rsquo;s droid. Droid expertise proved critical in extracting intelligence from the captured R4-G8 surveillance unit.</p>
-      </div>
-      <div class="party-cell reveal d4">
-        <h4>Dr. Bon Es</h4>
-        <span class="role">Kaminoan Physician</span>
-        <p>A medic with pre-existing ties to Black Spire Outpost and a connection to the campaign&rsquo;s central crime the party does not yet know.</p>
-      </div>
-      <div class="party-cell reveal d5">
-        <h4>Ronin Vandar</h4>
-        <span class="role">Mercenary</span>
-        <p>Direct Hondo Ohnaka connection. Hondo called in a favor at the campaign&rsquo;s close, seeding Episode II.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="divider"><span>///&nbsp;&nbsp;MISSING PERSONS&nbsp;&nbsp;///</span></div>
-
-<section id="missing">
-  <div class="container">
-    <div class="sec-label">Subject Profiles</div>
-    <h2 class="sec-title">The Missing Children</h2>
-    <div class="children-grid">
-      <div class="child-card reveal">
-        <h4>Lila Sern</h4>
-        <span class="child-id">Subject 01 &mdash; Age 9 &mdash; Human</span>
-        <p>Daughter of cruisers <strong>Haro and Jilna Sern</strong>, guests aboard the Halcyon. Brown hair, blue eyes, bright yellow jacket. Last seen browsing toy stalls near the docking bays. She was unusually insistent on visiting the market alone that day &mdash; excited about something she had seen earlier. Spotted talking to a <strong>GNK series droid</strong> near one of the docking bays shortly before her disappearance. Parents offer 500 credits reward.</p>
-      </div>
-      <div class="child-card reveal d1">
-        <h4>Kade Vandar</h4>
-        <span class="child-id">Subject 02 &mdash; Human</span>
-        <p>Son of <strong>Lorn Wix</strong>, a mechanic working the Black Spire Outpost spaceport. Familiar face in the market district. His father&rsquo;s work near the docking bays placed Kade in the same proximity as other disappearances, a detail that took time for residents to connect.</p>
-      </div>
-      <div class="child-card reveal d2">
-        <h4>Yuli Argo</h4>
-        <span class="child-id">Subject 03 &mdash; Threx&rsquo;s Adopted Daughter</span>
-        <p>A lively and intelligent girl who has been part of <strong>Threx&rsquo;s</strong> life for several years. Often helped her father in the market and had a close relationship with the Pantoran entrepreneur, regularly visiting his shop and assisting with errands. <strong>Her disappearance is the most recent</strong>, sparking the urgency that led Threx to call in a favor from Gar. The personal hook that opens the campaign.</p>
-      </div>
-      <div class="child-card reveal d3">
-        <h4>Timon Kale</h4>
-        <span class="child-id">Subject 04 &mdash; Human</span>
-        <p>Son of a local <strong>Black Spire farmer</strong> from the outpost&rsquo;s agricultural fringe. His disappearance was initially attributed to a wandering accident in the outskirts. The farm connection suggested a possible witness at <strong>Bubo Wamba Family Farms</strong> &mdash; a lead the party could pursue if they widened the canvas beyond the market district.</p>
-      </div>
-      <div class="child-card reveal d4">
-        <h4>Sara Polen</h4>
-        <span class="child-id">Subject 05 &mdash; Faleen</span>
-        <p>Daughter of an innkeeper operating in the <strong>Outpost</strong>. The inn&rsquo;s location at a social crossroads meant her father had heard things &mdash; unusual guests, off-hours arrivals, strangers asking about children &mdash; but had not yet made the connection. Sara&rsquo;s case offered a route into the innkeeper as a secondary information source.</p>
-      </div>
-    </div>
-
-    <div class="timeline-block reveal">
-      <h4>Yuli&rsquo;s Backstory &amp; Timeline of Disappearances</h4>
-      <p>The kidnappings occurred over a period of <strong>two weeks</strong>, with Yuli being the last child taken. The people of Black Spire Outpost were initially unaware of the connection between the disappearances, chalking them up to various unrelated accidents or misfortunes. As the frequency increased, panic began to set in &mdash; but no connection to Imperial activity was made until the party began their investigation. The escalating pattern was designed to reward players who pursued multiple witnesses: each contact held a fragment that, combined, revealed a deliberate and coordinated operation rather than isolated incidents.</p>
-    </div>
-  </div>
-</section>
-
-<div class="divider"><span>///&nbsp;&nbsp;CHARACTER HOOKS&nbsp;&nbsp;///</span></div>
-
-<section id="hooks">
-  <div class="container">
-    <div class="sec-label">Player Character Integration</div>
-    <h2 class="sec-title">Character Hooks</h2>
-    <div class="hook-grid">
-      <div class="hook-card reveal">
-        <h4>Dr. Bon Es</h4>
-        <p>Captain Varis&rsquo;s spies may be keeping tabs on him. The possibility of being found was designed as a live subplot &mdash; players could identify and deal with the surveillance, or ignore it at their peril. His exposure is a thread running beneath the entire campaign, distinct from the main investigation but informed by it. Every contact made, every Imperial operative encountered, is a potential leak back to Varis.</p>
-      </div>
-      <div class="hook-card reveal d1">
-        <h4>Eldar (Entrepreneur)</h4>
-        <p>Establishing a new venture near the market district. His past failures weigh on him; connections to Kamka Lira at Jewels of Batuu and The Wooden (wroshyr wood items) provide social traction in the outpost&rsquo;s merchant community. His daughter&rsquo;s disappearance is the central personal stake &mdash; the investigation is not abstract for him. Designed to keep the emotional weight of the quest grounded in a player character rather than delegated entirely to the NPC client.</p>
-      </div>
-      <div class="hook-card reveal d2">
-        <h4>BR-3X / Krell Dorn Connection</h4>
-        <p>Droid&rsquo;s Droid Depot connection is an asset &mdash; but that presence is dangerous if it triggers less scrupulous individuals or allows others to exploit the affiliation. The bounty hunter&rsquo;s droid expertise was designed to be the primary lane for the surveillance droid investigation: extracting intelligence from the captured R4 unit, identifying the surveillance mods, cracking the Imperial memory core.</p>
-      </div>
-      <div class="hook-card reveal d3">
-        <h4>Gar Tokkan &amp; Gariarroo</h4>
-        <p>Bay 9 serves as their initial point of entry into the outpost. As mercenaries, they can be tasked with routine patrol of Smuggler&rsquo;s Row &mdash; a designed lane for the pair to develop situational awareness of the docking area and encounter the GNK droid before the main chase sequence. Hondo&rsquo;s favor-call at the campaign&rsquo;s close was seeded through their connection.</p>
-      </div>
-    </div>
-
-    <div class="story-hooks reveal">
-      <h3>Story Hooks &mdash; Optional Threads</h3>
-      <div class="hook-list">
-        <div class="hook-item">
-          <span class="hook-label">Children / Outskirts</span>
-          <p>Bubo Wamba Family Farms as a potential witness location or off-planet connection point. The farm fringe of the outpost offered a route to Timon Kale&rsquo;s disappearance context and a possible secondary informant who had seen unusual speeder traffic at night.</p>
-        </div>
-        <div class="hook-item">
-          <span class="hook-label">Kyber Crystal</span>
-          <p>Savi&rsquo;s Workshop connection as a defensive angle &mdash; with potential espionage value. An exclusive combat strategy thread that could bring the party deeper into the world&rsquo;s factions without requiring Force sensitivity. Designed as an opt-in enrichment, not a required branch.</p>
-        </div>
-        <div class="hook-item">
-          <span class="hook-label">Business Menace</span>
-          <p>Sabotage and espionage from a commercial competitor subplot woven alongside the main investigation. Designed for Eldar&rsquo;s player to have a personal lane that escalated his vulnerability even as the main investigation moved forward. Can be injected as pressure or as a red herring.</p>
-        </div>
-        <div class="hook-item">
-          <span class="hook-label">Imperial Menace</span>
-          <p>Occasional direct Imperial confrontations designed to be injected if the party gets stalled or needs external pressure to move. Not scripted encounters &mdash; pressure valves that the GM could deploy at natural lulls to maintain urgency without forcing a specific investigative path.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"><span>///&nbsp;&nbsp;ENCOUNTER DESIGN&nbsp;&nbsp;///</span></div>
-
-<section id="encounters">
-  <div class="container">
-    <div class="sec-label">Designed Encounters</div>
-    <h2 class="sec-title">Encounter Design</h2>
-
-    <!-- ENCOUNTER 1: DROID CHASE -->
-    <div class="enc-block reveal">
-      <div class="enc-head">
-        <div class="tags"><span class="tag t-c">Chase</span><span class="tag t-b">Combat</span><span class="tag t-i">Intel</span></div>
-        <div class="enc-title">R4-G8 &amp; GNK &mdash; Follow That Droid</div>
-      </div>
-      <div class="enc-body">
-        <p>An <strong>R-series droid</strong> (black chassis with yellow accents, surveillance mods concealed behind a weathered exterior) has been monitoring the party in the residential market. Retractable antennae, a high-magnification photoreceptor lens, and concealed body compartments housing data storage and intercept equipment distinguish it from a standard astromech only on close inspection. A <strong>GNK power droid</strong> operating near it maintains encrypted comms with a contact designated &ldquo;Blackhawk.&rdquo; When the party is spotted, the droids break and run.</p>
-        <p>The chase ends inside a warehouse within <strong>Zephyr Hauling Co.&rsquo;s</strong> spaceport footprint &mdash; the first connection to the freight operation. Captured droids yield an encrypted Imperial memory core. The chase is staged across five beats, each in a different urban terrain type with distinct skill demands and circumstantial modifiers.</p>
-
-        <div class="chase-stages">
-          <div class="stage">
-            <div class="stage-gutter"><span class="stage-num">01</span><span class="stage-line"></span></div>
-            <div class="stage-body">
-              <div class="stage-loc">Initial Spotting &mdash; Residential Market</div>
-              <div class="check-row">
-                <span class="check"><span class="check-skill">Perception</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span><span class="check-mod mod-boost">+1 Boost if actively searching</span></span>
-              </div>
-              <div class="stage-desc">The R4 unit&rsquo;s photoreceptor flickers before it turns and rolls into a nearby alley. Players who have been actively surveilling the market get a boost die; otherwise it&rsquo;s a standard difficulty 2 spot.</div>
-            </div>
-          </div>
-          <div class="stage">
-            <div class="stage-gutter"><span class="stage-num">02</span><span class="stage-line"></span></div>
-            <div class="stage-body">
-              <div class="stage-loc">Beginning of Chase &mdash; Open Streets</div>
-              <div class="check-row">
-                <span class="check"><span class="check-skill">Athletics</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span></span>
-                <span class="check"><span class="check-skill">Coordination</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span></span>
-              </div>
-              <div class="stage-desc">The droid moves quickly through open streets. Either Athletics or Coordination &mdash; the party can split up, with some pursuing on foot and others cutting off routes.</div>
-            </div>
-          </div>
-          <div class="stage">
-            <div class="stage-gutter"><span class="stage-num">03</span><span class="stage-line"></span></div>
-            <div class="stage-body">
-              <div class="stage-loc">Crowded Marketplace</div>
-              <div class="check-row">
-                <span class="check"><span class="check-skill">Streetwise</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span><span class="check-mod mod-set">&minus;1 Setback (crowd density)</span></span>
-              </div>
-              <div class="stage-desc">The droid weaves between stalls and vendors. The setback die reflects the crowd impeding movement; Streetwise represents reading the market layout to predict the droid&rsquo;s path rather than just chasing it.</div>
-            </div>
-          </div>
-          <div class="stage">
-            <div class="stage-gutter"><span class="stage-num">04</span><span class="stage-line"></span></div>
-            <div class="stage-body">
-              <div class="stage-loc">Narrow Alleys</div>
-              <div class="check-row">
-                <span class="check"><span class="check-skill">Skulduggery</span><span class="check-diff"><span class="dd"></span><span class="dd"></span><span class="dd"></span></span></span>
-                <span class="check"><span class="check-skill">Survival</span><span class="check-diff"><span class="dd"></span><span class="dd"></span><span class="dd"></span></span></span>
-              </div>
-              <div class="stage-desc">The hardest leg of the chase. The droid takes unexpected turns through back passages it has already mapped. Difficulty 3. Players who spent advantage on earlier stages can generate boosts here.</div>
-            </div>
-          </div>
-          <div class="stage">
-            <div class="stage-gutter"><span class="stage-num">05</span><span class="stage-line"></span></div>
-            <div class="stage-body">
-              <div class="stage-loc">Warehouse District &mdash; Zephyr Hauling Co.</div>
-              <div class="check-row">
-                <span class="check"><span class="check-skill">Perception</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span><span class="check-mod mod-set">&minus;1 Setback if party is strained</span></span>
-              </div>
-              <div class="stage-desc">The droid enters a specific building in the freight company&rsquo;s spaceport footprint. Identifying the exact warehouse connects the operation to Varook. Whether the party catches the droid here or corners it inside, the Zephyr Hauling link is established.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="enc-grid" style="margin-top:1.2rem;">
-          <div class="enc-col">
-            <h4>Intelligence Extracted from Captured Droids</h4>
-            <p>Physical examination (Mechanics 3) reveals the surveillance mods. Computers access (3 difficulty) pulls partial data; a failed check risks partial wipe. Mechanics and Computers together yield the full encrypted Imperial memory core. The encryption itself requires Vara to crack.</p>
-          </div>
-          <div class="enc-col">
-            <h4>GNK Unit &mdash; Blackhawk Comms</h4>
-            <p>The GNK droid&rsquo;s transmissions, if intercepted, point into Batuu&rsquo;s forests &mdash; but the contact designation &ldquo;Blackhawk&rdquo; yields nothing without context. The memory core is the actual payload. The GNK is a decoy lead that rewards investigation without requiring it.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ENCOUNTER 2: CANTINA -->
-    <div class="enc-block reveal">
-      <div class="enc-head">
-        <div class="tags"><span class="tag t-s">Social</span><span class="tag t-c">Chase</span><span class="tag t-b">Combat</span></div>
-        <div class="enc-title">Oga&rsquo;s Cantina &mdash; Caelum Rendell</div>
-      </div>
-      <div class="enc-body">
-        <p><strong>Oga Garra</strong> (Blutopian, Charm 3, Knowledge (Underworld) 4, Negotiation 5) is the party&rsquo;s initial point of contact and a useful social anchor. She is well-connected and will cooperate within limits; her Streetwise or Charm check difficulty 2 grants access to general chatter about unusual patrons. <strong>Caelum Rendell</strong> is present in the cantina, maintaining cover as a traveling contractor. His profile: well-groomed human male, smooth voice, practiced social ease &mdash; behavior that seems slightly rehearsed on a hard Perception check. Equipment: Blaster Pistol (Damage 6, Critical 3, Range [Medium]), Comlink, Datapad, Disguise Kit.</p>
-        <p>The encounter is designed with two completely independent resolution modes depending on how the party approaches the identification.</p>
-
-        <div class="enc-grid" style="margin-top:1.2rem;">
-          <div class="enc-col">
-            <h4>Caelum Rendell &mdash; Conversation Topics &amp; Checks</h4>
-            <p><strong>Introduction:</strong> Presents as a trader sharing shipment routes (Tatooine, Ryloth, Balmorra). Perception check to notice he seems rehearsed &mdash; details are too polished, itinerary too convenient.</p>
-            <p><strong>Missing Children:</strong> Expresses concern but deflects toward criminal activity. Deception or Charm check to see through evasion; Insight to recognize inconsistencies between his stated movements and known disappearance timings.</p>
-            <p><strong>Local Trade:</strong> Discusses trade details, steering away from sensitive topics. Knowledge (Commerce) to notice inaccurate information; Streetwise to recognize hidden signals to other operatives in the room.</p>
-            <p><strong>Droids &amp; Transmissions:</strong> Becomes guarded, tries to redirect. Perception or Skulduggery to notice discomfort or concealed signals; Coercion to press for information if the party has established leverage.</p>
-            <p><strong>Conclusion:</strong> If PCs catch onto his deceptions, Caelum excuses himself. Vigilance check to notice if he&rsquo;s preparing to flee or quietly transmitting a distress signal.</p>
-          </div>
-          <div class="enc-col">
-            <h4>Caelum&rsquo;s Escape &mdash; 5-Stage Sequence</h4>
-            <p><strong>Stage 1 &mdash; Initial Recognition:</strong> Caelum realizes the party is onto him. Demeanor shifts; eyes move to exits. Perception or Insight to notice the change before he moves.</p>
-            <p><strong>Stage 2 &mdash; Dash through Oga&rsquo;s Cantina:</strong> Breaks for the exit, pushing through the crowd. Coordination or Athletics to keep up; Oga&rsquo;s intervention possible if the party has built goodwill.</p>
-            <p><strong>Stage 3 &mdash; Streets and Alleys:</strong> Chase through winding streets of Black Spire Outpost. Streetwise to anticipate his route or find shortcuts through the layout.</p>
-            <p><strong>Stage 4 &mdash; Black Spire Station:</strong> Caelum attempts to steal a speeder. Mechanics or Computers check to quickly disable the vehicle, cutting off his escape route.</p>
-            <p><strong>Stage 5 &mdash; Final Confrontation:</strong> If caught, brief combat or Caelum attempts to negotiate his release. Coercion or Negotiation depending on PC approach and what leverage each side holds.</p>
-          </div>
-        </div>
-
-        <div class="enc-grid" style="margin-top:1.2rem;">
-          <div class="enc-col">
-            <h4>Abandoned Datapad (if Caelum Escapes)</h4>
-            <p>Analyzing with Computers or Knowledge (Education) reveals: recent transmissions to Imperial Remnant contacts; details about surveillance operations including droid deployment in residential areas; a signal direction pointing to a secondary transmission location useful for triangulation; files on the kidnapped children referencing transport logistics; personal notes hinting at Imperial Remnant goals and the chain of command above Caelum.</p>
-          </div>
-          <div class="enc-col">
-            <h4>Optional Cantina Patron NPCs</h4>
-            <p><strong>Voro (Rodian Merchant):</strong> Bright green skin, deals in exotic goods. Knows local shipment movements including unusual Imperial-adjacent traffic; has noticed unusual droid presence; aware of security ramp-up framed as routine.</p>
-            <p><strong>Kalani (Twi&rsquo;lek Musician):</strong> Vibrant blue skin, performing in the cantina &mdash; overhears everything. Can place unusual patrons and has noticed a strange increase in requests for old Imperial anthems, indicative of undercover presence testing loyalty.</p>
-            <p><strong>Fen (Duros Mechanic):</strong> Tall, blue-green skin. Has received unusual mechanical requests &mdash; potentially on surveillance droids. Can identify covert operation droid types by modification pattern.</p>
-          </div>
-        </div>
-
-        <div class="paths">
-          <div class="path-card path-a">
-            <div class="path-name">Mode A &mdash; Clean Arrest</div>
-            <div class="path-desc"><strong>Successful social approach:</strong> The party identifies Caelum without alerting him using Perception (3 difficulty) or by cross-referencing Vara&rsquo;s description. A coordinated quiet approach allows for a Coercion or Charm check to take him without a scene. Oga&rsquo;s authority in the cantina can be leveraged &mdash; she does not want a firefight in her establishment.</div>
-          </div>
-          <div class="path-card path-b">
-            <div class="path-name">Mode B &mdash; Pursuit</div>
-            <div class="path-desc"><strong>Blown approach or failed identification:</strong> Caelum spots the party&rsquo;s intent and breaks for the exit. Chase and potential combat through the outpost, Caelum using the crowd as cover. His Deception 3 + Disguise Kit makes him harder to reacquire. Either resolution delivers him to Marshall Kael.</div>
-          </div>
-          <div class="path-card path-c">
-            <div class="path-name">Both Modes &mdash; Puzzle Box</div>
-            <div class="path-desc">Regardless of resolution mode, a <strong>puzzle box</strong> recovered from Caelum contains a partial triangulation transmission. Combined with the memory core data, it points into Batuu&rsquo;s forest canyons. The box is findable on a Perception 2 check if the party searches him before handing him over to Kael.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ENCOUNTER 3: ZEPHYR HAULING -->
-    <div class="enc-block reveal">
-      <div class="enc-head">
-        <div class="tags"><span class="tag t-x">Infiltration</span><span class="tag t-s">Social</span></div>
-        <div class="enc-title">Zephyr Hauling Co. &mdash; Ralen Varook</div>
-      </div>
-      <div class="enc-body">
-        <div class="enc-grid">
-          <div class="enc-col">
-            <h4>The Entry Point</h4>
-            <p>The spaceport office&rsquo;s front door is locked to the public. <strong>Marshall Kael&rsquo;s deputization</strong> is the key &mdash; credentials that change how Varook and his staff respond. Without them, this encounter requires either a Streetwise check (3 difficulty, back-channel approach) or waiting until after Kael&rsquo;s interrogation of Caelum. The sequencing is by design: the party earns access through investigation, not force.</p>
-          </div>
-          <div class="enc-col">
-            <h4>The Evidence</h4>
-            <p>Cargo manifests and scheduling records exposing the Imperial logistics operation are in the back office. Computers (2 difficulty) pulls the shipping data. Perception (2 difficulty) spots the schedule anomalies. A hard Mechanics check (3 difficulty) reveals modified cargo containers consistent with human transport. Combined, they yield <strong>triangulated coordinates</strong> in Batuu&rsquo;s forest canyons.</p>
-          </div>
-          <div class="enc-col">
-            <h4>Ralen Varook &mdash; Designed Ambiguity</h4>
-            <p>Varook is present and willing to talk. Whether he is a willing collaborator, an opportunist, or coerced was left <strong>intentionally unresolved</strong>. His reaction to the party depends on how much they already know: high Charm or Negotiation with prior evidence unlocks a fuller admission; approaching cold yields partial denials. The party decides what to do with him. There is no scripted outcome.</p>
-          </div>
-          <div class="enc-col">
-            <h4>Skill Check Summary</h4>
-            <p><strong>Entry without deputy credentials:</strong> Streetwise 3 (hard), 1 Setback if recognized from droid incident.</p>
-            <p><strong>Locating evidence:</strong> Computers 2 (average) for manifests; Perception 2 (average) for anomalies; Mechanics 3 (hard) for concealed containers.</p>
-            <p><strong>Varook confrontation:</strong> Charm 2 or Coercion 3, modified by evidence in hand.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ENCOUNTER 4: FINAL -->
-    <div class="enc-block reveal">
-      <div class="enc-head">
-        <div class="tags"><span class="tag t-b">Combat</span><span class="tag t-x">Stealth</span><span class="tag t-s">Social</span><span class="tag t-v">Vehicular</span></div>
-        <div class="enc-title">Captain Visra&rsquo;s Landing Site &mdash; Final Encounter</div>
-      </div>
-      <div class="enc-body">
-        <p>A small Imperial compound built into the canyon walls several hours from Black Spire Outpost &mdash; prefabricated structures housing holding cells, equipment, and sleeping quarters for the garrison, with a cleared landing pad outside for the shuttle. The canyon approach (speeders, Imperial patrols, native wildlife) is a resource-drain sequence: the <strong>East approach</strong> is stealthier but slower; the <strong>North approach</strong> is direct but frontal. How the party manages the canyon determines what they arrive with. Captain Tivra (Mon Calamari starport commander) confirms the location and recommends the speeder approach.</p>
-
-        <div class="enc-col" style="margin:1rem 0 0.6rem;">
-          <h4>Force Composition</h4>
-        </div>
-        <div class="force-row">
-          <span class="force-unit fu-minion">Stormtroopers &times;8 &mdash; Minion (modified)</span>
-          <span class="force-unit fu-minion">Security Droids &times;3 &mdash; Rival</span>
-          <span class="force-unit fu-nemesis">Captain Visra &mdash; Nemesis</span>
-          <span class="force-unit fu-rival">Lambda-class T-4a Shuttle (modified transport)</span>
-        </div>
-        <p style="font-size:0.88rem;color:var(--cream-d);margin-top:0.8rem;">Stat blocks adapted from FFG Edge of the Empire with targeted adjustments. Stormtroopers grouped as minion squads; Visra has Leadership 4, Tactics 3, Command and Field Commander talents that allow her to coordinate squad actions.</p>
-
-        <div class="paths" style="margin-top:1.4rem;">
-          <div class="path-card path-a">
-            <div class="path-name">Path A &mdash; Stealth</div>
-            <div class="path-desc"><strong>Survival checks</strong> to move through the landing site undetected. Success reaches the children before the alarm. Advantage spend can neutralize individual sentries. The droid patrol pattern creates windows. High-difficulty check to reach the shuttle bay before detection. <strong>The children&rsquo;s survival is not guaranteed by reaching the site</strong> &mdash; it depends on speed.</div>
-          </div>
-          <div class="path-card path-b">
-            <div class="path-name">Path B &mdash; Direct Assault</div>
-            <div class="path-desc">Full engagement against eight stormtroopers and three security droids while Visra commands from the shuttle. Minion squads act on her Leadership checks. Resource state from the canyon approach matters significantly here. The shuttle&rsquo;s engines may go live if the fight takes too long.</div>
-          </div>
-          <div class="path-card path-c">
-            <div class="path-name">Path C &mdash; Negotiation</div>
-            <div class="path-desc"><strong>Visra has her own exposure to manage.</strong> She does not want this operation surfaced any more than the party does. Negotiation 2 (average) to open dialogue; Coercion 3 or Negotiation 3 with leverage to reach an extraction agreement. She will accept a quiet exit over a firefight that draws attention.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<div class="divider"><span>///&nbsp;&nbsp;PERSONS OF INTEREST&nbsp;&nbsp;///</span></div>
-
-<section id="personnel">
-  <div class="container">
-    <div class="sec-label">GM-Designed NPCs</div>
-    <h2 class="sec-title">Key Actors</h2>
-    <div class="personnel-grid">
-
-      <div class="pcard reveal">
-        <div class="stamp">Personnel File &mdash; 001</div>
-        <h3>Vara</h3>
-        <div class="role">Togruta Information Broker &mdash; Smuggler&rsquo;s Alley</div>
-        <p>Vara sells intelligence to whoever pays &mdash; no loyalty to the Empire, the Resistance, or the criminal underworld. She could decode the encrypted data recovered from the spy droids, but she set her own terms: a flat fee plus a piece of whatever the party already knew. <strong>Her agenda is profit and survival, in that order &mdash; but she was genuinely curious whether the party was competent enough to use what she sold.</strong> The party paid 1,000 credits and traded their own intel in exchange for a name: Caelum Rendell.</p>
-        <div class="stat-block">
-          <div class="sb-label">Stat Block Highlights</div>
-          <div class="sb-skills">
-            <span class="sk">Computers <span class="sv">4</span></span>
-            <span class="sk">Perception <span class="sv">4</span></span>
-            <span class="sk">Streetwise <span class="sv">4</span></span>
-            <span class="sk">Deception <span class="sv">3</span></span>
-            <span class="sk">Cool <span class="sv">3</span></span>
-            <span class="sk">Knowledge (Core Worlds) <span class="sv">3</span></span>
-          </div>
-          <div class="sb-talents"><strong>Researcher</strong> &nbsp;&middot;&nbsp; <strong>Convincing Demeanor</strong> &nbsp;&middot;&nbsp; <strong>Codebreaker</strong></div>
-        </div>
-      </div>
-
-      <div class="pcard reveal d1">
-        <div class="stamp">Personnel File &mdash; 002</div>
-        <h3>Caelum Rendell</h3>
-        <div class="role">Imperial Remnant Spy &mdash; Cover: Civilian Trader</div>
-        <p>Caelum had moved through Tatooine, Ryloth, and Balmorra before establishing cover in Black Spire. To locals he was a traveling contractor with plausible reasons to be anywhere in the outpost. Vara&rsquo;s intelligence pointed the party to the cantina. <strong>The encounter had two modes: a quiet social identification, or a chase and arrest if the party moved too fast.</strong> Once captured, he was delivered to Marshall Kael for interrogation &mdash; and a puzzle box recovered from him provided the triangulation data the party needed.</p>
-        <div class="stat-block">
-          <div class="sb-label">Stat Block Highlights</div>
-          <div class="sb-skills">
-            <span class="sk">Deception <span class="sv">4</span></span>
-            <span class="sk">Streetwise <span class="sv">3</span></span>
-            <span class="sk">Cool <span class="sv">3</span></span>
-            <span class="sk">Ranged (Light) <span class="sv">2</span></span>
-          </div>
-          <div class="sb-talents"><strong>Convincing Demeanor</strong> &nbsp;&middot;&nbsp; <strong>Nobody&rsquo;s Fool</strong><br>Equipment: Blaster Pistol (D6/Crit3/Medium), Comlink, Datapad, Disguise Kit</div>
-        </div>
-      </div>
-
-      <div class="pcard reveal d2">
-        <div class="stamp">Personnel File &mdash; 003</div>
-        <h3>Ralen Varook</h3>
-        <div class="role">Proprietor, Zephyr Hauling Co.</div>
-        <p>Varook operated a legitimate local freight company out of the Black Spire Outpost spaceport &mdash; and the Imperial Remnant had been routing logistics through it. Whether Varook was a willing collaborator, an opportunist, or coerced was intentionally left unresolved. <strong>The party&rsquo;s deputization by Marshall Kael meant they could walk in the front door. The evidence was in the back.</strong> What the party chose to do with Varook once they found it was theirs to decide. No scripted outcome was written.</p>
-        <div class="stat-block">
-          <div class="sb-label">Designed Role</div>
-          <div class="sb-skills">
-            <span class="sk">Charm <span class="sv">3</span></span>
-            <span class="sk">Negotiation <span class="sv">4</span></span>
-            <span class="sk">Knowledge (Outer Rim) <span class="sv">3</span></span>
-          </div>
-          <div class="sb-talents">Middle-aged, sharp negotiator. Never shows his hand first. Moral status left to player interpretation &mdash; designed ambiguity.</div>
-        </div>
-      </div>
-
-      <div class="pcard reveal d3">
-        <div class="stamp">Personnel File &mdash; 004 &mdash; Nemesis</div>
-        <h3>Captain Visra</h3>
-        <div class="role">Imperial Remnant Officer &mdash; Landing Site Commander</div>
-        <p>Visra orchestrated the abductions and commanded the hidden compound in Batuu&rsquo;s canyon wilderness &mdash; a prefabricated Imperial structure with holding cells, garrison quarters, and an exterior landing pad. She operated with a complement of eight stormtroopers and three security droids, aboard a modified Lambda-class T-4a shuttle loaded to carry the children off-world. <strong>The final encounter offered three resolution paths</strong>: stealth, direct assault, or negotiation with an officer who had her own exposure to manage and her own reasons not to want this surfaced.</p>
-        <div class="stat-block">
-          <div class="sb-label">Stat Block Highlights</div>
-          <div class="sb-skills">
-            <span class="sk">Leadership <span class="sv">4</span></span>
-            <span class="sk">Tactics <span class="sv">3</span></span>
-            <span class="sk">Discipline <span class="sv">3</span></span>
-            <span class="sk">Knowledge (Warfare) <span class="sv">3</span></span>
-            <span class="sk">Negotiation <span class="sv">2</span></span>
-          </div>
-          <div class="sb-talents"><strong>Command</strong> &nbsp;&middot;&nbsp; <strong>Field Commander</strong> &nbsp;&middot;&nbsp; <strong>Intimidating Presence</strong><br>Coordinates stormtrooper squads via Leadership checks; her presence upgrades enemy difficulty.</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="divider"><span>///&nbsp;&nbsp;INFORMATION DESIGN&nbsp;&nbsp;///</span></div>
-
-<section id="information">
-  <div class="container">
-    <div class="sec-label">Investigation Structure</div>
-    <h2 class="sec-title">Information Architecture</h2>
-    <div class="info-layout">
-
-      <div class="info-col reveal">
-        <h3>Witness Network</h3>
-        <span class="sub-head">Phase 1 Contacts &mdash; Residences &amp; Market</span>
-        <div class="witness-grid">
-          <div class="witness">
-            <h5>Sarin Talo</h5>
-            <span class="w-role">Concerned Parent</span>
-            <p>Has seen suspicious droids near the residential areas. Distressed but cooperative.</p>
-            <div class="check-row">
-              <span class="check"><span class="check-skill">Charm</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span></span>
-              <span class="check"><span class="check-skill">Empathy</span><span class="check-diff"><span class="dd"></span></span><span class="check-mod mod-boost">+1 Boost (compassionate approach)</span></span>
-            </div>
-          </div>
-          <div class="witness">
-            <h5>Trenn Koldar</h5>
-            <span class="w-role">Local Merchant</span>
-            <p>Has observed unfamiliar ships at night and suspicious traders in the area. Talkative but needs persuasion.</p>
-            <div class="check-row">
-              <span class="check"><span class="check-skill">Negotiation</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span></span>
-              <span class="check"><span class="check-skill">Streetwise</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span><span class="check-mod mod-boost">+1 Boost if PCs buy something</span></span>
-            </div>
-          </div>
-          <div class="witness">
-            <h5>Jara Milos</h5>
-            <span class="w-role">Neighborhood Watch</span>
-            <p>Details on droid sightings; may have local security footage. Analytical, approachable.</p>
-            <div class="check-row">
-              <span class="check"><span class="check-skill">Charm</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span><span class="check-mod mod-boost">+1 Boost (genuine concern)</span></span>
-              <span class="check"><span class="check-skill">Computers</span><span class="check-diff"><span class="dd"></span><span class="dd"></span><span class="dd"></span></span></span>
-            </div>
-          </div>
-          <div class="witness">
-            <h5>Rix</h5>
-            <span class="w-role">Reclusive Mechanic</span>
-            <p>Can identify the surveillance mods on the droids. Keeps to himself; responds to mechanical competence.</p>
-            <div class="check-row">
-              <span class="check"><span class="check-skill">Mechanics</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span></span>
-              <span class="check"><span class="check-skill">Negotiation</span><span class="check-diff"><span class="dd"></span><span class="dd"></span><span class="dd"></span></span><span class="check-mod mod-boost">+1 Boost (offer droid help)</span></span>
-            </div>
-          </div>
-        </div>
-        <p style="font-size:0.82rem;color:var(--cream-d);margin-top:1rem;font-style:italic;">No single witness is required. Players who pursue multiple contacts arrive at the droid encounter with a clearer picture of the surveillance pattern &mdash; translating to boost dice on the initial spotting check.</p>
-      </div>
-
-      <div class="info-col reveal d2">
-        <h3>Vara &mdash; Information Economy</h3>
-        <span class="sub-head">Three-Tier System &mdash; Smuggler&rsquo;s Alley</span>
-        <div class="tier-stack">
-          <div class="tier">
-            <div class="tier-price"><span class="amount">500</span><span class="unit">Credits</span></div>
-            <div class="tier-body">
-              <span class="tier-tag">Tier 1 &mdash; Negotiation (Average)</span>
-              <div class="check-row"><span class="check"><span class="check-skill">Negotiation</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span></span></div>
-              <p>Reports of suspicious droids in the residential areas &mdash; a GNK and an R-series, often appearing broken down or nonfunctional. Unusual activity near Black Spire Station. Confirms the party&rsquo;s existing leads and scopes the surveillance operation.</p>
-            </div>
-          </div>
-          <div class="tier">
-            <div class="tier-price"><span class="amount">1,500</span><span class="unit">Credits</span></div>
-            <div class="tier-body">
-              <span class="tier-tag">Tier 2 &mdash; Charm (Hard)</span>
-              <div class="check-row"><span class="check"><span class="check-skill">Charm</span><span class="check-diff"><span class="dd"></span><span class="dd"></span><span class="dd"></span></span></span></div>
-              <p>Descriptions and last known locations of the missing children. Most were near docking bays or residential alleys. Confirms Lila&rsquo;s disappearance from the Halcyon &mdash; directs the party to Lenka Mok, the Chandrila Star Line cruise director, for details on that thread.</p>
-            </div>
-          </div>
-          <div class="tier">
-            <div class="tier-price"><span class="amount">2,000</span><span class="unit">Credits</span></div>
-            <div class="tier-body">
-              <span class="tier-tag">Tier 3 &mdash; Coercion (Hard) &mdash; or trade intel</span>
-              <div class="check-row"><span class="check"><span class="check-skill">Coercion</span><span class="check-diff"><span class="dd"></span><span class="dd"></span><span class="dd"></span></span></span></div>
-              <p>An undercover operation running within the Spire. A specific individual frequenting Oga&rsquo;s Cantina appears to be coordinating activities. She doesn&rsquo;t have a name &mdash; but after the memory core (Codebreaker talent, Computers 4): <strong>Caelum Rendell, Imperial Remnant, last seen in the cantina.</strong></p>
-            </div>
-          </div>
-        </div>
-        <p style="font-size:0.82rem;color:var(--cream-d);margin-top:0.8rem;font-style:italic;">The credit costs are negotiable &mdash; the party can trade their own intelligence instead of paying, which Vara actually prefers. She already knows more than she&rsquo;s disclosing at every tier. Her stat block (Deception 3, Perception 4) means she reads the party&rsquo;s hand while they&rsquo;re reading hers.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="divider"><span>///&nbsp;&nbsp;INVESTIGATION CONTACTS&nbsp;&nbsp;///</span></div>
-
-<section id="contacts">
-  <div class="container">
-    <div class="sec-label">Social Directive Map</div>
-    <h2 class="sec-title">Investigation Contacts</h2>
-    <p class="tracker-note">Each major NPC in the outpost holds a specific tier of information and requires a distinct social approach. This is the <strong>&ldquo;get unstuck&rdquo; system</strong> for the investigation &mdash; if the party stalls, every named contact is a potential forward vector.</p>
-
-    <div class="contact-block reveal">
-      <h4>Hondo Ohnaka &amp; Threx</h4>
-      <span class="contact-role">Client NPCs &mdash; Initial Hook &amp; Personal Stakes</span>
-      <div class="contact-meta">
-        <div class="contact-meta-item">
-          <h5>Key Information</h5>
-          <p>Yuli&rsquo;s connections and habits within the outpost. Suspicions about Imperial-like activities without confirmed identification. Threx&rsquo;s attempts to improve his image are a secondary motivation that can be leveraged.</p>
-        </div>
-        <div class="contact-meta-item">
-          <h5>Leads Generated</h5>
-          <p>Yuli&rsquo;s favorite hangouts in the market district. Introduction to the Pantoran entrepreneur as a parallel contact. Hondo&rsquo;s own suspicious activities are a background thread that surfaces in Episode II.</p>
-        </div>
-        <div class="contact-meta-item">
-          <h5>Skill Check</h5>
-          <div class="check-row">
-            <span class="check"><span class="check-skill">Charm</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span></span>
-            <span class="check"><span class="check-skill">Negotiation</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span><span class="check-mod mod-set">&minus;1 Setback if appearing aggressive</span></span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="contact-block reveal d1">
-      <h4>Oga Garra</h4>
-      <span class="contact-role">Cantina Proprietor &mdash; Criminal Underworld Intel</span>
-      <div class="contact-meta">
-        <div class="contact-meta-item">
-          <h5>Key Information</h5>
-          <p>Regulars speaking of increased Imperial Remnant activity. Unknown visitors asking about orphans or unaccompanied children. Strange customers whose covers don&rsquo;t hold up to her practiced scrutiny.</p>
-        </div>
-        <div class="contact-meta-item">
-          <h5>Leads Generated</h5>
-          <p>Investigate Smuggler&rsquo;s Alley for additional contacts. Identify and track suspicious visitors who have been seen in the cantina over the past two weeks.</p>
-        </div>
-        <div class="contact-meta-item">
-          <h5>Skill Check</h5>
-          <div class="check-row">
-            <span class="check"><span class="check-skill">Streetwise</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span></span>
-            <span class="check"><span class="check-skill">Charm</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span><span class="check-mod mod-boost">+1 Boost if helped around cantina</span></span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="contact-block reveal d2">
-      <h4>Dok-Ondar</h4>
-      <span class="contact-role">Den of Antiquities &mdash; Imperial Artifact Trade</span>
-      <div class="contact-meta">
-        <div class="contact-meta-item">
-          <h5>Key Information</h5>
-          <p>Unfamiliar traders offering Imperial gadgets and relics. A hidden symbol related to the Imperial Remnant appearing on recent acquisitions. Unusual interest in specific types of pre-Jakku Imperial equipment.</p>
-        </div>
-        <div class="contact-meta-item">
-          <h5>Leads Generated</h5>
-          <p>Trace the traders&rsquo; routes back through the spaceport. Research the symbol to identify the specific Remnant cell. Investigate Imperial relics for operational intelligence.</p>
-        </div>
-        <div class="contact-meta-item">
-          <h5>Skill Check</h5>
-          <div class="check-row">
-            <span class="check"><span class="check-skill">Negotiation</span><span class="check-diff"><span class="dd"></span><span class="dd"></span><span class="dd"></span></span></span>
-            <span class="check"><span class="check-skill">Knowledge (Lore)</span><span class="check-diff"><span class="dd"></span><span class="dd"></span><span class="dd"></span></span><span class="check-mod mod-boost">+1 Boost (respect for antiquities)</span></span>
-          </div>
-          <p style="font-size:0.8rem;margin-top:0.4rem;"><em>&minus;1 Setback if rude or dismissive.</em></p>
-        </div>
-      </div>
-    </div>
-
-    <div class="contact-block reveal d3">
-      <h4>Renna</h4>
-      <span class="contact-role">Mechanic, Black Spire Station &mdash; Ship &amp; Equipment Intel</span>
-      <div class="contact-meta">
-        <div class="contact-meta-item">
-          <h5>Key Information</h5>
-          <p>Ships with Imperial design elements requiring unusual repairs. Specific parts related to child containment systems &mdash; recognizable to anyone with Mechanics 3 or higher. Potential hidden landing sites mentioned by clients requesting remote fuel caches.</p>
-        </div>
-        <div class="contact-meta-item">
-          <h5>Leads Generated</h5>
-          <p>Inspect suspicious ships still in dock. Locate hidden landing areas using fuel cache delivery records. Analyze containment-related parts to narrow the shuttle type.</p>
-        </div>
-        <div class="contact-meta-item">
-          <h5>Skill Check</h5>
-          <div class="check-row">
-            <span class="check"><span class="check-skill">Mechanics</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span></span>
-            <span class="check"><span class="check-skill">Streetwise</span><span class="check-diff"><span class="dd"></span><span class="dd"></span></span><span class="check-mod mod-boost">+1 Boost (offer repair assistance)</span></span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<div class="divider"><span>///&nbsp;&nbsp;INJECTABLE ENCOUNTERS&nbsp;&nbsp;///</span></div>
-
-<section id="injectable">
-  <div class="container">
-    <div class="sec-label">Combat Design</div>
-    <h2 class="sec-title">Injectable Combat Encounters</h2>
-    <p class="tracker-note">Five designed combat encounters built to drop into the investigation at any point without disrupting narrative flow. Each can be deployed when the party needs pressure, a shift in stakes, or a change in pacing.</p>
-
-    <div class="combat-enc reveal">
-      <div class="combat-enc-head">
-        <span class="combat-enc-num">01</span>
-        <div class="combat-enc-title">Ambush by Disguised Thugs</div>
-        <div class="tags"><span class="tag t-b">Combat</span><span class="tag t-i">Intel</span></div>
-      </div>
-      <div class="combat-enc-body">
-        <div class="combat-meta">
-          <h5>Force Composition</h5>
-          <p><strong>4 Disguised Thugs</strong> (Stat Block: &ldquo;Thug&rdquo;). Posing as common criminals, these operatives attempt to steal or destroy evidence the party has accumulated.</p>
-        </div>
-        <div class="combat-meta">
-          <h5>Location</h5>
-          <p>Back alley or marketplace. Can be triggered by any evidence acquisition &mdash; the memory core, the puzzle box, or the Zephyr manifests all make viable triggers.</p>
-        </div>
-        <div class="combat-meta">
-          <h5>Clues</h5>
-          <p>Unusual payment methods traceable to Imperial accounts. Concealed Imperial equipment under civilian gear. Orders hidden in coded messages on their persons.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="combat-enc reveal d1">
-      <div class="combat-enc-head">
-        <span class="combat-enc-num">02</span>
-        <div class="combat-enc-title">Confrontation with Undercover Scouts</div>
-        <div class="tags"><span class="tag t-b">Combat</span><span class="tag t-s">Social</span></div>
-      </div>
-      <div class="combat-enc-body">
-        <div class="combat-meta">
-          <h5>Force Composition</h5>
-          <p><strong>2 Undercover Imperial Scouts</strong> (Stat Block: &ldquo;Imperial Scout&rdquo; with civilian disguises). Obstructing the party through intimidation or escalating to violence.</p>
-        </div>
-        <div class="combat-meta">
-          <h5>Location</h5>
-          <p>Various urban areas within the outpost. Can be layered into any scene where the party has been asking too many visible questions.</p>
-        </div>
-        <div class="combat-meta">
-          <h5>Clues</h5>
-          <p>Hidden Imperial insignia under clothing. Coded messages in their commlinks. Concealed surveillance equipment that mirrors what was found in the R4 unit.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="combat-enc reveal d2">
-      <div class="combat-enc-head">
-        <span class="combat-enc-num">03</span>
-        <div class="combat-enc-title">Attack by Sabotaged Security Droids</div>
-        <div class="tags"><span class="tag t-b">Combat</span><span class="tag t-i">Intel</span></div>
-      </div>
-      <div class="combat-enc-body">
-        <div class="combat-meta">
-          <h5>Force Composition</h5>
-          <p><strong>3 Sabotaged Security Droids</strong> (Stat Block: &ldquo;Imperial Security Droid&rdquo; with altered appearance). Disguised as standard security units, activated to attack at a critical investigative juncture.</p>
-        </div>
-        <div class="combat-meta">
-          <h5>Location</h5>
-          <p>Research facility, mechanic&rsquo;s workshop, or another investigative site. Particularly effective during the Zephyr Hauling infiltration.</p>
-        </div>
-        <div class="combat-meta">
-          <h5>Clues</h5>
-          <p>Evidence of Imperial tampering visible on Mechanics check 2. Encrypted communications found in destroyed chassis pointing toward Visra&rsquo;s operation.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="combat-enc reveal d3">
-      <div class="combat-enc-head">
-        <span class="combat-enc-num">04</span>
-        <div class="combat-enc-title">Encounter with Double Agents</div>
-        <div class="tags"><span class="tag t-b">Combat</span><span class="tag t-s">Social</span><span class="tag t-f">Deception</span></div>
-      </div>
-      <div class="combat-enc-body">
-        <div class="combat-meta">
-          <h5>Force Composition</h5>
-          <p><strong>2 Double Agents</strong> (Stat Block: &ldquo;Imperial Intelligence Agent&rdquo; with civilian disguise) + <strong>2 Hired Guns</strong> (Stat Block: &ldquo;Mercenary&rdquo;). Imperial agents posing as residents, attempting to mislead before confronting.</p>
-        </div>
-        <div class="combat-meta">
-          <h5>Location</h5>
-          <p>Bars, cafes, or social hubs within Black Spire. Most effective during the Phase 1 witness canvass &mdash; can be injected as a false lead that turns hostile.</p>
-        </div>
-        <div class="combat-meta">
-          <h5>Clues</h5>
-          <p>Inconsistencies in backstories on Insight check 2. Possession of Imperial technology under civilian clothes. Hidden coded messages pointing toward Caelum Rendell&rsquo;s network.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="combat-enc reveal d4">
-      <div class="combat-enc-head">
-        <span class="combat-enc-num">05</span>
-        <div class="combat-enc-title">Showdown with Visra&rsquo;s Covert Operative</div>
-        <div class="tags"><span class="tag t-b">Combat</span><span class="tag t-v">High Stakes</span></div>
-      </div>
-      <div class="combat-enc-body">
-        <div class="combat-meta">
-          <h5>Force Composition</h5>
-          <p><strong>2 Concealed Imperial Operatives</strong> (&ldquo;Imperial Intelligence Agent&rdquo; with modifications) + <strong>3 Undercover Stormtroopers</strong> (&ldquo;Imperial Stormtrooper&rdquo; with civilian disguises). Well-coordinated team led by one of Visra&rsquo;s direct operatives.</p>
-        </div>
-        <div class="combat-meta">
-          <h5>Location</h5>
-          <p>Seemingly innocent business front or secluded location in the outpost. Deployed when the party is close to triangulating the landing site &mdash; a last-ditch effort to end the investigation before it reaches the canyon.</p>
-        </div>
-        <div class="combat-meta">
-          <h5>Clues</h5>
-          <p>Concealed Imperial orders naming the landing area. Hidden safe house coordinates. A trail of evidence that, combined with earlier intel, confirms the triangulation.</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<div class="divider"><span>///&nbsp;&nbsp;ENCOUNTER LOCATIONS&nbsp;&nbsp;///</span></div>
-
-<section id="maps">
-  <div class="container">
-    <div class="sec-label">Operational Maps</div>
-    <h2 class="sec-title">Locations</h2>
-    <div class="maps-grid">
-      <div class="map-card reveal">
-        <img src="maps/black-spire-used.jpg" alt="Black Spire Outpost">
-        <div class="map-label"><strong>Black Spire Outpost</strong><span>Hub &mdash; Investigation &amp; Both Pursuits</span></div>
-      </div>
-      <div class="map-card reveal d1">
-        <img src="maps/residences.jpg" alt="Residences">
-        <div class="map-label"><strong>Residences</strong><span>Witness Canvass</span></div>
-      </div>
-      <div class="map-card reveal d2">
-        <img src="maps/colony-market.jpg" alt="Colony Market">
-        <div class="map-label"><strong>Colony Market</strong><span>Witness Canvass &amp; Droid Identification</span></div>
-      </div>
-      <div class="map-card reveal d3">
-        <img src="maps/cantina.jpg" alt="Oga's Cantina">
-        <div class="map-label"><strong>Oga&rsquo;s Cantina</strong><span>Caelum Rendell Encounter</span></div>
-      </div>
-      <div class="map-card reveal d4">
-        <img src="maps/docking-bay.jpg" alt="Docking Bay">
-        <div class="map-label"><strong>Docking Bay &amp; Warehouses</strong><span>Zephyr Hauling &mdash; Droid Capture &amp; Infiltration</span></div>
-      </div>
-      <div class="map-card reveal d5">
-        <img src="maps/imperial-landing-site.jpg" alt="Imperial Landing Site">
-        <div class="map-label"><strong>Imperial Landing Site</strong><span>Final Encounter &mdash; Captain Visra</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section id="technical">
-  <div class="container">
-    <div class="sec-label">Implementation</div>
-    <h2 class="sec-title">Technical Setup</h2>
-    <table class="tech-table reveal">
-      <thead><tr><th>System</th><th>Details</th></tr></thead>
-      <tbody>
-        <tr><td>Foundry VTT v13</td><td>Full campaign deployment using FFG Star Wars RPG system. Compendium packs configured for the complete OggDude dataset: species, careers, specializations, talents, gear, weapons, adversaries.</td></tr>
-        <tr><td>Quest Tracker</td><td>Live objective journal with hidden/revealed sub-objective structure. Main objectives visible to players throughout; sub-objectives pushed to visible in real time as discoveries were made during play.</td></tr>
-        <tr><td>Stat Blocks</td><td>Published FFG Edge of the Empire and Age of Rebellion stat blocks used as a baseline for all NPCs, with targeted skill and talent adjustments for named characters. Theatre of the mind combat &mdash; no grid play.</td></tr>
-        <tr><td>Narrative Dice Macro</td><td>Custom script macro covering advantage, threat, triumph, and despair spend options across all 30+ skill categories. Eliminated mid-session rulebook interruptions.</td></tr>
-        <tr><td>Cinematic Scenes</td><td>Hyperspace entry and exit sequences via video backgrounds, galaxy map scene with active party token, space and planetary vehicle combat scenes.</td></tr>
-        <tr><td>Custom Cheat Sheet</td><td>Redesigned player reference PDF for the FFG narrative dice system, distributed to all players before session one.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-l">Children of the Rim</div>
-  <div class="footer-r">
-    <div>FFG Star Wars RPG &nbsp;&middot;&nbsp; Black Spire Outpost, Batuu</div>
-    <div>Aug 2023 &ndash; Jan 2024 &nbsp;&middot;&nbsp; Six Sessions</div>
-    <div>FFG Star Wars RPG &nbsp;&middot;&nbsp; Quest Design Portfolio</div>
-    <div><a href="uiux.html" style="color:var(--gold-d);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gold-d)'">UI Systems Engineering Portfolio →</a></div>
-  </div>
-</footer>
-
-<div id="lightbox" role="dialog" aria-modal="true">
-  <button id="lightbox-close" aria-label="Close">&times;</button>
-  <img id="lightbox-img" src="" alt="">
-</div>
-
-<script>
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.06 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-function countUp(el, target, duration) {
-  const start = performance.now();
-  const tick = now => {
-    const t = Math.min((now - start) / duration, 1);
-    el.textContent = Math.round((1 - Math.pow(1 - t, 3)) * target);
-    if (t < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
-const heroObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      document.querySelectorAll('.stat .val[data-target]').forEach((el, i) => {
-        setTimeout(() => countUp(el, parseInt(el.dataset.target), 1800), i * 140);
-      });
-      heroObs.disconnect();
-    }
-  });
-}, { threshold: 0.3 });
-const row = document.querySelector('.stats-row');
-if (row) heroObs.observe(row);
-
-// Lightbox
-const lb = document.getElementById('lightbox');
-const lbImg = document.getElementById('lightbox-img');
-const lbClose = document.getElementById('lightbox-close');
-
-document.querySelectorAll('.map-card img').forEach(img => {
-  img.addEventListener('click', () => {
-    lbImg.src = img.src;
-    lbImg.alt = img.alt;
-    lb.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  });
-});
-
-function closeLightbox() {
-  lb.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-lbClose.addEventListener('click', closeLightbox);
-lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-</script>
 </body>
 </html>
