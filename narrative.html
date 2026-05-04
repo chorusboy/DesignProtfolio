@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Children of the Rim &mdash; Quest Design Portfolio</title>
+<title>Children of the Rim &mdash; Narrative Design Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -19,9 +19,10 @@
   --serif:  'Crimson Pro', Georgia, serif;
   --disp:   'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
   --purple: #7b2d8b; --blue-l: #5dade2; --blk-d: #8a1f1f;
+  --tc: #00b8c8; --tc-d: #005868;
 }
-html { scroll-behavior: smooth; }
-body { font-family: var(--serif); background: var(--bg); color: var(--cream); font-size: 18px; line-height: 1.7; overflow-x: hidden; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+body { font-family: var(--serif); background: var(--bg); color: var(--cream); font-size: 20px; line-height: 1.7; overflow-x: hidden; }
 
 body::after {
   content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.038;
@@ -40,8 +41,8 @@ nav {
 nav ul { list-style: none; display: flex; gap: 2.2rem; }
 nav a { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-d); text-decoration: none; transition: color 0.2s; }
 nav a:hover { color: var(--gold); }
-.nav-ext { color: var(--gold-d) !important; }
-.nav-ext:hover { color: var(--gold) !important; }
+.nav-ext { color: var(--tc-d) !important; }
+.nav-ext:hover { color: var(--tc) !important; }
 
 .hero {
   min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
@@ -228,9 +229,11 @@ section { padding: 7rem 0; position: relative; }
 .tech-table tr:last-child td { border-bottom: none; }
 .tech-table tr:hover td { background: var(--bg3); }
 
-footer { background: var(--bg); border-top: 1px solid var(--border); padding: 3rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-.footer-l { font-family: var(--disp); font-size: 1.5rem; letter-spacing: 0.06em; color: var(--gold-d); }
-.footer-r { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--border-l); text-align: right; line-height: 2; }
+footer { background: var(--bg); border-top: 1px solid var(--border); padding: 3rem; text-align: center; }
+.footer-links { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+footer a { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-d); text-decoration: none; transition: color 0.2s; }
+footer a:hover { color: var(--gold); }
+.footer-copy { font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.12em; color: var(--border-l); margin-top: 1.2rem; text-transform: uppercase; }
 
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -372,6 +375,7 @@ footer { background: var(--bg); border-top: 1px solid var(--border); padding: 3r
 /* ── Resume button ── */
 .resume-btn {
   display: inline-flex; align-items: center; gap: 0.5rem;
+  align-self: flex-start;
   margin-top: 2rem;
   padding: 0.55rem 1.4rem;
   border: 1px solid var(--gold);
@@ -388,7 +392,7 @@ footer { background: var(--bg); border-top: 1px solid var(--border); padding: 3r
 <body>
 
 <nav>
-  <span class="nav-id">Mission Dossier &mdash; Children of the Rim</span>
+  <a class="nav-id" href="#top">Narrative Designer</a>
   <ul>
     <li><a href="#brief">Brief</a></li>
     <li><a href="#tracker">Quests</a></li>
@@ -402,13 +406,13 @@ footer { background: var(--bg); border-top: 1px solid var(--border); padding: 3r
     <li><a href="#injectable">Combat</a></li>
     <li><a href="#maps">Maps</a></li>
     <li><a href="#technical">Tech</a></li>
-    <li><a class="nav-ext" href="uiux.html">UI Portfolio →</a></li>
+    <li><a class="nav-ext" href="index.html">Jonathan Rebar</a></li>
   </ul>
 </nav>
 
 <header class="hero">
   <div class="scan"></div>
-  <p class="eyebrow">Quest Design Portfolio &nbsp;&middot;&nbsp; Game Master &amp; Campaign Designer</p>
+  <p class="eyebrow">Narrative Design Portfolio &nbsp;&middot;&nbsp; Game Master &amp; Campaign Designer</p>
   <div class="hero-title">
     <span class="ep">Shadows of the Lost &nbsp;&middot;&nbsp; Episode I</span>
     <span class="main">Children</span>
@@ -416,10 +420,10 @@ footer { background: var(--bg); border-top: 1px solid var(--border); padding: 3r
   </div>
   <p class="hero-sub">An investigative campaign built around staged information release, branching encounter resolution, and moral complexity embedded in the party itself. Designed and run as GM over six sessions using FFG Star Wars RPG on Foundry VTT.</p>
   <div class="stats-row">
-    <div class="stat"><span class="val" data-target="6">0</span><span class="lbl">Sessions</span></div>
-    <div class="stat"><span class="val" data-target="6">0</span><span class="lbl">Players</span></div>
-    <div class="stat"><span class="val" data-target="6">0</span><span class="lbl">Locations</span></div>
-    <div class="stat"><span class="val" data-target="4">0</span><span class="lbl">Key NPCs</span></div>
+    <div class="stat"><span class="val">6</span><span class="lbl">Sessions</span></div>
+    <div class="stat"><span class="val">6</span><span class="lbl">Players</span></div>
+    <div class="stat"><span class="val">6</span><span class="lbl">Locations</span></div>
+    <div class="stat"><span class="val">4</span><span class="lbl">Key NPCs</span></div>
   </div>
   <a class="resume-btn" href="jonathan_rebar_quest_designer.docx" download="Jonathan_Rebar_Resume.docx">
     <svg viewBox="0 0 16 16"><path d="M8 12l-4-4h2.5V2h3v6H12L8 12zm-5 2h10v-1.5H3V14z"/></svg>
@@ -1355,13 +1359,13 @@ footer { background: var(--bg); border-top: 1px solid var(--border); padding: 3r
 </section>
 
 <footer>
-  <div class="footer-l">Children of the Rim</div>
-  <div class="footer-r">
-    <div>FFG Star Wars RPG &nbsp;&middot;&nbsp; Black Spire Outpost, Batuu</div>
-    <div>Aug 2023 &ndash; Jan 2024 &nbsp;&middot;&nbsp; Six Sessions</div>
-    <div>FFG Star Wars RPG &nbsp;&middot;&nbsp; Quest Design Portfolio</div>
-    <div><a href="uiux.html" style="color:var(--gold-d);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gold-d)'">UI Systems Engineering Portfolio →</a></div>
+  <div class="footer-links">
+    <a href="#top">Back to Top</a>
+    <a href="uiux.html">View UI Systems Portfolio</a>
+    <a href="mailto:chorusboy@gmail.com">chorusboy@gmail.com</a>
+    <a href="https://linkedin.com/in/jonathanrebar/">LinkedIn</a>
   </div>
+  <div class="footer-copy">Jonathan Rebar &mdash; Narrative Design &mdash; 2026</div>
 </footer>
 
 <div id="lightbox" role="dialog" aria-modal="true">
@@ -1375,27 +1379,6 @@ const obs = new IntersectionObserver(entries => {
 }, { threshold: 0.06 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-function countUp(el, target, duration) {
-  const start = performance.now();
-  const tick = now => {
-    const t = Math.min((now - start) / duration, 1);
-    el.textContent = Math.round((1 - Math.pow(1 - t, 3)) * target);
-    if (t < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
-const heroObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      document.querySelectorAll('.stat .val[data-target]').forEach((el, i) => {
-        setTimeout(() => countUp(el, parseInt(el.dataset.target), 1800), i * 140);
-      });
-      heroObs.disconnect();
-    }
-  });
-}, { threshold: 0.3 });
-const row = document.querySelector('.stats-row');
-if (row) heroObs.observe(row);
 
 // Lightbox
 const lb = document.getElementById('lightbox');

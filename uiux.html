@@ -1,962 +1,1945 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jonathan Rebar — UI Systems Engineering</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg: #050810; --bg2: #080c18; --bg3: #0c1020; --bg4: #111628;
-  --tc: #00b8c8; --tc-b: #00d8ec; --tc-d: #005868;
-  --cream: #e8e0cc; --cream-d: #b0a898;
-  --border: #181d32; --border-l: #24293e;
-  --mono: 'Share Tech Mono', monospace;
-  --serif: 'Crimson Pro', Georgia, serif;
-  --disp: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
-  --cy: #e8c040; --cg: #28b463; --ct: #17a589; --cp: #8e44ad;
-}
-html { scroll-behavior: smooth; scroll-padding-top: 60px; }
-body { font-family: var(--serif); background: var(--bg); color: var(--cream); font-size: 20px; line-height: 1.7; overflow-x: hidden; }
-body::after {
-  content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.038;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 400px 400px;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jonathan Rebar — UI Systems Engineering and Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* NAV */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 3rem; height: 52px;
-  background: rgba(5,8,16,0.92); backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-.nav-id { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.18em; color: var(--tc); text-transform: uppercase; text-decoration: none; }
-nav ul { list-style: none; display: flex; gap: 2rem; }
-nav a { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream-d); text-decoration: none; transition: color 0.2s; }
-nav a:hover { color: var(--tc); }
-.nav-ext { color: var(--tc-d) !important; }
-.nav-ext:hover { color: var(--tc) !important; }
+    :root {
+      --bg: #050810;
+      --bg2: #080c18;
+      --bg3: #0c1020;
+      --bg4: #111628;
+      --tc: #00b8c8;
+      --tc-b: #00d8ec;
+      --tc-d: #005868;
+      --cream: #e8e0cc;
+      --cream-d: #b0a898;
+      --border: #181d32;
+      --border-l: #24293e;
+      --mono: 'Share Tech Mono', monospace;
+      --serif: 'Crimson Pro', Georgia, serif;
+      --disp: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+      --cy: #e8c040;
+      --cg: #28b463;
+      --ct: #17a589;
+      --cp: #8e44ad;
+    }
 
-/* HERO */
-.hero {
-  min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
-  padding: 8rem 3rem 5rem; position: relative; overflow: hidden; background: var(--bg);
-}
-.hero::before {
-  content: ''; position: absolute; top: -10%; left: -10%; width: 70%; height: 80%;
-  background: radial-gradient(ellipse, rgba(0,184,200,0.05) 0%, transparent 70%); pointer-events: none;
-}
-.hero-fade {
-  position: absolute; bottom: 0; left: 0; right: 0; height: 160px;
-  background: linear-gradient(0deg, var(--bg) 0%, transparent 100%); pointer-events: none;
-}
-.scan {
-  position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.08) 3px, rgba(0,0,0,0.08) 4px);
-}
-.eyebrow { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.22em; color: var(--tc); text-transform: uppercase; margin-bottom: 1.4rem; display: flex; align-items: center; gap: 1.2rem; }
-.eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--tc); }
-.hero-title { font-family: var(--disp); line-height: 0.92; letter-spacing: 0.01em; margin-bottom: 0.5rem; }
-.hero-title .ep { font-size: clamp(1rem, 2.5vw, 1.8rem); color: var(--cream-d); display: block; }
-.hero-title .main { font-size: clamp(4.5rem, 13vw, 11rem); color: var(--cream); display: block; text-shadow: 0 0 80px rgba(0,184,200,0.1); }
-.hero-title .sub-title { font-size: clamp(2rem, 5vw, 4.5rem); color: var(--tc); display: block; letter-spacing: 0.04em; }
-.hero-sub { font-family: var(--serif); font-size: 1.05rem; font-style: italic; color: var(--cream-d); max-width: 540px; margin: 1.5rem 0 3rem; font-weight: 300; line-height: 1.72; }
-.stats-row { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--border-l); width: fit-content; max-width: 100%; }
-.stat { padding: 1rem 2rem; border-right: 1px solid var(--border-l); min-width: 110px; }
-.stat:last-child { border-right: none; }
-.stat .val { font-family: var(--disp); font-size: 2.4rem; color: var(--tc); line-height: 1; display: block; }
-.stat .lbl { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream-d); display: block; margin-top: 0.2rem; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 60px;
+    }
 
-/* LAYOUT */
-section { padding: 5rem 0; position: relative; }
-.bg2 { background: var(--bg2); }
-.container { max-width: 1400px; margin: 0 auto; padding: 0 3rem; }
+    body {
+      font-family: var(--serif);
+      background: var(--bg);
+      color: var(--cream);
+      font-size: 20px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
 
-/* DIVIDER */
-.divider { display: flex; align-items: center; gap: 1.5rem; padding: 0 3rem; }
-.divider::before { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--border-l)); }
-.divider::after  { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border-l), transparent); }
-.divider span { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.2em; color: var(--border-l); white-space: nowrap; padding: 0 0.5rem; }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 400px 400px;
+    }
 
-/* SECTION LABELS */
-.sec-label { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.22em; color: var(--tc-d); text-transform: uppercase; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.8rem; }
-.sec-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--tc-d); }
-.sec-title { font-family: var(--disp); font-size: clamp(2rem, 5vw, 3.6rem); color: var(--cream); line-height: 0.95; letter-spacing: 0.02em; margin-bottom: 1.2rem; }
-.sec-intro { font-size: 0.96rem; color: var(--cream-d); max-width: 900px; line-height: 1.75; margin-bottom: 2rem; }
-.sec-intro strong { color: var(--cream); font-weight: 500; }
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 52px;
+      background: rgba(5, 8, 16, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
 
-/* ABOUT */
-.about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; margin-bottom: 3.5rem; align-items: start; }
-.about-blurb p { font-size: 1rem; color: var(--cream-d); line-height: 1.78; }
-.about-blurb p + p { margin-top: 1rem; }
-.about-blurb strong { color: var(--cream); font-weight: 500; }
-.meta-panel { background: var(--bg3); border: 1px solid var(--border-l); padding: 1.5rem; }
-.meta-row { display: flex; padding: 0.5rem 0; border-bottom: 1px solid var(--border); align-items: baseline; gap: 0.8rem; }
-.meta-row:last-child { border-bottom: none; }
-.meta-k { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream-d); min-width: 85px; flex-shrink: 0; }
-.meta-v { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; color: var(--tc); }
+    .nav-id {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      color: var(--tc);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
 
-/* CREDITS */
-.cred-label { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--tc-d); margin-bottom: 0.9rem; }
-.cred-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); }
-.cred { background: var(--bg3); padding: 1rem 1.2rem; border-top: 2px solid var(--border-l); }
-.cred.feat { background: var(--bg4); border-top-color: var(--tc); }
-.cred-stamp { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tc); margin-bottom: 0.4rem; }
-.cred-game { font-family: var(--disp); font-size: 1.4rem; letter-spacing: 0.04em; color: var(--cream); line-height: 1.1; margin-bottom: 0.2rem; }
-.cred.feat .cred-game { color: var(--tc-b); }
-.cred-studio { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; color: var(--cream-d); line-height: 1.5; display: block; }
-.cred-eng { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.06em; color: var(--tc-d); display: block; margin-top: 0.2rem; }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
 
-/* IMAGE + CALLOUT SIDE-BY-SIDE */
-.img-annotated {
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 1.5rem;
-  align-items: center;
-  margin-top: 2.5rem;
-}
-.img-side { }
-.img-side img { width: 100%; display: block; border: 1px solid var(--border-l); }
-.img-label { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream-d); margin-bottom: 0.5rem; }
+    nav a {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-d);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
 
-/* CALLOUTS — vertical stack in right column */
-.callouts { display: flex; flex-direction: column; gap: 0.7rem; }
-.callout { display: flex; background: var(--bg2); border: 1px solid var(--border); }
-.cb { width: 4px; flex-shrink: 0; }
-.cc { flex: 1; padding: 0.8rem 1rem; }
-.cl { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.38rem; }
-.callout p { font-size: 0.83rem; color: var(--cream-d); line-height: 1.65; }
-.callout p + p { margin-top: 0.4rem; }
-.callout strong { color: var(--cream); font-weight: 500; }
-.callout code { font-family: var(--mono); font-size: 0.78rem; background: var(--bg3); padding: 0.1rem 0.3rem; color: var(--tc); }
-.cy .cb { background: var(--cy); } .cy .cl { color: var(--cy); }
-.cg .cb { background: var(--cg); } .cg .cl { color: var(--cg); }
-.ct .cb { background: var(--ct); } .ct .cl { color: var(--ct); }
-.cp .cb { background: var(--cp); } .cp .cl { color: var(--cp); }
+    nav a:hover {
+      color: var(--tc);
+    }
 
-/* SUB-BLOCKS */
-.sub-block { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border); }
-.sub-title { font-family: var(--disp); font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--cream); letter-spacing: 0.04em; margin-bottom: 0.7rem; }
-.sub-intro { font-size: 0.9rem; color: var(--cream-d); line-height: 1.72; margin-bottom: 0; max-width: 900px; }
-.sub-intro strong { color: var(--cream); font-weight: 500; }
+    .nav-ext {
+      color: var(--cy) !important;
+    }
 
-/* TOOLTIP GALLERY */
-.tg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
-.tg-item img { width: 100%; display: block; border: 1px solid var(--border-l); }
-.tg-title { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tc); margin: 0.6rem 0 0.3rem; }
-.tg-desc { font-size: 0.8rem; color: var(--cream-d); line-height: 1.62; }
-.tg-desc strong { color: var(--cream); font-weight: 500; }
+    .nav-ext:hover {
+      color: #f0d060 !important;
+    }
 
-/* REPLAY STATE COMPARISON */
-.replay-states { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
-.replay-state img { width: 100%; display: block; border: 1px solid var(--border-l); }
-.state-label { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tc); margin: 0.5rem 0 0.35rem; }
-.state-note { font-size: 0.82rem; color: var(--cream-d); line-height: 1.65; }
-.state-note strong { color: var(--cream); font-weight: 500; }
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+    }
 
-/* REVEAL */
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
-.reveal.in { opacity: 1; transform: none; }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      left: -10%;
+      width: 70%;
+      height: 80%;
+      background: radial-gradient(ellipse, rgba(0, 184, 200, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
 
-/* FOOTER */
-footer { padding: 3rem; border-top: 1px solid var(--border); text-align: center; background: var(--bg); }
-.footer-links { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
-footer a { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-d); text-decoration: none; transition: color 0.2s; }
-footer a:hover { color: var(--tc); }
-.footer-copy { font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.12em; color: var(--border-l); margin-top: 1.2rem; text-transform: uppercase; }
-.resume-btn {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  margin-top: 2rem; padding: 0.55rem 1.4rem;
-  border: 1px solid var(--tc); color: var(--tc);
-  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.15em;
-  text-transform: uppercase; text-decoration: none; background: transparent;
-  transition: background .18s, color .18s;
-}
-.resume-btn:hover { background: var(--tc); color: #050810; }
-.resume-btn svg { width: 0.9em; height: 0.9em; fill: currentColor; }
+    .hero-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 160px;
+      background: linear-gradient(0deg, var(--bg) 0%, transparent 100%);
+      pointer-events: none;
+    }
 
-/* RESPONSIVE */
-@media (max-width: 1100px) {
-  .img-annotated { grid-template-columns: 1fr 300px; }
-}
-@media (max-width: 960px) {
-  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-  .cred-grid { grid-template-columns: repeat(2, 1fr); }
-  .img-annotated { grid-template-columns: 1fr; }
-  .img-side { position: static; }
-  .tg-grid { grid-template-columns: repeat(2, 1fr); }
-  .replay-states { grid-template-columns: 1fr; }
-  nav ul { gap: 1.2rem; }
-  .container { padding: 0 1.5rem; }
-}
-@media (max-width: 640px) {
-  .cred-grid { grid-template-columns: 1fr; }
-  .tg-grid { grid-template-columns: 1fr; }
-  .stats-row { width: 100%; }
-  .stat { min-width: 0; flex: 1 1 auto; }
-  nav ul { display: none; }
-}
-</style>
+    .scan {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0, 0, 0, 0.08) 3px, rgba(0, 0, 0, 0.08) 4px);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      color: var(--tc);
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--tc);
+    }
+
+    .hero-title {
+      font-family: var(--disp);
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title .ep {
+      font-size: clamp(1rem, 2.5vw, 1.8rem);
+      color: var(--cream-d);
+      display: block;
+    }
+
+    .hero-title .main {
+      font-size: clamp(4.5rem, 13vw, 11rem);
+      color: var(--cream);
+      display: block;
+      text-shadow: 0 0 80px rgba(0, 184, 200, 0.1);
+    }
+
+    .hero-title .sub-title {
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      color: var(--tc);
+      display: block;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-sub {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--cream-d);
+      max-width: 540px;
+      margin: 1.5rem 0 3rem;
+      font-weight: 300;
+      line-height: 1.72;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border: 1px solid var(--border-l);
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .stat {
+      padding: 1rem 2rem;
+      border-right: 1px solid var(--border-l);
+      min-width: 110px;
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat .val {
+      font-family: var(--disp);
+      font-size: 2.4rem;
+      color: var(--tc);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat .lbl {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-d);
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    /* LAYOUT */
+    section {
+      padding: 5rem 0;
+      position: relative;
+    }
+
+    .bg2 {
+      background: var(--bg2);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+
+    /* DIVIDER */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0 3rem;
+    }
+
+    .divider::before {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-l));
+    }
+
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-l), transparent);
+    }
+
+    .divider span {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      color: var(--border-l);
+      white-space: nowrap;
+      padding: 0 0.5rem;
+    }
+
+    /* SECTION LABELS */
+    .sec-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      color: var(--tc-d);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .sec-label::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 1px;
+      background: var(--tc-d);
+    }
+
+    .sec-title {
+      font-family: var(--disp);
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      color: var(--cream);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.2rem;
+    }
+
+    .sec-intro {
+      font-size: 0.96rem;
+      color: var(--cream-d);
+      max-width: 900px;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .sec-intro strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3.5rem;
+      align-items: start;
+    }
+
+    .about-blurb p {
+      font-size: 1rem;
+      color: var(--cream-d);
+      line-height: 1.78;
+    }
+
+    .about-blurb p+p {
+      margin-top: 1rem;
+    }
+
+    .about-blurb strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .meta-panel {
+      background: var(--bg3);
+      border: 1px solid var(--border-l);
+      padding: 1.5rem;
+    }
+
+    .meta-row {
+      display: flex;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+      gap: 0.8rem;
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+    }
+
+    .meta-k {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-d);
+      min-width: 120px;
+      flex-shrink: 0;
+    }
+
+    .meta-v {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      color: var(--tc);
+    }
+
+    /* CREDITS */
+    .cred-label {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--tc-d);
+      margin-bottom: 0.9rem;
+    }
+
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .cred {
+      background: var(--bg3);
+      padding: 1rem 1.2rem;
+      border-top: 2px solid var(--border-l);
+    }
+
+    .cred.feat {
+      background: var(--bg4);
+      border-top-color: var(--tc);
+    }
+
+    .cred-stamp {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--tc);
+      margin-bottom: 0.4rem;
+    }
+
+    .cred-game {
+      font-family: var(--disp);
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 0.2rem;
+    }
+
+    .cred.feat .cred-game {
+      color: var(--tc-b);
+    }
+
+    .cred-studio {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      color: var(--cream-d);
+      line-height: 1.5;
+      display: block;
+    }
+
+    .cred-eng {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      color: var(--tc-d);
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    /* IMAGE + CALLOUT SIDE-BY-SIDE */
+    .img-annotated {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      align-items: center;
+      margin-top: 2.5rem;
+    }
+
+    .img-side {}
+
+    .img-side img {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--border-l);
+    }
+
+    .img-label {
+      font-family: var(--mono);
+      font-size: 0.54rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-d);
+      margin-bottom: 0.5rem;
+    }
+
+    /* CALLOUTS — vertical stack in right column */
+    .callouts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .callout {
+      display: flex;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+    }
+
+    .cb {
+      width: 4px;
+      flex-shrink: 0;
+    }
+
+    .cc {
+      flex: 1;
+      padding: 0.8rem 1rem;
+    }
+
+    .cl {
+      font-family: var(--mono);
+      font-size: 0.54rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.38rem;
+    }
+
+    .callout p {
+      font-size: 0.83rem;
+      color: var(--cream-d);
+      line-height: 1.65;
+    }
+
+    .callout p+p {
+      margin-top: 0.4rem;
+    }
+
+    .callout strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .callout code {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: var(--bg3);
+      padding: 0.1rem 0.3rem;
+      color: var(--tc);
+    }
+
+    .cy .cb {
+      background: var(--cy);
+    }
+
+    .cy .cl {
+      color: var(--cy);
+    }
+
+    .cg .cb {
+      background: var(--cg);
+    }
+
+    .cg .cl {
+      color: var(--cg);
+    }
+
+    .ct .cb {
+      background: var(--ct);
+    }
+
+    .ct .cl {
+      color: var(--ct);
+    }
+
+    .cp .cb {
+      background: var(--cp);
+    }
+
+    .cp .cl {
+      color: var(--cp);
+    }
+
+    /* SUB-BLOCKS */
+    .sub-block {
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sub-title {
+      font-family: var(--disp);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--cream);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.7rem;
+    }
+
+    .sub-intro {
+      font-size: 0.9rem;
+      color: var(--cream-d);
+      line-height: 1.72;
+      margin-bottom: 0;
+      max-width: 900px;
+    }
+
+    .sub-intro strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    /* TOOLTIP GALLERY */
+    .tg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .tg-item img {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--border-l);
+    }
+
+    .tg-title {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tc);
+      margin: 0.6rem 0 0.3rem;
+    }
+
+    .tg-desc {
+      font-size: 0.8rem;
+      color: var(--cream-d);
+      line-height: 1.62;
+    }
+
+    .tg-desc strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    /* REPLAY STATE COMPARISON */
+    .replay-states {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .replay-state img {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--border-l);
+    }
+
+    .state-label {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tc);
+      margin: 0.5rem 0 0.35rem;
+    }
+
+    .state-note {
+      font-size: 0.82rem;
+      color: var(--cream-d);
+      line-height: 1.65;
+    }
+
+    .state-note strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      background: var(--bg);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cream-d);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer a:hover {
+      color: var(--tc);
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 0.52rem;
+      letter-spacing: 0.12em;
+      color: var(--border-l);
+      margin-top: 1.2rem;
+      text-transform: uppercase;
+    }
+
+    .resume-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      padding: 0.55rem 1.4rem;
+      border: 1px solid var(--tc);
+      color: var(--tc);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      background: transparent;
+      transition: background .18s, color .18s;
+    }
+
+    .resume-btn:hover {
+      background: var(--tc);
+      color: #050810;
+    }
+
+    .resume-btn svg {
+      width: 0.9em;
+      height: 0.9em;
+      fill: currentColor;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .img-annotated {
+        grid-template-columns: 1fr 300px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .cred-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .img-annotated {
+        grid-template-columns: 1fr;
+      }
+
+      .img-side {
+        position: static;
+      }
+
+      .tg-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .replay-states {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        gap: 1.2rem;
+      }
+
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cred-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tg-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-row {
+        width: 100%;
+      }
+
+      .stat {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+
+    /* HOVER ANNOTATIONS */
+    .img-wrap {
+      position: relative;
+      line-height: 0;
+    }
+
+    .img-wrap>img {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--border-l);
+    }
+
+    .img-side img {
+      border: none;
+    }
+
+    .hot {
+      position: absolute;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background .15s, border-color .15s;
+    }
+
+    .hot-cy {
+      --hc: var(--cy);
+      --hbg: rgba(232, 192, 64, 0.14);
+    }
+
+    .hot-cg {
+      --hc: var(--cg);
+      --hbg: rgba(40, 180, 99, 0.14);
+    }
+
+    .hot-ct {
+      --hc: var(--ct);
+      --hbg: rgba(23, 165, 137, 0.14);
+    }
+
+    .hot-cp {
+      --hc: var(--cp);
+      --hbg: rgba(142, 68, 173, 0.14);
+    }
+
+    .hot.lit,
+    .hot:hover {
+      background: var(--hbg);
+      border-color: var(--hc);
+    }
+
+    .callout.lit {
+      background: var(--bg4);
+    }
+
+    .cy.lit {
+      box-shadow: inset 3px 0 0 var(--cy);
+    }
+
+    .cg.lit {
+      box-shadow: inset 3px 0 0 var(--cg);
+    }
+
+    .ct.lit {
+      box-shadow: inset 3px 0 0 var(--ct);
+    }
+
+    .cp.lit {
+      box-shadow: inset 3px 0 0 var(--cp);
+    }
+  </style>
 </head>
+
 <body>
 
-<nav>
-  <a class="nav-id" href="#top">Jonathan Rebar</a>
-  <ul>
-    <li><a href="#about">Overview</a></li>
-    <li><a href="#s01">Landing</a></li>
-    <li><a href="#s02">Campaign</a></li>
-    <li><a href="#s03">HUD</a></li>
-    <li><a href="#s04">Tooltips</a></li>
-    <li><a href="#s06">Options</a></li>
-    <li><a href="#s05">Rebinding</a></li>
-    <li><a href="#s07">Replay</a></li>
-    <li><a href="#s08">Tooling</a></li>
-    <li><a class="nav-ext" href="quest.html">Quest Portfolio →</a></li>
-  </ul>
-</nav>
+  <nav>
+    <a class="nav-id" href="#top">UI Systems Engineer</a>
+    <ul>
+      <li><a href="#about">Overview</a></li>
+      <li><a href="#s01">Main Menu</a></li>
+      <li><a href="#s02">Campaign</a></li>
+      <li><a href="#s03">HUD</a></li>
+      <li><a href="#s04">Tooltips</a></li>
+      <li><a href="#s06">Options</a></li>
+      <li><a href="#s05">Rebinding</a></li>
+      <li><a href="#s07">Replay</a></li>
+      <li><a href="#s08">Tooling</a></li>
+      <li><a class="nav-ext" href="index.html">Jonathan Rebar</a></li>
+    </ul>
+  </nav>
 
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="scan"></div>
-  <div class="hero-fade"></div>
-  <div class="container">
-    <div class="eyebrow">UI Systems Engineering Portfolio</div>
-    <div class="hero-title">
-      <span class="ep">Jonathan Rebar</span>
-      <span class="main">UI</span>
-      <span class="sub-title">Systems Engineer</span>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="scan"></div>
+    <div class="hero-fade"></div>
+    <div class="container">
+      <div class="eyebrow">UI Systems Engineering and Design Portfolio</div>
+      <div class="hero-title">
+        <span class="ep">Jonathan Rebar</span>
+        <span class="main">UI</span>
+        <span class="sub-title">Systems Engineer</span>
+      </div>
+      <p class="hero-sub">15+ years building UI systems, input pipelines, and designer tooling for shipped AAA titles in
+        Unreal Engine.</p>
+      <div class="stats-row">
+        <div class="stat"><span class="val">15+</span><span class="lbl">Years</span></div>
+        <div class="stat"><span class="val">10+</span><span class="lbl">Shipped Titles</span></div>
+        <div class="stat"><span class="val">UE 3–5</span><span class="lbl">Engine Range</span></div>
+        <div class="stat"><span class="val">C++</span><span class="lbl">Primary Language</span></div>
+      </div>
+      <a class="resume-btn" href="jonathan_rebar_td.docx" download="Jonathan_Rebar_Resume.docx">
+        <svg viewBox="0 0 16 16">
+          <path d="M8 12l-4-4h2.5V2h3v6H12L8 12zm-5 2h10v-1.5H3V14z" />
+        </svg>
+        Download Resume
+      </a>
     </div>
-    <p class="hero-sub">15+ years building UI systems, input pipelines, and designer tooling for shipped AAA titles in Unreal Engine.</p>
-    <div class="stats-row">
-      <div class="stat"><span class="val">15+</span><span class="lbl">Years</span></div>
-      <div class="stat"><span class="val">10+</span><span class="lbl">Shipped Titles</span></div>
-      <div class="stat"><span class="val">UE3–5</span><span class="lbl">Engine Range</span></div>
-      <div class="stat"><span class="val">C++</span><span class="lbl">Primary Language</span></div>
-    </div>
-    <a class="resume-btn" href="jonathan_rebar_td.docx" download="Jonathan_Rebar_Resume.docx">
-      <svg viewBox="0 0 16 16"><path d="M8 12l-4-4h2.5V2h3v6H12L8 12zm-5 2h10v-1.5H3V14z"/></svg>
-      Download Resume
-    </a>
-  </div>
-</section>
+  </section>
 
-<!-- OVERVIEW + CREDITS -->
-<section id="about" class="bg2">
-  <div class="container">
-    <div class="sec-label">Overview</div>
-    <div class="about-grid">
-      <div class="about-blurb reveal">
-        <p>Jonathan Rebar is a senior UI systems engineer with 15+ years of game industry experience. Credits include Avowed, The Outer Worlds, Stormgate, Bioshock Collection, Sunset Overdrive PC, and Borderlands 3.</p>
-        <p>The work shown here focuses on systems built for Stormgate (Frost Giant Studios, 2022–2024): various components within the in-game HUD, menu architecture, the tooltip view model, input remapping foundations, designer tooling, and the replay interface.</p>
-      </div>
-      <div class="meta-panel reveal">
-        <div class="meta-row"><span class="meta-k">Studio</span><span class="meta-v">Frost Giant Studios</span></div>
-        <div class="meta-row"><span class="meta-k">Title</span><span class="meta-v">Stormgate (Early Access)</span></div>
-        <div class="meta-row"><span class="meta-k">Engine</span><span class="meta-v">Unreal Engine 5</span></div>
-        <div class="meta-row"><span class="meta-k">Framework</span><span class="meta-v">CommonUI / UMG / Slate / MVVM</span></div>
-        <div class="meta-row"><span class="meta-k">Input</span><span class="meta-v">Enhanced Input</span></div>
-        <div class="meta-row"><span class="meta-k">Architecture</span><span class="meta-v">MVVM</span></div>
-        <div class="meta-row"><span class="meta-k">Period</span><span class="meta-v">2022–2024</span></div>
-      </div>
-    </div>
-
-    <div class="cred-label">Shipped Credits</div>
-    <div class="cred-grid reveal">
-      <div class="cred feat">
-        <div class="cred-stamp">Featured Deep-Dive</div>
-        <div class="cred-game">Stormgate</div>
-        <span class="cred-studio">Frost Giant Studios · Sr. UI Engineer</span>
-        <span class="cred-eng">UE5 · 2022–2024</span>
-      </div>
-      <div class="cred">
-        <div class="cred-game">Avowed</div>
-        <span class="cred-studio">Obsidian Entertainment · UI Engineer</span>
-        <span class="cred-eng">UE5 · 2019–2022</span>
-      </div>
-      <div class="cred">
-        <div class="cred-game">The Outer Worlds</div>
-        <span class="cred-studio">Obsidian Entertainment · UI Engineer</span>
-        <span class="cred-eng">UE4 · 2019</span>
-      </div>
-      <div class="cred">
-        <div class="cred-game">Bioshock Collection</div>
-        <span class="cred-studio">Blind Squirrel Games · Sr. UI Engineer</span>
-        <span class="cred-eng">UE2 / UE3 · 2016–2017</span>
-      </div>
-      <div class="cred">
-        <div class="cred-game">Sunset Overdrive PC</div>
-        <span class="cred-studio">Blind Squirrel Games · Lead UI Engineer</span>
-        <span class="cred-eng">Custom C++ · 2017–2018</span>
-      </div>
-      <div class="cred">
-        <div class="cred-game">Borderlands 3</div>
-        <span class="cred-studio">Blind Squirrel Games · Sr. Software Engineer</span>
-        <span class="cred-eng">UE4 · Luna SDK · 2025</span>
-      </div>
-      <div class="cred">
-        <div class="cred-game">TopSpin 2K25</div>
-        <span class="cred-studio">Blind Squirrel Games · Sr. Software Engineer</span>
-        <span class="cred-eng">Proprietary · Luna SDK · 2025</span>
-      </div>
-      <div class="cred">
-        <div class="cred-game">Drifters</div>
-        <span class="cred-studio">Blind Squirrel Games · Lead UI Programmer</span>
-        <span class="cred-eng">UE4 · 2018–2019</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"><span>◆</span></div>
-
-<!-- S01: MAIN MENU NAVIGATION -->
-<section id="s01">
-  <div class="container">
-    <div class="sec-label">System 01 / 08</div>
-    <div class="sec-title">Main Menu Navigation</div>
-    <p class="sec-intro">The main menu is split into three independent widget layers — persistent top/bottom chrome, body, and background — so navigation events only replace the body without tearing down surrounding frame elements or interrupting background playback.</p>
-
-    <div class="img-annotated reveal">
-      <div class="img-side">
-        <img src="img/Frontend.png" alt="Stormgate main menu — labeled UI zones" loading="lazy">
-      </div>
-      <div class="callouts">
-        <div class="callout cy">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Navigation Bar</div>
-            <p>The top bar is a persistent layer independent of the screen body. Three mode tabs (Campaign, Versus, AI Skirmish) drive a body widget swap without tearing down the surrounding chrome — only the body is replaced, keeping transitions fast and the outer frame stable.</p>
-          </div>
+  <!-- OVERVIEW + CREDITS -->
+  <section id="about" class="bg2">
+    <div class="container">
+      <div class="sec-label">Overview</div>
+      <div class="about-grid">
+        <div class="about-blurb reveal">
+          <p>Jonathan Rebar is a senior UI systems engineer with 15+ years of game industry experience. Credits include
+            Avowed, The Outer Worlds, Stormgate, Bioshock Collection, Sunset Overdrive PC, and Borderlands 3.</p>
+          <p>The work shown here focuses on systems built for Stormgate (Frost Giant Studios, 2022–2024): various
+            components within the in-game HUD, menu architecture, the tooltip view model, input remapping foundations,
+            designer tooling, and the replay interface.</p>
         </div>
-        <div class="callout cp">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Background Video Player</div>
-            <p>A separate layer decoupled from navigation, sitting behind the body content. The video plays continuously across tab switches without restarting. The video asset is swappable per content update with no UI code changes required.</p>
+        <div class="meta-panel reveal">
+          <div class="meta-row"><span class="meta-k">Studio</span><span class="meta-v">Frost Giant Studios</span></div>
+          <div class="meta-row"><span class="meta-k">Title</span><span class="meta-v">Stormgate (Early Access)</span>
           </div>
+          <div class="meta-row"><span class="meta-k">Engine</span><span class="meta-v">Unreal Engine 5</span></div>
+          <div class="meta-row"><span class="meta-k">Framework</span><span class="meta-v">CommonUI / UMG / Slate /
+              MVVM</span></div>
+          <div class="meta-row"><span class="meta-k">Input</span><span class="meta-v">Enhanced Input</span></div>
+          <div class="meta-row"><span class="meta-k">Architecture</span><span class="meta-v">MVVM</span></div>
+          <div class="meta-row"><span class="meta-k">Period</span><span class="meta-v">2022–2024</span></div>
         </div>
-        <div class="callout ct">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Contextual CTA Button</div>
-            <p>A data-driven call-to-action that surfaces the most relevant destination based on current screen state. At the Ashes of Earth campaign launch this directed users directly into the new campaign. Label and target are configurable by production without an engineering change.</p>
-          </div>
+      </div>
+
+      <div class="cred-label">Shipped Credits</div>
+      <div class="cred-grid reveal">
+        <div class="cred feat">
+          <div class="cred-stamp">Featured Deep-Dive</div>
+          <div class="cred-game">Stormgate</div>
+          <span class="cred-studio">Frost Giant Studios · Sr. UI Engineer</span>
+          <span class="cred-eng">UE5 · 2022–2024</span>
         </div>
-        <div class="callout cg">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Live Content Panel</div>
-            <p>Three independent data sources: a web-hosted announcement string updatable in real time without a build; live weekly challenge data from a web service; and static content cards (patch-updatable) that launch external pages for roadmap, known issues, and onboarding.</p>
-          </div>
+        <div class="cred">
+          <div class="cred-game">Avowed</div>
+          <span class="cred-studio">Obsidian Entertainment · UI Engineer</span>
+          <span class="cred-eng">UE5 · 2019–2022</span>
+        </div>
+        <div class="cred">
+          <div class="cred-game">The Outer Worlds</div>
+          <span class="cred-studio">Obsidian Entertainment · UI Engineer</span>
+          <span class="cred-eng">UE4 · 2019</span>
+        </div>
+        <div class="cred">
+          <div class="cred-game">Bioshock Collection</div>
+          <span class="cred-studio">Blind Squirrel Games · Sr. UI Engineer</span>
+          <span class="cred-eng">UE2 / UE3 · 2016–2017</span>
+        </div>
+        <div class="cred">
+          <div class="cred-game">Sunset Overdrive PC</div>
+          <span class="cred-studio">Blind Squirrel Games · Lead UI Engineer</span>
+          <span class="cred-eng">Custom C++ · 2017–2018</span>
+        </div>
+        <div class="cred">
+          <div class="cred-game">Borderlands 3</div>
+          <span class="cred-studio">Blind Squirrel Games · Sr. Software Engineer</span>
+          <span class="cred-eng">UE4 · Luna SDK · 2025</span>
+        </div>
+        <div class="cred">
+          <div class="cred-game">TopSpin 2K25</div>
+          <span class="cred-studio">Blind Squirrel Games · Sr. Software Engineer</span>
+          <span class="cred-eng">Proprietary · Luna SDK · 2025</span>
+        </div>
+        <div class="cred">
+          <div class="cred-game">Drifters</div>
+          <span class="cred-studio">Blind Squirrel Games · Lead UI Programmer</span>
+          <span class="cred-eng">UE4 · 2018–2019</span>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="divider"><span>◆</span></div>
+  <div class="divider"><span>◆</span></div>
 
-<!-- S02: CAMPAIGN & MISSION BRIEFING -->
-<section id="s02" class="bg2">
-  <div class="container">
-    <div class="sec-label">System 02 / 08</div>
-    <div class="sec-title">Campaign &amp; Mission Select</div>
-    <p class="sec-intro">The campaign screen and mission briefing share a clean data handoff: the campaign screen references a mission data object per entry; the briefing screen receives that object on entry and binds its view model to it. Each screen owns its own data responsibility.</p>
+  <!-- S01: MAIN MENU NAVIGATION -->
+  <section id="s01">
+    <div class="container">
+      <div class="sec-label">System 01 / 08</div>
+      <div class="sec-title">Main Menu Navigation</div>
+      <p class="sec-intro">The main menu is split into three independent widget layers (persistent top/bottom chrome,
+        body, and background), so navigation events only replace the body without tearing down surrounding frame
+        elements or interrupting background playback.</p>
 
-    <div class="img-annotated reveal">
-      <div class="img-side">
-        <img src="img/CampaignScreen.png" alt="Stormgate campaign screen — labeled UI zones" loading="lazy">
-      </div>
-      <div class="callouts">
-        <div class="callout cy">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Movie Content Buttons</div>
-            <p>Interlude entries in the mission list use the same core content button type as mission entries, configured in the internal editor to reference video content rather than mission data. The film icon and label are driven entirely by that data object — no custom button class required.</p>
-          </div>
-        </div>
-        <div class="callout cg">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Shared View Model</div>
-            <p>Mission list entries, the right-side detail panel, and the contextual actions below are all bound to a single view model. That VM carries config data for all three green-boxed areas simultaneously — the list button, the detail content (title, description, background image), and the action buttons. Designers configure one data object and the entire screen responds.</p>
-          </div>
-        </div>
-        <div class="callout ct">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Contextual Action Buttons</div>
-            <p>Load options at the bottom respond to the selected mission's state, surfacing checkpoint and load options based on what the mission data reports about the player's save state. No per-mission button authoring required.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sub-block">
-      <div class="sub-title">Mission Briefing Screen</div>
-      <p class="sub-intro">A discrete mission data object is referenced by the campaign screen and passed into the briefing screen on entry as a clean handoff. The briefing screen's view model binds to it on arrival — the two screens share no internal state.</p>
       <div class="img-annotated reveal">
         <div class="img-side">
-          <img src="img/MissionBriefing.png" alt="Stormgate mission briefing — labeled UI zones" loading="lazy">
+          <div class="img-wrap">
+            <img src="img/Frontend.png" alt="Stormgate main menu — labeled UI zones" loading="lazy">
+            <div class="hot hot-cy" data-target="cy" style="left:2.9%;top:0.2%;width:63.3%;height:6.6%;"></div>
+            <div class="hot hot-cg" data-target="cg" style="left:4.4%;top:30.9%;width:32.3%;height:51.8%;"></div>
+            <div class="hot hot-cp" data-target="cp" style="left:42.8%;top:26.3%;width:51.5%;height:61.5%;"></div>
+            <div class="hot hot-ct" data-target="ct" style="left:4.4%;top:88.2%;width:15.4%;height:9.7%;"></div>
+          </div>
         </div>
         <div class="callouts">
-          <div class="callout cg">
-            <div class="cb"></div>
-            <div class="cc">
-              <div class="cl">Mission Data Panel</div>
-              <p>Bound to the mission data object passed in from the campaign screen. Pulls objectives, new unit and ability unlocks, location metadata, and other mission-specific content without any per-briefing authoring — whatever the data object defines is what appears.</p>
-            </div>
-          </div>
           <div class="callout cy">
             <div class="cb"></div>
             <div class="cc">
-              <div class="cl">Briefing Conversation</div>
-              <p>A separate sequenced conversation asset, decoupled from the mission data object. Plays through the portrait and dialogue area in order. Decoupling narrative from mission parameters keeps both independently authorable — designers update dialogue without touching mission parameters, and vice versa.</p>
+              <div class="cl">Navigation Bar</div>
+              <p>The top bar is a persistent layer independent of the screen body. Three mode tabs (Campaign, Versus, AI
+                Skirmish) drive a body widget swap without tearing down the surrounding chrome, only the body is
+                replaced, keeping transitions fast and the outer frame stable.</p>
             </div>
           </div>
           <div class="callout cp">
             <div class="cb"></div>
             <div class="cc">
-              <div class="cl">Per-Mission Difficulty Selector</div>
-              <p>Difficulty selection is scoped to the individual mission, not a global setting. Completing a mission at a higher difficulty unlocks that tier on future missions, creating a progression layer that feeds back upstream into the campaign selection screen.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"><span>◆</span></div>
-
-<!-- S03: IN-GAME HUD -->
-<section id="s03">
-  <div class="container">
-    <div class="sec-label">System 03 / 08</div>
-    <div class="sec-title">In-Game HUD</div>
-    <p class="sec-intro">The in-game HUD surfaces resource state, selection-driven command options, real-time unit vitals, and procedurally generated map data — all bound to live gameplay state through the view model layer with no direct coupling to gameplay objects.</p>
-
-    <div class="img-annotated reveal">
-      <div class="img-side">
-        <img src="img/InGameUI.png" alt="Stormgate in-game HUD — labeled UI zones" loading="lazy">
-      </div>
-      <div class="callouts">
-        <div class="callout cy">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Ability Tooltip</div>
-            <p>Driven by a view model bound to the currently hovered command button. Surfaces ability name, description, combat attributes, train time, and cost from the ability's data without any per-tooltip authoring.</p>
-          </div>
-        </div>
-        <div class="callout cg">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Command Bar</div>
-            <p>The primary in-game control surface: a resource header (game clock, primary and secondary resources, supply); macro buttons (Q–T) that fire at the nearest appropriate building without requiring a direct selection; and a context-sensitive command grid (two rows of five) that reconfigures entirely on selection change. The grid architecture supports per-faction, per-structure, and per-unit remapping.</p>
-          </div>
-        </div>
-        <div class="callout cp">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Selection → Live Data (two boxes)</div>
-            <p>Two connected boxes: the selected structure in the game world (top purple) and the live data panel it drives (bottom purple), showing name, owner, health, and active build progress in real time. The pairing visualizes the data flow — world selection feeds UI display.</p>
-          </div>
-        </div>
-        <div class="callout ct">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Minimap</div>
-            <p>Procedurally generated from map tile data rather than hand-authored per map. Multiple composited layers: terrain, resources, preplaced map structures, player-owned units and structures, fog of war showing real-time vision, and the camera frustum. Clicking anywhere on the minimap moves the camera to that position.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sub-block">
-      <div class="sub-title">Unit Info Panel &amp; Multi-Select</div>
-      <div class="img-annotated reveal">
-        <div class="img-side">
-          <img src="img/InGame2.png" alt="Stormgate in-game HUD clean view — labeled UI zones" loading="lazy">
-        </div>
-        <div class="callouts">
-          <div class="callout cy">
-            <div class="cb"></div>
-            <div class="cc">
-              <div class="cl">Command Bar</div>
-              <p>Clean view without tooltip open. Button states reflect selection: available abilities active, unavailable grayed, the entire grid reconfigures on selection change.</p>
-            </div>
-          </div>
-          <div class="callout cg">
-            <div class="cb"></div>
-            <div class="cc">
-              <div class="cl">Unit Info Panel</div>
-              <p>Adapts its layout to selection state. Single unit: attack and armor values, type specifiers (Mechanical, Light, etc.), and up to three upgrade or ability slots. Multi-unit: groups selected units by type with a portrait per group; health and energy bars render per group in real time. Changing focus within the panel updates the command card to show that group's abilities.</p>
+              <div class="cl">Background Video Player</div>
+              <p>A separate layer decoupled from navigation, sitting behind the body content. The video plays
+                continuously across tab switches without restarting. The video asset is swappable per content update
+                with no UI code changes required.</p>
             </div>
           </div>
           <div class="callout ct">
             <div class="cb"></div>
             <div class="cc">
-              <div class="cl">Minimap</div>
-              <p>Clean view at rest — terrain, resource, preplaced structure, and player unit layers all visible without gameplay action obscuring them.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sub-block">
-      <div class="sub-title">Group Selection</div>
-      <p class="sub-intro">The group selection panel links in-world selection state to three synchronized UI areas. Switching focus between unit groups updates all three simultaneously — no duplicate bindings, no per-group wiring.</p>
-      <div class="img-annotated reveal">
-        <div class="img-side">
-          <img src="img/InGameGroupSelect.png" alt="Stormgate group selection — labeled UI zones" loading="lazy">
-        </div>
-        <div class="callouts">
-          <div class="callout cy">
-            <div class="cb"></div>
-            <div class="cc">
-              <div class="cl">Active Selection Marquee</div>
-              <p>Drag selection in progress in the game world. The matching yellow highlight in the unit info panel links the in-world marquee and the UI panel visually — both indicate the same current selection state.</p>
+              <div class="cl">Contextual CTA Button</div>
+              <p>A data-driven call-to-action that surfaces the most relevant destination based on current screen state.
+                At the Ashes of Earth campaign launch this directed users directly into the new campaign. Label and
+                target are configurable by production without an engineering change.</p>
             </div>
           </div>
           <div class="callout cg">
             <div class="cb"></div>
             <div class="cc">
-              <div class="cl">Active Group + Command Card + Portrait</div>
-              <p>Three synchronized areas: the focused unit group highlighted in the info panel (with enlarged selection circles on those units in the world), the character portrait reflecting the focused unit type, and the command card updated to that group's abilities. All three update simultaneously on focus change.</p>
+              <div class="cl">Live Content Panel</div>
+              <p>Three independent data sources: a web-hosted announcement string updatable in real time without a
+                build; live weekly challenge data from a web service; and static content cards (patch-updatable) that
+                launch external pages for roadmap, known issues, and onboarding.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <!-- S02: CAMPAIGN & MISSION BRIEFING -->
+  <section id="s02" class="bg2">
+    <div class="container">
+      <div class="sec-label">System 02 / 08</div>
+      <div class="sec-title">Campaign &amp; Mission Select</div>
+      <p class="sec-intro">The campaign screen and mission briefing share a clean data handoff: the campaign screen
+        references a mission data object per entry; the briefing screen receives that object on entry and binds its view
+        model to it. Each screen owns its own data responsibility.</p>
+
+      <div class="img-annotated reveal">
+        <div class="img-side">
+          <div class="img-wrap">
+            <img src="img/CampaignScreen.png" alt="Stormgate campaign screen — labeled UI zones" loading="lazy">
+            <div class="hot hot-cy" data-target="cy" style="left:5.1%;top:22.8%;width:33.6%;height:10.2%;"></div>
+            <div class="hot hot-cg" data-target="cg" style="left:40.3%;top:22.2%;width:55.2%;height:61.3%;"></div>
+            <div class="hot hot-cg" data-target="cg" style="left:5.1%;top:36.1%;width:33.6%;height:8.0%;"></div>
+            <div class="hot hot-cg" data-target="cg" style="left:4.7%;top:88.7%;width:14.9%;height:8.9%;"></div>
+            <div class="hot hot-ct" data-target="ct" style="left:23.2%;top:87.6%;width:26.4%;height:6.9%;"></div>
+          </div>
+        </div>
+        <div class="callouts">
+          <div class="callout cy">
+            <div class="cb"></div>
+            <div class="cc">
+              <div class="cl">Movie Content Buttons</div>
+              <p>Interlude entries in the mission list use the same core content button type as mission entries,
+                configured in the internal editor to reference video content rather than mission data. The film icon and
+                label are driven entirely by that data object, no custom button class required.</p>
+            </div>
+          </div>
+          <div class="callout cg">
+            <div class="cb"></div>
+            <div class="cc">
+              <div class="cl">Shared View Model</div>
+              <p>Mission list entries, the right-side detail panel, and the contextual actions below are all bound to a
+                single view model, configured in the game's internal editor by designers. Updating that one data object
+                drives the list button, detail content (title, description, background image), and action buttons in a
+                single propagation.</p>
             </div>
           </div>
           <div class="callout ct">
             <div class="cb"></div>
             <div class="cc">
-              <div class="cl">Page Indicator</div>
-              <p>Navigation through selections that exceed what the panel can display at once. Additional pages surface when the selected force is large enough, without releasing the full selection.</p>
+              <div class="cl">Contextual Action Buttons</div>
+              <p>Load options at the bottom respond to the selected mission's state, surfacing checkpoint and load
+                options based on what the mission data reports about the player's save state. No per-mission button
+                authoring required.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-block">
+        <div class="sub-title">Mission Briefing Screen</div>
+        <p class="sub-intro">A discrete mission data object is referenced by the campaign screen and passed into the
+          briefing screen on entry as a clean handoff. The briefing screen's view model binds to it on arrival, the two
+          screens share no internal state.</p>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/MissionBriefing.png" alt="Stormgate mission briefing — labeled UI zones" loading="lazy">
+              <div class="hot hot-cg" data-target="cg" style="left:14.9%;top:7.6%;width:44.9%;height:8.6%;"></div>
+              <div class="hot hot-cy" data-target="cy" style="left:15.8%;top:17.4%;width:43.3%;height:35.7%;"></div>
+              <div class="hot hot-cg" data-target="cg" style="left:19.2%;top:54.8%;width:62.0%;height:28.4%;"></div>
+              <div class="hot hot-cp" data-target="cp" style="left:19.3%;top:85.0%;width:12.8%;height:6.1%;"></div>
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Mission Data Panel</div>
+                <p>Bound to the mission data object passed in from the campaign screen. Pulls objectives, new unit and
+                  ability unlocks, location metadata, and other mission-specific content without any per-briefing
+                  authoring; whatever the data object defines is what appears.</p>
+              </div>
+            </div>
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Briefing Conversation</div>
+                <p>A separate sequenced conversation asset, decoupled from the mission data object. Plays through the
+                  portrait and dialogue area in order. Decoupling narrative from mission parameters keeps both
+                  independently authorable, so designers can update dialogue without touching mission parameters, and
+                  vice versa.</p>
+              </div>
+            </div>
+            <div class="callout cp">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Per-Mission Difficulty Selector</div>
+                <p>Difficulty selection is scoped to the individual mission, not a global setting. Completing a mission
+                  at a higher difficulty unlocks that tier on future missions, creating a progression layer that feeds
+                  back upstream into the campaign selection screen.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="divider"><span>◆</span></div>
+  <div class="divider"><span>◆</span></div>
 
-<!-- S04: TOOLTIP SYSTEM -->
-<section id="s04" class="bg2">
-  <div class="container">
-    <div class="sec-label">System 04 / 08</div>
-    <div class="sec-title">Tooltip System</div>
-    <p class="sec-intro">Every tooltip in the game — unit, structure, upgrade, weapon, armor, active ability — is driven by a single view model bound to the currently hovered or selected entity. The same VM handles all tooltip types; the data object it binds to determines which optional fields appear and which calculations run.</p>
+  <!-- S03: IN-GAME HUD -->
+  <section id="s03">
+    <div class="container">
+      <div class="sec-label">System 03 / 08</div>
+      <div class="sec-title">In-Game HUD</div>
+      <p class="sec-intro">The in-game HUD surfaces resource state, selection-driven command options, real-time unit
+        vitals, and procedurally generated map data, all bound to live gameplay state through the view model layer with
+        no direct coupling to gameplay objects.</p>
 
-    <div class="img-annotated reveal">
-      <div class="img-side">
-        <img src="img/ToltipsAndBars.png" alt="Stormgate tooltip anatomy — labeled UI zones" loading="lazy">
+      <div class="sub-block">
+        <div class="sub-title">Unit Info Panel — Structure and Single Unit</div>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/InGameUI.png" alt="Stormgate in-game HUD — labeled UI zones" loading="lazy">
+              <div class="hot hot-cy" data-target="cy" style="left:13.4%;top:46.9%;width:21.5%;height:27.2%;"></div>
+              <div class="hot hot-cg" data-target="cg" style="left:13.1%;top:76.9%;width:21.8%;height:22.0%;"></div>
+              <div class="hot hot-cp" data-target="cp" style="left:36.5%;top:0.9%;width:11.4%;height:21.1%;"></div>
+              <div class="hot hot-cp" data-target="cp" style="left:36.1%;top:82.2%;width:26.0%;height:16.5%;"></div>
+              <div class="hot hot-ct" data-target="ct" style="left:73.0%;top:75.0%;width:14.1%;height:24.3%;"></div>
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Ability Tooltip</div>
+                <p>Driven by a view model bound to the currently hovered command button. Surfaces ability name,
+                  description, combat attributes, train time, and cost from the ability's data without any per-tooltip
+                  authoring.</p>
+              </div>
+            </div>
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Command Bar</div>
+                <p>The primary in-game control surface: a resource header (game clock, primary and secondary resources,
+                  supply); macro buttons (Q–T) that fire at the nearest appropriate building without requiring a direct
+                  selection; and a context-sensitive command grid (two rows of five) that reconfigures entirely on
+                  selection change. The grid architecture supports per-faction, per-structure, and per-unit remapping.
+                </p>
+              </div>
+            </div>
+            <div class="callout cp">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Selection → Live Data / Unit Info Panel</div>
+                <p>Two connected boxes: the selected structure in the game world (top purple) and the live data panel it
+                  drives (bottom purple), showing name, owner, health, and active build progress in real time. The panel
+                  adapts its layout to its selection. In this case, structures show the structure name and owner,
+                  structure heatlh. the current build queue for the structure, and up to three upgrade or buff slots.
+                  When selecting single units, it shows attack and armor values, type specifiers (Mechanical, Light,
+                  etc.), and up to three upgrade or buff slots, which can be seen elsewhere.</p>
+              </div>
+            </div>
+            <div class="callout ct">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Minimap</div>
+                <p>Procedurally generated from map tile data rather than hand-authored per map. Multiple composited
+                  layers: terrain, resources, preplaced map structures, player-owned units and structures, fog of war
+                  showing real-time vision, and the camera frustum. Clicking anywhere on the minimap moves the camera to
+                  that position. Minimap can also show specialized unit icons for hero units (not shown) in coop and
+                  campaign modes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="callouts">
-        <div class="callout cp">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Vitals Bars</div>
-            <p>The same bar component handles health, energy, and building production progress — the displayed content is determined by what the bound unit or structure reports. The same system that shows health bars on units shows build progress on structures under construction.</p>
+
+      <div class="sub-block">
+        <div class="sub-title">Unit Info Panel — Group</div>
+        <p class="sub-intro">The group selection panel links in-world selection state to three synchronized UI areas.
+          Switching focus between unit groups updates all three simultaneously, no duplicate bindings, no per-group
+          wiring.</p>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/InGameGroupSelect.png" alt="Stormgate group selection — labeled UI zones" loading="lazy">
+              <!-- outer boxes first -->
+              <div class="hot hot-cy" data-target="cy" style="left:29.5%;top:23.0%;width:33.1%;height:44.3%;"></div>
+              <div class="hot hot-cg" data-target="cg" style="left:13.4%;top:83.3%;width:21.6%;height:15.7%;"></div>
+              <div class="hot hot-cg" data-target="cg" style="left:63.0%;top:82.0%;width:6.9%;height:16.9%;"></div>
+              <div class="hot hot-cy" data-target="cy" style="left:35.7%;top:81.8%;width:26.9%;height:17.3%;"></div>
+              <!-- inner boxes last — take hover priority over outer yellow -->
+              <div class="hot hot-cg" data-target="cg" style="left:50.0%;top:82.3%;width:9.1%;height:5.8%;"></div>
+              <div class="hot hot-ct" data-target="ct" style="left:36.0%;top:82.3%;width:2.3%;height:2.3%;"></div>
+            </div>
           </div>
-        </div>
-        <div class="callout cy">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Ability Name + Hotkey</div>
-            <p>The hotkey pulls directly from Enhanced Input by referencing the ability's gameplay tag, which is stored in the unit's archetype data. If the player changes their binding, the tooltip reflects it immediately — always reading live input state, never a static value.</p>
-          </div>
-        </div>
-        <div class="callout cg">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Description + Requirements</div>
-            <p>Rendered through a custom rich text parsing system supporting real-time calculations. Upgrade data is fetched by object path from unit data and applied mathematically to reflect current ability state as upgrades are built. Missing requirements (structures not yet constructed) are flagged inline.</p>
-          </div>
-        </div>
-        <div class="callout ct">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Cost + Cooldown</div>
-            <p>Resource cost and cooldown for the ability. Insufficient energy to use the ability is indicated inline. Whichever cost types the ability data defines — energy, mineral, cooldown — the section renders them. Fields absent from the data simply don't appear.</p>
+          <div class="callouts">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Active Selection Marquee</div>
+                <p>Drag selection in progress in the game world. The matching yellow highlight in the unit info panel
+                  links the in-world marquee and the UI panel visually, both indicating the same current selection
+                  state.</p>
+              </div>
+            </div>
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Active Group + Command Card + Portrait</div>
+                <p>Three synchronized areas: the focused unit group highlighted in the info panel (with enlarged
+                  selection circles on those units in the world), the character portrait reflecting the focused unit
+                  type, and the command card updated to that group's abilities. All three update simultaneously on focus
+                  change.</p>
+              </div>
+            </div>
+            <div class="callout ct">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Page Indicator</div>
+                <p>Navigation through selections that exceed what the panel can display at once. Additional pages
+                  surface when the selected force is large enough, without releasing the full selection.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="sub-block reveal">
-      <div class="sub-title">Tooltip Variants</div>
-      <p class="sub-intro">Six examples showing the range of data types handled by the single tooltip view model. Optional fields appear only when the entity data specifies them — the VM does not hard-code layout per tooltip type.</p>
-      <div class="tg-grid">
-        <div class="tg-item">
-          <img src="img/TooltipUnit.png" alt="Stormgate unit tooltip" loading="lazy">
-          <div class="tg-title">Unit Tooltip</div>
-          <p class="tg-desc">Tiered attribute system — Attack Power, Durability, Speed as qualitative tiers with numeric value in parentheses. Combat tags and faction identifiers are colored by gameplay tag assignment, not hardcoded. Optional fields (requirements, train time, multi-resource cost) appear only when the unit's data specifies them.</p>
-        </div>
-        <div class="tg-item">
-          <img src="img/TooltipBase2.png" alt="Stormgate upgrade tooltip — base state" loading="lazy">
-          <div class="tg-title">Upgrade — Base State</div>
-          <p class="tg-desc">Armor and Move Speed values shown in white — unmodified. The rich text parser reads the base value from the unit archetype and renders it inline. Shown alongside the post-upgrade state below.</p>
-        </div>
-        <div class="tg-item">
-          <img src="img/TooltipModified.png" alt="Stormgate upgrade tooltip — post-upgrade" loading="lazy">
-          <div class="tg-title">Upgrade — Post-Upgrade</div>
-          <p class="tg-desc">After the upgrade is applied, the affected value recalculates at display time and renders in a distinct color. The parser fetches upgrade data by object path, applies the mathematical operation against the base value, and renders the result inline — no static override, no per-upgrade authoring.</p>
-        </div>
-        <div class="tg-item">
-          <img src="img/TooltipLongRequirements.png" alt="Stormgate research tooltip" loading="lazy">
-          <div class="tg-title">Research Tooltip</div>
-          <p class="tg-desc">Entity reference coloring: unit type names in the description are colored by their faction or type gameplay tag. The requirements list scales to accommodate multiple entries; unmet requirements render in red. Chained prerequisites are supported — a requirement can reference another research object, not just structures.</p>
-        </div>
-        <div class="tg-item">
-          <img src="img/TooltipOptionals.png" alt="Stormgate active ability tooltip" loading="lazy">
-          <div class="tg-title">Active Ability Tooltip</div>
-          <p class="tg-desc">Conditional fields absent from passive tooltips: inline bold sub-ability names (Detonate), secondary effect descriptions in distinct colors, detector tags, and an auto-cast hint. Each field only renders if the ability data specifies it — same VM, different optional field population.</p>
-        </div>
-        <div class="tg-item">
-          <img src="img/TooltipStructure.png" alt="Stormgate structure tooltip" loading="lazy">
-          <div class="tg-title">Structure Tooltip</div>
-          <p class="tg-desc">Structure-specific fields surface here that don't appear on unit or ability tooltips: Morph Time, Produced Power (contributes to the power grid), and a Cannot Attack flag as a colored tag. Same view model, different data type, different optional field set.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  <div class="divider"><span>◆</span></div>
 
-<div class="divider"><span>◆</span></div>
+  <!-- S04: TOOLTIP SYSTEM -->
+  <section id="s04" class="bg2">
+    <div class="container">
+      <div class="sec-label">System 04 / 08</div>
+      <div class="sec-title">Tooltip System</div>
+      <p class="sec-intro">Every tooltip in the game (unit, structure, upgrade, weapon, armor, active ability) is driven
+        by a single view model bound to the currently hovered or selected entity. The same VM handles all tooltip types;
+        the data object it binds to determines which optional fields appear and which calculations run.</p>
 
-<!-- S05: INPUT REMAPPING -->
-<section id="s05">
-  <div class="container">
-    <div class="sec-label">System 05 / 08</div>
-    <div class="sec-title">Input Remapping</div>
-    <p class="sec-intro">The remapping system supports two binding strategies: Grid mode for positional bindings that apply universally across all unit types, and By Command mode for granular per-faction, per-structure, per-unit customization. The data architecture and remapping structure were designed and implemented; the player-facing UI was scoped but cut when the studio went through layoffs.</p>
-
-    <div class="img-annotated reveal">
-      <div class="img-side">
-        <img src="img/HotkeyBinding.png" alt="Stormgate hotkey binding — Grid mode" loading="lazy">
-      </div>
-      <div class="callouts">
-        <div class="callout cg">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Style Dropdown + Category Panel</div>
-            <p>The Style dropdown set to Grid mode means all command card buttons are bound positionally — Q W E R T / A S D F G / Z X C V B — regardless of which unit is selected. The category panel shows only Global and Grid as subcategories, reflecting that bindings apply universally rather than per context. This is the simpler of the two modes, establishing a consistent key layout across all unit types.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sub-block">
-      <div class="sub-title">By Command Mode</div>
-      <p class="sub-intro">By Command mode exposes the full remapping hierarchy: per-faction, per-structure type, and per-unit type. A selected slot in any command card drives the binding assignment row at the bottom, which knows exactly which card and position was selected.</p>
       <div class="img-annotated reveal">
         <div class="img-side">
-          <img src="img/hotkeybindingability2.png" alt="Stormgate hotkey binding — By Command mode" loading="lazy">
+          <div class="img-wrap">
+            <img src="img/ToltipsAndBars.png" alt="Stormgate tooltip anatomy — labeled UI zones" loading="lazy">
+            <div class="hot hot-cp" data-target="cp" style="left:30.3%;top:28.8%;width:11.0%;height:6.4%;"></div>
+            <div class="hot hot-cy" data-target="cy" style="left:14.0%;top:53.1%;width:7.3%;height:3.2%;"></div>
+            <div class="hot hot-cg" data-target="cg" style="left:14.0%;top:56.8%;width:20.4%;height:11.4%;"></div>
+            <div class="hot hot-ct" data-target="ct" style="left:14.1%;top:68.5%;width:8.7%;height:4.7%;"></div>
+          </div>
         </div>
         <div class="callouts">
+          <div class="callout cp">
+            <div class="cb"></div>
+            <div class="cc">
+              <div class="cl">Vitals Bars</div>
+              <p>The same bar component handles health, energy, and building production progress, with the displayed
+                content determined by what the bound unit or structure reports. The same system that shows health bars
+                on units shows build progress on structures under construction.</p>
+            </div>
+          </div>
           <div class="callout cy">
             <div class="cb"></div>
             <div class="cc">
-              <div class="cl">Category → Content Header</div>
-              <p>By Command mode changes the left panel to a faction and category hierarchy. The selected category (Vanguard) drives what populates the binding view, and the yellow box draws the connection between that left-panel selection and the labeled content header above the panel.</p>
+              <div class="cl">Ability Name + Hotkey</div>
+              <p>The hotkey pulls directly from Enhanced Input by referencing the ability's gameplay tag, which is
+                stored in the unit's archetype data. If the player changes their binding, the tooltip reflects it
+                immediately.</p>
             </div>
           </div>
           <div class="callout cg">
             <div class="cb"></div>
             <div class="cc">
-              <div class="cl">Command Card Selection</div>
-              <p>The center panel shows two command grids simultaneously: the Quick Macro bar at top and a structure's command card below. Selecting any button in either grid drives the binding assignment row at the bottom — the system knows which card and which slot was selected, and surfaces the current binding for that specific position in that specific context.</p>
+              <div class="cl">Description + Requirements</div>
+              <p>Rendered through a custom rich text parsing system supporting real-time calculations. Upgrade data is
+                fetched by object path from unit data and applied mathematically to reflect current ability state as
+                upgrades are built. Missing requirements (structures not yet constructed) are flagged inline.</p>
+            </div>
+          </div>
+          <div class="callout ct">
+            <div class="cb"></div>
+            <div class="cc">
+              <div class="cl">Cost + Cooldown</div>
+              <p>Resource cost and cooldown for the ability. Insufficient energy to use the ability is indicated inline.
+                Whatever cost types the ability data defines (energy, mineral, cooldown) are shown and unused fields are
+                removed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-block reveal">
+        <div class="sub-title">Tooltip Variants</div>
+        <p class="sub-intro">Six examples showing the range of data types handled by the single tooltip view model.
+          Optional fields appear only when the entity data specifies them; the VM does not hard-code layout per tooltip
+          type.</p>
+        <div class="tg-grid">
+          <div class="tg-item">
+            <img src="img/TooltipUnit.png" alt="Stormgate unit tooltip" loading="lazy">
+            <div class="tg-title">Unit Tooltip</div>
+            <p class="tg-desc">Tiered attribute system: Attack Power, Durability, Speed as qualitative tiers with
+              numeric value in parentheses. Combat tags and faction identifiers are colored by gameplay tag assignment,
+              not hardcoded. Optional fields (requirements, train time, multi-resource cost) appear only when the unit's
+              data specifies them.</p>
+          </div>
+          <div class="tg-item">
+            <img src="img/TooltipBase2.png" alt="Stormgate upgrade tooltip — base state" loading="lazy">
+            <div class="tg-title">Upgrade — Base State</div>
+            <p class="tg-desc">Armor and Move Speed values shown in white, unmodified. The rich text parser reads the
+              base value from the unit archetype and renders it inline. Shown alongside the post-upgrade state below.
+            </p>
+          </div>
+          <div class="tg-item">
+            <img src="img/TooltipModified.png" alt="Stormgate upgrade tooltip — post-upgrade" loading="lazy">
+            <div class="tg-title">Upgrade — Post-Upgrade</div>
+            <p class="tg-desc">After the upgrade is applied, the affected value recalculates at display time and renders
+              in a distinct color. The parser fetches upgrade data by object path, applies the mathematical operation
+              against the base value, and renders the result inline, no static override, no per-upgrade authoring.</p>
+          </div>
+          <div class="tg-item">
+            <img src="img/TooltipLongRequirements.png" alt="Stormgate research tooltip" loading="lazy">
+            <div class="tg-title">Research Tooltip</div>
+            <p class="tg-desc">Entity reference coloring: unit type names in the description are colored by their
+              faction or type gameplay tag. The requirements list scales to accommodate multiple entries; unmet
+              requirements render in red. Chained prerequisites are supported; a requirement can reference another
+              research object, not just structures.</p>
+          </div>
+          <div class="tg-item">
+            <img src="img/TooltipOptionals.png" alt="Stormgate active ability tooltip" loading="lazy">
+            <div class="tg-title">Active Ability Tooltip</div>
+            <p class="tg-desc">Conditional fields absent from passive tooltips: inline bold sub-ability names
+              (Detonate), secondary effect descriptions in distinct colors, detector tags, and an auto-cast hint. Each
+              field only renders if the ability data specifies it, same VM, different optional field population.</p>
+          </div>
+          <div class="tg-item">
+            <img src="img/TooltipStructure.png" alt="Stormgate structure tooltip" loading="lazy">
+            <div class="tg-title">Structure Tooltip</div>
+            <p class="tg-desc">Structure-specific fields surface here that don't appear on unit or ability tooltips:
+              Morph Time, Produced Power (contributes to the power grid), and a Cannot Attack flag as a colored tag.
+              Same view model, different data type, different optional field set.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <!-- S05: INPUT REMAPPING -->
+  <section id="s05">
+    <div class="container">
+      <div class="sec-label">System 05 / 08</div>
+      <div class="sec-title">Input Remapping</div>
+      <p class="sec-intro">The remapping system supports two binding strategies: Grid mode for positional bindings that
+        apply universally across all unit types, and By Command mode for granular per-faction, per-structure, per-unit
+        customization. The data architecture and remapping structure were designed and implemented; the player-facing UI
+        was scoped but cut when the studio went through layoffs.</p>
+
+      <div class="img-annotated reveal">
+        <div class="img-side">
+          <div class="img-wrap">
+            <img src="img/HotkeyBinding.png" alt="Stormgate hotkey binding — Grid mode" loading="lazy">
+            <div class="hot hot-cg" data-target="cg" style="left:28.8%;top:23.7%;width:60.4%;height:5.6%;"></div>
+            <div class="hot hot-cg" data-target="cg" style="left:8.4%;top:26.0%;width:19.2%;height:13.6%;"></div>
+          </div>
+        </div>
+        <div class="callouts">
+          <div class="callout cg">
+            <div class="cb"></div>
+            <div class="cc">
+              <div class="cl">Style Dropdown + Category Panel</div>
+              <p>The Style dropdown set to Grid mode means all command card buttons are bound positionally (Q W E R T /
+                A S D F G / Z X C V B) regardless of which unit is selected. The category panel shows only Global and
+                Grid as subcategories, reflecting that bindings apply universally rather than per context. This is the
+                simpler of the two modes, establishing a consistent key layout across all unit types.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-block">
+        <div class="sub-title">By Command Mode</div>
+        <p class="sub-intro">By Command mode exposes the full remapping hierarchy: per-faction, per-structure type, and
+          per-unit type. A selected slot in any command card drives the binding assignment row at the bottom, which
+          knows exactly which card and position was selected.</p>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/hotkeybindingability2.png" alt="Stormgate hotkey binding — By Command mode" loading="lazy">
+              <!-- outer boxes first -->
+              <div class="hot hot-cy" data-target="cy" style="left:27.7%;top:13.5%;width:63.9%;height:17.4%;"></div>
+              <div class="hot hot-cy" data-target="cy" style="left:8.8%;top:39.0%;width:17.7%;height:4.4%;"></div>
+              <div class="hot hot-cg" data-target="cg" style="left:27.7%;top:31.3%;width:63.9%;height:39.1%;"></div>
+              <div class="hot hot-cp" data-target="cp" style="left:27.6%;top:70.9%;width:64.0%;height:12.4%;"></div>
+              <!-- inner boxes last — take hover priority over outer containers -->
+              <div class="hot hot-cg" data-target="cg" style="left:28.4%;top:18.9%;width:3.5%;height:5.9%;"></div>
+              <div class="hot hot-cp" data-target="cp" style="left:28.7%;top:44.1%;width:4.1%;height:6.9%;"></div>
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Category → Content Header</div>
+                <p>By Command mode changes the left panel to a faction and category hierarchy. The selected category
+                  (Vanguard) drives what populates the binding view, and the yellow box draws the connection between
+                  that left-panel selection and the labeled content header above the panel.</p>
+              </div>
+            </div>
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Command Card Selection</div>
+                <p>The center panel shows two command grids simultaneously: the Quick Macro bar at top and a structure's
+                  command card below. Selecting any button in either grid drives the binding assignment row at the
+                  bottom, and the system knows which card and which slot was selected, surfacing the current binding for
+                  that specific position in that specific context.</p>
+              </div>
+            </div>
+            <div class="callout cp">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Active Binding Assignment</div>
+                <p>The bottom row shows the selected slot's binding (Build Sentry Post), its primary key, and the ASSIGN
+                  ALL option. ASSIGN ALL propagates the binding to the same grid position across all command cards in
+                  the selected faction, a fast way to establish a consistent key for that slot before making individual
+                  overrides.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <!-- S06: OPTIONS SCREEN -->
+  <section id="s06" class="bg2">
+    <div class="container">
+      <div class="sec-label">System 06 / 08</div>
+      <div class="sec-title">Options Screen</div>
+      <p class="sec-intro">The options screen uses a hover-driven detail panel that responds without requiring a click,
+        letting players evaluate all choices for an option before committing. Reusable control widgets (carousel,
+        checkbox, slider) bind directly to settings values.</p>
+
+      <div class="img-annotated reveal">
+        <div class="img-side">
+          <div class="img-wrap">
+            <img src="img/Settings.png" alt="Stormgate settings screen — labeled UI zones" loading="lazy">
+            <!-- outer boxes first -->
+            <div class="hot hot-cy" data-target="cy" style="left:8.6%;top:14.2%;width:12.6%;height:17.0%;"></div>
+            <div class="hot hot-cy" data-target="cy" style="left:21.6%;top:13.4%;width:48.9%;height:9.6%;"></div>
+            <div class="hot hot-ct" data-target="ct" style="left:71.1%;top:18.4%;width:20.1%;height:42.1%;"></div>
+            <div class="hot hot-cp" data-target="cp" style="left:22.0%;top:58.4%;width:46.4%;height:10.6%;"></div>
+            <div class="hot hot-cg" data-target="cg" style="left:21.9%;top:24.1%;width:46.4%;height:5.2%;"></div>
+            <!-- inner boxes last — take hover priority over outer containers -->
+            <div class="hot hot-ct" data-target="ct" style="left:54.0%;top:25.6%;width:5.0%;height:2.2%;"></div>
+            <div class="hot hot-cg" data-target="cg" style="left:71.7%;top:19.1%;width:6.6%;height:2.4%;"></div>
+          </div>
+        </div>
+        <div class="callouts">
+          <div class="callout cy">
+            <div class="cb"></div>
+            <div class="cc">
+              <div class="cl">Category Navigation</div>
+              <p>Top-level navigation across option categories: Video, Audio, Gameplay, and BuddyBot. Selecting a
+                category swaps the content panel while keeping the navigation list persistent and visible.</p>
+            </div>
+          </div>
+          <div class="callout cg">
+            <div class="cb"></div>
+            <div class="cc">
+              <div class="cl">Hovered Option + Carousel Value</div>
+              <p>The Display Mode row, option label and its current carousel value (Fullscreen), highlighted as the
+                active hover target. This is the direct link between what the player is hovering and what the detail
+                panel on the right responds to.</p>
+            </div>
+          </div>
+          <div class="callout ct">
+            <div class="cb"></div>
+            <div class="cc">
+              <div class="cl">Option Detail Panel</div>
+              <p>Responds to the hovered option on hover (no click required), surfacing the option title, a description,
+                and the full list of available choices with context for each. Updates without a click, players can
+                evaluate before committing. The currently selected value is highlighted within the list.</p>
             </div>
           </div>
           <div class="callout cp">
             <div class="cb"></div>
             <div class="cc">
-              <div class="cl">Active Binding Assignment</div>
-              <p>The bottom row shows the selected slot's binding (Build Sentry Post), its primary key, and the ASSIGN ALL option. ASSIGN ALL propagates the binding to the same grid position across all command cards in the selected faction — a fast way to establish a consistent key for that slot before making individual overrides.</p>
+              <div class="cl">Checkbox + Slider Widgets</div>
+              <p>VSync uses a checkbox control; Brightness uses a continuous slider with a live percentage readout. Both
+                are reusable controls that bind directly to their settings values, not one-off implementations per
+                option.</p>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="divider"><span>◆</span></div>
+  <div class="divider"><span>◆</span></div>
 
-<!-- S06: OPTIONS SCREEN -->
-<section id="s06" class="bg2">
-  <div class="container">
-    <div class="sec-label">System 06 / 08</div>
-    <div class="sec-title">Options Screen</div>
-    <p class="sec-intro">The options screen uses a hover-driven detail panel that responds without requiring a click — players can evaluate all choices for an option before committing. Reusable control widgets (carousel, checkbox, slider) bind directly to settings values.</p>
+  <!-- S07: REPLAY SYSTEM -->
+  <section id="s07">
+    <div class="container">
+      <div class="sec-label">System 07 / 08</div>
+      <div class="sec-title">Replay System</div>
+      <p class="sec-intro">The replay widget is a compact overlay with three states: standard controls, expanded
+        timeline view, and collapsed minimal view. The replay browser is a reskin of the lobby selection panel, reusing
+        the same component configured for a different data source.</p>
 
-    <div class="img-annotated reveal">
-      <div class="img-side">
-        <img src="img/Settings.png" alt="Stormgate settings screen — labeled UI zones" loading="lazy">
-      </div>
-      <div class="callouts">
-        <div class="callout cy">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Category Navigation</div>
-            <p>Top-level navigation across option categories — Video, Audio, Gameplay, and BuddyBot. Selecting a category swaps the content panel while keeping the navigation list persistent and visible.</p>
-          </div>
-        </div>
-        <div class="callout cg">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Hovered Option + Carousel Value</div>
-            <p>The Display Mode row — option label and its current carousel value (Fullscreen) — highlighted as the active hover target. This is the direct link between what the player is hovering and what the detail panel on the right responds to.</p>
-          </div>
-        </div>
-        <div class="callout ct">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Option Detail Panel</div>
-            <p>Responds to the hovered option on hover (no click required), surfacing the option title, a description, and the full list of available choices with context for each. Updates without a click — players evaluate before committing. The currently selected value is highlighted within the list.</p>
-          </div>
-        </div>
-        <div class="callout cp">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Checkbox + Slider Widgets</div>
-            <p>VSync uses a checkbox control; Brightness uses a continuous slider with a live percentage readout. Both are reusable controls that bind directly to their settings values — not one-off implementations per option.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"><span>◆</span></div>
-
-<!-- S07: REPLAY SYSTEM -->
-<section id="s07">
-  <div class="container">
-    <div class="sec-label">System 07 / 08</div>
-    <div class="sec-title">Replay System</div>
-    <p class="sec-intro">The replay widget is a compact overlay with three states: standard controls, expanded timeline view, and collapsed minimal view. The replay browser is a reskin of the lobby selection panel, reusing the same component configured for a different data source.</p>
-
-    <div class="img-annotated reveal">
-      <div class="img-side">
-        <img src="img/Replay.png" alt="Stormgate replay widget — standard" loading="lazy">
-      </div>
-      <div class="callouts">
-        <div class="callout cy">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Game Time + Playback Speed</div>
-            <p>Current game time and playback speed multiplier. Plus and minus buttons adjust speed incrementally. In the expanded state, a timeline scrubber appears below the time display showing position against total replay length (e.g. 0:37 / 14:13), draggable to jump to any point.</p>
-          </div>
-        </div>
-        <div class="callout cg">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Perspective Toggle + Expand/Collapse</div>
-            <p>The eye icon cycles player perspectives — a specific player's vision or Everyone mode (full map visibility). The arrow button collapses the widget to its minimal state, keeping only the perspective dropdown accessible.</p>
-          </div>
-        </div>
-        <div class="callout ct">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Playback Controls</div>
-            <p>Rewind, pause, and fast forward. Rewind and fast forward move in ten-second increments. Hidden in the collapsed state.</p>
-          </div>
-        </div>
-        <div class="callout cp">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Perspective Dropdown</div>
-            <p>Selects the active observer perspective by player name or Everyone. Persists in the collapsed state as the one interaction kept accessible at minimum footprint.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="replay-states reveal">
-      <div class="replay-state">
-        <img src="img/replayExpanded.png" alt="Stormgate replay widget — expanded" loading="lazy">
-        <div class="state-label">Expanded — Timeline Scrubber</div>
-        <p class="state-note">The expanded state adds a timeline scrubber below the time display, showing current position against total replay length. Draggable to jump to any point in the replay without playing through to it.</p>
-      </div>
-      <div class="replay-state">
-        <img src="img/replayCollapsed.png" alt="Stormgate replay widget — collapsed" loading="lazy">
-        <div class="state-label">Collapsed — Minimal Footprint</div>
-        <p class="state-note">Widget reduces to just the perspective dropdown and expand arrow, minimizing screen footprint while keeping perspective switching accessible. The collapsed state is a first-class design target, not just a hidden panel.</p>
-      </div>
-    </div>
-
-    <div class="sub-block">
-      <div class="sub-title">Replay Browser</div>
-      <p class="sub-intro">The replay browser reads header data embedded in each replay file — no separate database lookup required. The listing component is the same one used for custom lobbies and matchmaking, configured for a file system data source.</p>
       <div class="img-annotated reveal">
         <div class="img-side">
-          <img src="img/ReplayMenu.png" alt="Stormgate replay browser — labeled UI zones" loading="lazy">
+          <div class="img-wrap">
+            <img src="img/Replay.png" alt="Stormgate replay widget — standard" loading="lazy">
+            <div class="hot hot-cy" data-target="cy" style="left:4.2%;top:10.2%;width:18.0%;height:17.0%;"></div>
+            <div class="hot hot-cg" data-target="cg" style="left:3.9%;top:30.7%;width:25.5%;height:24.4%;"></div>
+            <div class="hot hot-cy" data-target="cy" style="left:31.2%;top:30.1%;width:36.6%;height:26.1%;"></div>
+            <div class="hot hot-ct" data-target="ct" style="left:68.8%;top:9.7%;width:26.4%;height:46.6%;"></div>
+            <div class="hot hot-cp" data-target="cp" style="left:3.6%;top:59.1%;width:91.6%;height:29.5%;"></div>
+          </div>
         </div>
         <div class="callouts">
-          <div class="callout cg">
-            <div class="cb"></div>
-            <div class="cc">
-              <div class="cl">Replay Listing</div>
-              <p>Reads from a directory and displays available replays with map name, duration, and date. The listing component is the same one used for custom lobbies and matchmaking — same underlying widget, different data source.</p>
-            </div>
-          </div>
           <div class="callout cy">
             <div class="cb"></div>
             <div class="cc">
-              <div class="cl">Details Panel</div>
-              <p>Populates from the selected replay file's embedded header data alongside file system metadata — match title, date, duration, team and player results. No separate database lookup required; the file carries its own display information.</p>
+              <div class="cl">Game Time + Playback Speed</div>
+              <p>Current game time and playback speed multiplier. Plus and minus buttons adjust speed incrementally. In
+                the expanded state, a timeline scrubber appears below the time display showing position against total
+                replay length (e.g. 0:37 / 14:13), draggable to jump to any point.</p>
+            </div>
+          </div>
+          <div class="callout cg">
+            <div class="cb"></div>
+            <div class="cc">
+              <div class="cl">Perspective Toggle + Expand/Collapse</div>
+              <p>The eye icon cycles player perspectives: a specific player's vision or Everyone mode (full map
+                visibility). The arrow button collapses the widget to its minimal state, keeping only the perspective
+                dropdown accessible.</p>
             </div>
           </div>
           <div class="callout ct">
             <div class="cb"></div>
             <div class="cc">
-              <div class="cl">Folder Selector</div>
-              <p>A directory picker letting players point the browser at a different folder — useful for replays shared by other players or stored outside the default path. Changing the folder refreshes the listing from the new path.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"><span>◆</span></div>
-
-<!-- S08: LOCALIZATION TOOLING -->
-<section id="s08" class="bg2">
-  <div class="container">
-    <div class="sec-label">System 08 / 08</div>
-    <div class="sec-title">Localization Tooling</div>
-    <p class="sec-intro">A custom string authoring workflow built directly into Unreal's data asset editor. Designers author localized strings, manage Perforce checkout, and edit CSV files without leaving the editor — and the deref system embedded in string markup resolves live unit data values at display time, eliminating manually maintained numeric values in tooltip text.</p>
-
-    <div class="img-annotated reveal">
-      <div class="img-side">
-        <img src="img/EditorWithString.png" alt="Stormgate editor localization field — labeled UI zones" loading="lazy">
-      </div>
-      <div class="callouts">
-        <div class="callout cy">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">Localized String Field</div>
-            <p>A custom string field widget built for data assets that surfaces the full localization workflow without leaving the editor. Displays the bound string and namespace, provides buttons to copy the string ID or default line for direct CSV entry, includes a Perforce checkout + VS Code opener for the relevant CSV file, and an Add/Edit button that launches the string editor dialog.</p>
-          </div>
-        </div>
-        <div class="callout cg">
-          <div class="cb"></div>
-          <div class="cc">
-            <div class="cl">String Validation Warning</div>
-            <p>A warning indicator that fires when there are issues with the currently bound string. On hover it surfaces the specific condition — missing string, broken reference, missing translation, or (as shown here) no string selected at all. Designers get immediate feedback without opening a separate validation tool.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sub-block">
-      <div class="sub-title">String Field Widget — Valid State</div>
-      <div class="img-annotated reveal">
-        <div class="img-side">
-          <img src="img/StringSelector.png" alt="Stormgate string selector — labeled UI zones" loading="lazy">
-        </div>
-        <div class="callouts">
-          <div class="callout cy">
-            <div class="cb"></div>
-            <div class="cc">
-              <div class="cl">Field Name</div>
-              <p>The name of the property being edited on the data asset — identifying which tooltip or UI string field this is bound to.</p>
-            </div>
-          </div>
-          <div class="callout cg">
-            <div class="cb"></div>
-            <div class="cc">
-              <div class="cl">String ID, Namespace, Content Display</div>
-              <p>When a valid string is selected, shows the full text of the bound string alongside its string ID and namespace selectors. Gives designers immediate confirmation of what the string contains without needing to open the CSV file. When no string is selected, this area is empty and the validation warning fires.</p>
+              <div class="cl">Playback Controls</div>
+              <p>Rewind, pause, and fast forward. Rewind and fast forward move in ten-second increments. Hidden in the
+                collapsed state.</p>
             </div>
           </div>
           <div class="callout cp">
             <div class="cb"></div>
             <div class="cc">
-              <div class="cl">Open CSV</div>
-              <p>Opens the namespace's CSV file in VS Code and checks it out from Perforce in a single action. The namespace-to-CSV mapping is 1:1 (pegasus_core → pegasus_core.csv), so the correct file is always opened without navigating.</p>
+              <div class="cl">Perspective Dropdown</div>
+              <p>Selects the active observer perspective by player name or Everyone. Persists in the collapsed state as
+                the one interaction kept accessible at minimum footprint.</p>
             </div>
           </div>
-          <div class="callout ct">
-            <div class="cb"></div>
-            <div class="cc">
-              <div class="cl">Add / Edit</div>
-              <p>Opens the string editor dialog for creating a new string or editing the currently selected one. The same dialog handles both creation and edit mode, with a checkbox to toggle between them.</p>
+        </div>
+      </div>
+
+      <div class="replay-states reveal">
+        <div class="replay-state">
+          <img src="img/replayExpanded.png" alt="Stormgate replay widget — expanded" loading="lazy">
+          <div class="state-label">Expanded — Timeline Scrubber</div>
+          <p class="state-note">The expanded state adds a timeline scrubber below the time display, showing current
+            position against total replay length. Draggable to jump to any point in the replay without playing through
+            to it.</p>
+        </div>
+        <div class="replay-state">
+          <img src="img/replayCollapsed.png" alt="Stormgate replay widget — collapsed" loading="lazy">
+          <div class="state-label">Collapsed — Minimal Footprint</div>
+          <p class="state-note">Widget reduces to just the perspective dropdown and expand arrow, minimizing screen
+            footprint while keeping perspective switching accessible. The collapsed state is a first-class design
+            target, not just a hidden panel.</p>
+        </div>
+      </div>
+
+      <div class="sub-block">
+        <div class="sub-title">Replay Browser</div>
+        <p class="sub-intro">The replay browser reads header data embedded in each replay file, no separate database
+          lookup required. The listing component is the same one used for custom lobbies and matchmaking, configured for
+          a file system data source.</p>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/ReplayMenu.png" alt="Stormgate replay browser — labeled UI zones" loading="lazy">
+              <div class="hot hot-cg" data-target="cg" style="left:3.4%;top:13.4%;width:64.3%;height:71.0%;"></div>
+              <div class="hot hot-cy" data-target="cy" style="left:67.8%;top:20.7%;width:27.9%;height:63.7%;"></div>
+              <div class="hot hot-ct" data-target="ct" style="left:23.0%;top:88.0%;width:4.0%;height:6.5%;"></div>
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Replay Listing</div>
+                <p>Reads from a directory and displays available replays with map name, duration, and date. The listing
+                  component is the same one used for custom lobbies and matchmaking, same underlying widget, different
+                  data source.</p>
+              </div>
+            </div>
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Details Panel</div>
+                <p>Populates from the selected replay file's embedded header data alongside file system metadata: match
+                  title, date, duration, team and player results. No separate database lookup required; the file carries
+                  its own display information.</p>
+              </div>
+            </div>
+            <div class="callout ct">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Folder Selector</div>
+                <p>A directory picker letting players point the browser at a different folder, useful for replays shared
+                  by other players or stored outside the default path. Changing the folder refreshes the listing from
+                  the new path.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="sub-block">
-      <div class="sub-title">String Editor Dialog</div>
-      <p class="sub-intro">The string editor is where localized text is authored — including deref tags that resolve live unit data at display time. A deref in a tooltip description always reflects the current value from the unit's archetype, so tooltip text never goes stale when archetype data changes.</p>
+  <div class="divider"><span>◆</span></div>
+
+  <!-- S08: LOCALIZATION TOOLING -->
+  <section id="s08" class="bg2">
+    <div class="container">
+      <div class="sec-label">System 08 / 08</div>
+      <div class="sec-title">Localization Tooling</div>
+      <p class="sec-intro">A custom string authoring workflow built directly into Unreal's data asset editor. Designers
+        author localized strings, manage Perforce checkout, and edit CSV files without leaving the editor, and the deref
+        system embedded in string markup resolves live unit data values at display time, eliminating manually maintained
+        numeric values in tooltip text.</p>
+
       <div class="img-annotated reveal">
         <div class="img-side">
-          <img src="img/StringEditor.png" alt="Stormgate string editor dialog — labeled UI zones" loading="lazy">
+          <div class="img-wrap">
+            <img src="img/EditorWithString.png" alt="Stormgate editor localization field — labeled UI zones"
+              loading="lazy">
+            <div class="hot hot-cy" data-target="cy" style="left:46.9%;top:73.5%;width:50.3%;height:14.1%;"></div>
+          </div>
         </div>
         <div class="callouts">
           <div class="callout cy">
             <div class="cb"></div>
             <div class="cc">
-              <div class="cl">Add New String</div>
-              <p>A checkbox that puts the dialog into new string creation mode. An adjacent warning surfaces the constraint that changing a string ID after creation requires editing the CSV directly — preventing designers from inadvertently creating duplicate or orphaned IDs.</p>
-            </div>
-          </div>
-          <div class="callout cp">
-            <div class="cb"></div>
-            <div class="cc">
-              <div class="cl">String ID + Namespace</div>
-              <p>The string ID is the unique identifier within its namespace. The namespace maps directly to a CSV filename (pegasus_core → pegasus_core.csv). Introducing a new namespace requires a new CSV file; the system picks it up automatically when the selector is populated.</p>
+              <div class="cl">Localized String Field</div>
+              <p>A custom string field widget built for data assets that surfaces the full localization workflow without
+                leaving the editor. Displays the bound string and namespace, provides buttons to copy the string ID or
+                default line for direct CSV entry, includes a Perforce checkout + VS Code opener for the relevant CSV
+                file, and an Add/Edit button that launches the string editor dialog.</p>
             </div>
           </div>
           <div class="callout cg">
             <div class="cb"></div>
             <div class="cc">
-              <div class="cl">Text Content</div>
-              <p>The localizable string body, authored with inline rich text markup. Bold and color tags control rendering. Content-specific tags like <code>&lt;AttackCallout&gt;</code> surface combat data inline. Deref tags embedded here resolve at runtime against live unit archetype data.</p>
+              <div class="cl">String Validation Warning</div>
+              <p>A warning indicator that fires when there are issues with the currently bound string. On hover it
+                surfaces the specific condition: missing string, broken reference, missing translation, or (as shown
+                here) no string selected at all. Designers get immediate feedback without opening a separate validation
+                tool.</p>
             </div>
           </div>
-          <div class="callout ct">
-            <div class="cb"></div>
-            <div class="cc">
-              <div class="cl">Deref Tag</div>
-              <p>The tag <code>&lt;d ref="Saber.movement_speed"/&gt;</code> resolves at display time by traversing the unit archetype named Saber and reading its movement_speed value. An optional precision attribute controls decimal places, defaulting to one (so 3.5, not 3.500). This is the mechanism behind the live calculations in the tooltip screenshots — authored here, executed by the rich text parser at runtime.</p>
+        </div>
+      </div>
+
+      <div class="sub-block">
+        <div class="sub-title">String Field Widget — Valid State</div>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/StringSelector.png" alt="Stormgate string selector — labeled UI zones" loading="lazy">
+              <div class="hot hot-cg" data-target="cg" style="left:49.4%;top:1.8%;width:50.3%;height:55.2%;"></div>
+              <div class="hot hot-cy" data-target="cy" style="left:3.2%;top:31.9%;width:8.9%;height:33.7%;"></div>
+              <div class="hot hot-cp" data-target="cp" style="left:49.7%;top:77.9%;width:24.3%;height:20.2%;"></div>
+              <div class="hot hot-ct" data-target="ct" style="left:74.4%;top:77.9%;width:24.3%;height:20.2%;"></div>
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Field Name</div>
+                <p>The name of the property being edited on the data asset, identifying which tooltip or UI string field
+                  this is bound to.</p>
+              </div>
+            </div>
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">String ID, Namespace, Content Display</div>
+                <p>When a valid string is selected, shows the full text of the bound string alongside its string ID and
+                  namespace selectors. Gives designers immediate confirmation of what the string contains without
+                  needing to open the CSV file. When no string is selected, this area is empty and the validation
+                  warning fires.</p>
+              </div>
+            </div>
+            <div class="callout cp">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Open CSV</div>
+                <p>Opens the namespace's CSV file in VS Code and checks it out from Perforce in a single action. The
+                  namespace-to-CSV mapping is 1:1 (pegasus_core → pegasus_core.csv), so the correct file is always
+                  opened without navigating.</p>
+              </div>
+            </div>
+            <div class="callout ct">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Add / Edit</div>
+                <p>Opens the string editor dialog for creating a new string or editing the currently selected one. The
+                  same dialog handles both creation and edit mode, with a checkbox to toggle between them.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-block">
+        <div class="sub-title">String Editor Dialog</div>
+        <p class="sub-intro">The string editor is where localized text is authored, including deref tags that resolve
+          live unit data at display time. A deref in a tooltip description always reflects the current value from the
+          unit's archetype, so tooltip text never goes stale when archetype data changes.</p>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/StringEditor.png" alt="Stormgate string editor dialog — labeled UI zones" loading="lazy">
+              <div class="hot hot-cy" data-target="cy" style="left:6.2%;top:35.9%;width:40.5%;height:8.1%;"></div>
+              <div class="hot hot-cg" data-target="cg" style="left:49.0%;top:24.1%;width:46.7%;height:49.0%;"></div>
+              <div class="hot hot-ct" data-target="ct" style="left:67.5%;top:42.9%;width:15.2%;height:3.4%;"></div>
+              <div class="hot hot-cp" data-target="cp" style="left:9.7%;top:44.8%;width:36.7%;height:16.6%;"></div>
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Add New String</div>
+                <p>A checkbox that puts the dialog into new string creation mode. An adjacent warning surfaces the
+                  constraint that changing a string ID after creation requires editing the CSV directly, preventing
+                  designers from inadvertently creating duplicate or orphaned IDs.</p>
+              </div>
+            </div>
+            <div class="callout cp">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">String ID + Namespace</div>
+                <p>The string ID is the unique identifier within its namespace. The namespace maps directly to a CSV
+                  filename (pegasus_core → pegasus_core.csv). Introducing a new namespace requires a new CSV file; the
+                  system picks it up automatically when the selector is populated.</p>
+              </div>
+            </div>
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Text Content</div>
+                <p>The localizable string body, authored with inline rich text markup. Bold and color tags control
+                  rendering. Content-specific tags like <code>&lt;AttackCallout&gt;</code> surface combat data inline.
+                  Deref tags embedded here resolve at runtime against live unit archetype data.</p>
+              </div>
+            </div>
+            <div class="callout ct">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Deref Tag</div>
+                <p>The tag <code>&lt;d ref="Saber.movement_speed"/&gt;</code> resolves at display time by traversing the
+                  unit archetype named Saber and reading its movement_speed value. An optional precision attribute
+                  controls decimal places, defaulting to one (so 3.5, not 3.500). This is the mechanism behind the live
+                  calculations in the tooltip screenshots, authored here, executed by the rich text parser at runtime.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#top">Back to Top</a>
+      <a href="narrative.html">View Narrative Design Portfolio</a>
+      <a href="mailto:chorusboy@gmail.com">chorusboy@gmail.com</a>
+      <a href="https://linkedin.com/in/jonathanrebar/">LinkedIn</a>
+    </div>
+    <div class="footer-copy">Jonathan Rebar &mdash; UI Systems Engineering and Design &mdash; 2026</div>
+  </footer>
+
+  <div id="lb"
+    style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.92);cursor:zoom-out;align-items:center;justify-content:center;padding:2rem;"
+    aria-modal="true">
+    <img id="lb-img" src="" alt=""
+      style="max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 0 60px rgba(0,0,0,0.8);">
   </div>
-</section>
 
-<footer>
-  <div class="footer-links">
-    <a href="#top">Back to Top</a>
-    <a href="quest.html">Quest Design Portfolio</a>
-    <a href="mailto:chorusboy@gmail.com">chorusboy@gmail.com</a>
-    <a href="https://linkedin.com/in/jonathanrebar/">LinkedIn</a>
-  </div>
-  <div class="footer-copy">Jonathan Rebar &mdash; UI Systems Engineering &mdash; 2026</div>
-</footer>
+  <script>
+    const obs = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }),
+      { threshold: 0.06 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-<script>
-const obs = new IntersectionObserver(
-  entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }),
-  { threshold: 0.06 }
-);
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-</script>
+    const lb = document.getElementById('lb');
+    const lbImg = document.getElementById('lb-img');
 
+    document.querySelectorAll('.img-side img').forEach(img => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    lb.addEventListener('click', close);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+    function close() {
+      lb.style.display = 'none';
+      lbImg.src = '';
+      document.body.style.overflow = '';
+    }
+  </script>
+
+  <script>
+    (function () {
+      var COLORS = ['cy', 'cg', 'ct', 'cp'];
+      document.querySelectorAll('.img-annotated').forEach(function (container) {
+        var hots = container.querySelectorAll('.hot');
+        var calls = container.querySelectorAll('.callout');
+        if (!hots.length) return;
+        function activate(t) {
+          var targets = Array.isArray(t) ? t : [t];
+          hots.forEach(function (h) { h.classList.toggle('lit', targets.indexOf(h.dataset.target) !== -1); });
+          calls.forEach(function (c) { c.classList.toggle('lit', targets.some(function (tt) { return c.classList.contains(tt); })); });
+        }
+        function clear() {
+          hots.forEach(function (h) { h.classList.remove('lit'); });
+          calls.forEach(function (c) { c.classList.remove('lit'); });
+        }
+        hots.forEach(function (h) {
+          h.addEventListener('mouseenter', function () {
+            var targets = [h.dataset.target];
+            if (h.dataset.also) targets = targets.concat(h.dataset.also.split(','));
+            activate(targets);
+          });
+          h.addEventListener('mouseleave', clear);
+        });
+        calls.forEach(function (c) {
+          var col = COLORS.find(function (col) { return c.classList.contains(col); });
+          if (col) {
+            c.addEventListener('mouseenter', function () { activate(col); });
+            c.addEventListener('mouseleave', clear);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
+
 </html>
