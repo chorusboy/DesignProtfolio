@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jonathan Rebar — UI Systems Engineering and Design</title>
+  <title>Jonathan Rebar â€” UI Systems Engineering and Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -497,7 +497,7 @@
       margin-bottom: 0.5rem;
     }
 
-    /* CALLOUTS — vertical stack in right column */
+    /* CALLOUTS â€” vertical stack in right column */
     .callouts {
       display: flex;
       flex-direction: column;
@@ -825,6 +825,74 @@
       }
     }
 
+    /* GAME TABS */
+    .game-tabs {
+      display: flex;
+      gap: 0;
+      background: var(--bg2);
+      padding: 0 3rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-l);
+    }
+
+    .g-tab {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream-d);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      transition: color 0.18s, border-color 0.18s;
+      margin-bottom: -1px;
+    }
+
+    .g-tab:hover {
+      color: var(--cream);
+    }
+
+    .g-tab.active {
+      color: var(--tc);
+      border-bottom-color: var(--tc);
+    }
+
+    .game-panel {
+      display: none;
+    }
+
+    .game-panel.active {
+      display: block;
+    }
+
+    /* ALT TITLE PANELS (Avowed / TOW) */
+    .alt-intro {
+      font-size: 0.9rem;
+      color: var(--cream-d);
+      line-height: 1.75;
+      margin-bottom: 3rem;
+      max-width: 820px;
+    }
+
+    .alt-intro strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .alt-note {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tc-d);
+      margin-bottom: 2.5rem;
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--border-l);
+      display: inline-block;
+    }
+
     /* HOVER ANNOTATIONS */
     .img-wrap {
       position: relative;
@@ -902,14 +970,14 @@
     <a class="nav-id" href="#top">UI Systems Engineer</a>
     <ul>
       <li><a href="#about">Overview</a></li>
-      <li><a href="#s01">Main Menu</a></li>
-      <li><a href="#s02">Campaign</a></li>
-      <li><a href="#s03">HUD</a></li>
-      <li><a href="#s04">Tooltips</a></li>
-      <li><a href="#s06">Options</a></li>
-      <li><a href="#s05">Rebinding</a></li>
-      <li><a href="#s07">Replay</a></li>
-      <li><a href="#s08">Tooling</a></li>
+      <li class="sg-nav"><a href="#s01">Main Menu</a></li>
+      <li class="sg-nav"><a href="#s02">Campaign</a></li>
+      <li class="sg-nav"><a href="#s03">HUD</a></li>
+      <li class="sg-nav"><a href="#s04">Tooltips</a></li>
+      <li class="sg-nav"><a href="#s06">Options</a></li>
+      <li class="sg-nav"><a href="#s05">Rebinding</a></li>
+      <li class="sg-nav"><a href="#s07">Replay</a></li>
+      <li class="sg-nav"><a href="#s08">Tooling</a></li>
       <li><a class="nav-ext" href="index.html">Jonathan Rebar</a></li>
     </ul>
   </nav>
@@ -930,7 +998,7 @@
       <div class="stats-row">
         <div class="stat"><span class="val">15+</span><span class="lbl">Years</span></div>
         <div class="stat"><span class="val">10+</span><span class="lbl">Shipped Titles</span></div>
-        <div class="stat"><span class="val">UE 3–5</span><span class="lbl">Engine Range</span></div>
+        <div class="stat"><span class="val">UE 3â€“5</span><span class="lbl">Engine Range</span></div>
         <div class="stat"><span class="val">C++</span><span class="lbl">Primary Language</span></div>
       </div>
       <a class="resume-btn" href="jonathan_rebar_td.docx" download="Jonathan_Rebar_Resume.docx">
@@ -950,9 +1018,9 @@
         <div class="about-blurb reveal">
           <p>Jonathan Rebar is a senior UI systems engineer with 15+ years of game industry experience. Credits include
             Avowed, The Outer Worlds, Stormgate, Bioshock Collection, Sunset Overdrive PC, and Borderlands 3.</p>
-          <p>The work shown here focuses on systems built for Stormgate (Frost Giant Studios, 2022–2024): various
-            components within the in-game HUD, menu architecture, the tooltip view model, input remapping foundations,
-            designer tooling, and the replay interface.</p>
+          <p>The work shown here spans three titles: <strong>Stormgate</strong> (Frost Giant Studios, 2022â€“2024) as the
+            featured deep-dive, and work from <strong>Avowed</strong> and <strong>The Outer Worlds</strong> (Obsidian
+            Entertainment, 2019â€“2022). Use the title tabs below to navigate between them.</p>
         </div>
         <div class="meta-panel reveal">
           <div class="meta-row"><span class="meta-k">Studio</span><span class="meta-v">Frost Giant Studios</span></div>
@@ -963,7 +1031,7 @@
               MVVM</span></div>
           <div class="meta-row"><span class="meta-k">Input</span><span class="meta-v">Enhanced Input</span></div>
           <div class="meta-row"><span class="meta-k">Architecture</span><span class="meta-v">MVVM</span></div>
-          <div class="meta-row"><span class="meta-k">Period</span><span class="meta-v">2022–2024</span></div>
+          <div class="meta-row"><span class="meta-k">Period</span><span class="meta-v">2022â€“2024</span></div>
         </div>
       </div>
 
@@ -972,49 +1040,60 @@
         <div class="cred feat">
           <div class="cred-stamp">Featured Deep-Dive</div>
           <div class="cred-game">Stormgate</div>
-          <span class="cred-studio">Frost Giant Studios · Sr. UI Engineer</span>
-          <span class="cred-eng">UE5 · 2022–2024</span>
+          <span class="cred-studio">Frost Giant Studios Â· Sr. UI Engineer</span>
+          <span class="cred-eng">UE5 Â· 2022â€“2024</span>
         </div>
         <div class="cred">
           <div class="cred-game">Avowed</div>
-          <span class="cred-studio">Obsidian Entertainment · UI Engineer</span>
-          <span class="cred-eng">UE5 · 2019–2022</span>
+          <span class="cred-studio">Obsidian Entertainment Â· UI Engineer</span>
+          <span class="cred-eng">UE5 Â· 2019â€“2022</span>
         </div>
         <div class="cred">
           <div class="cred-game">The Outer Worlds</div>
-          <span class="cred-studio">Obsidian Entertainment · UI Engineer</span>
-          <span class="cred-eng">UE4 · 2019</span>
+          <span class="cred-studio">Obsidian Entertainment Â· UI Engineer</span>
+          <span class="cred-eng">UE4 Â· 2019</span>
         </div>
         <div class="cred">
           <div class="cred-game">Bioshock Collection</div>
-          <span class="cred-studio">Blind Squirrel Games · Sr. UI Engineer</span>
-          <span class="cred-eng">UE2 / UE3 · 2016–2017</span>
+          <span class="cred-studio">Blind Squirrel Games Â· Sr. UI Engineer</span>
+          <span class="cred-eng">UE2 / UE3 Â· 2016â€“2017</span>
         </div>
         <div class="cred">
           <div class="cred-game">Sunset Overdrive PC</div>
-          <span class="cred-studio">Blind Squirrel Games · Lead UI Engineer</span>
-          <span class="cred-eng">Custom C++ · 2017–2018</span>
+          <span class="cred-studio">Blind Squirrel Games Â· Lead UI Engineer</span>
+          <span class="cred-eng">Custom C++ Â· 2017â€“2018</span>
         </div>
         <div class="cred">
           <div class="cred-game">Borderlands 3</div>
-          <span class="cred-studio">Blind Squirrel Games · Sr. Software Engineer</span>
-          <span class="cred-eng">UE4 · Luna SDK · 2025</span>
+          <span class="cred-studio">Blind Squirrel Games Â· Sr. Software Engineer</span>
+          <span class="cred-eng">UE4 Â· Luna SDK Â· 2025</span>
         </div>
         <div class="cred">
           <div class="cred-game">TopSpin 2K25</div>
-          <span class="cred-studio">Blind Squirrel Games · Sr. Software Engineer</span>
-          <span class="cred-eng">Proprietary · Luna SDK · 2025</span>
+          <span class="cred-studio">Blind Squirrel Games Â· Sr. Software Engineer</span>
+          <span class="cred-eng">Proprietary Â· Luna SDK Â· 2025</span>
         </div>
         <div class="cred">
           <div class="cred-game">Drifters</div>
-          <span class="cred-studio">Blind Squirrel Games · Lead UI Programmer</span>
-          <span class="cred-eng">UE4 · 2018–2019</span>
+          <span class="cred-studio">Blind Squirrel Games Â· Lead UI Programmer</span>
+          <span class="cred-eng">UE4 Â· 2018â€“2019</span>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="divider"><span>◆</span></div>
+  <!-- TITLE TABS -->
+  <div class="game-tabs">
+    <button class="g-tab active" data-panel="panel-sg">Stormgate</button>
+    <button class="g-tab" data-panel="panel-av">Avowed</button>
+    <button class="g-tab" data-panel="panel-ow">The Outer Worlds</button>
+  </div>
+
+  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <!-- STORMGATE PANEL -->
+  <div id="panel-sg" class="game-panel active">
+
+  <div class="divider"><span>â—†</span></div>
 
   <!-- S01: MAIN MENU NAVIGATION -->
   <section id="s01">
@@ -1028,7 +1107,7 @@
       <div class="img-annotated reveal">
         <div class="img-side">
           <div class="img-wrap">
-            <img src="img/Frontend.png" alt="Stormgate main menu — labeled UI zones" loading="lazy">
+            <img src="img/SG_Frontend.png" alt="Stormgate main menu â€” labeled UI zones" loading="lazy">
             <div class="hot hot-cy" data-target="cy" style="left:2.9%;top:0.2%;width:63.3%;height:6.6%;"></div>
             <div class="hot hot-cg" data-target="cg" style="left:4.4%;top:30.9%;width:32.3%;height:51.8%;"></div>
             <div class="hot hot-cp" data-target="cp" style="left:42.8%;top:26.3%;width:51.5%;height:61.5%;"></div>
@@ -1077,7 +1156,7 @@
     </div>
   </section>
 
-  <div class="divider"><span>◆</span></div>
+  <div class="divider"><span>â—†</span></div>
 
   <!-- S02: CAMPAIGN & MISSION BRIEFING -->
   <section id="s02" class="bg2">
@@ -1091,7 +1170,7 @@
       <div class="img-annotated reveal">
         <div class="img-side">
           <div class="img-wrap">
-            <img src="img/CampaignScreen.png" alt="Stormgate campaign screen — labeled UI zones" loading="lazy">
+            <img src="img/SG_CampaignScreen.png" alt="Stormgate campaign screen â€” labeled UI zones" loading="lazy">
             <div class="hot hot-cy" data-target="cy" style="left:5.1%;top:22.8%;width:33.6%;height:10.2%;"></div>
             <div class="hot hot-cg" data-target="cg" style="left:40.3%;top:22.2%;width:55.2%;height:61.3%;"></div>
             <div class="hot hot-cg" data-target="cg" style="left:5.1%;top:36.1%;width:33.6%;height:8.0%;"></div>
@@ -1139,7 +1218,7 @@
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
-              <img src="img/MissionBriefing.png" alt="Stormgate mission briefing — labeled UI zones" loading="lazy">
+              <img src="img/SG_MissionBriefing.png" alt="Stormgate mission briefing â€” labeled UI zones" loading="lazy">
               <div class="hot hot-cg" data-target="cg" style="left:14.9%;top:7.6%;width:44.9%;height:8.6%;"></div>
               <div class="hot hot-cy" data-target="cy" style="left:15.8%;top:17.4%;width:43.3%;height:35.7%;"></div>
               <div class="hot hot-cg" data-target="cg" style="left:19.2%;top:54.8%;width:62.0%;height:28.4%;"></div>
@@ -1181,7 +1260,7 @@
     </div>
   </section>
 
-  <div class="divider"><span>◆</span></div>
+  <div class="divider"><span>â—†</span></div>
 
   <!-- S03: IN-GAME HUD -->
   <section id="s03">
@@ -1193,11 +1272,11 @@
         no direct coupling to gameplay objects.</p>
 
       <div class="sub-block">
-        <div class="sub-title">Unit Info Panel — Structure and Single Unit</div>
+        <div class="sub-title">Unit Info Panel â€” Structure and Single Unit</div>
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
-              <img src="img/InGameUI.png" alt="Stormgate in-game HUD — labeled UI zones" loading="lazy">
+              <img src="img/SG_InGameUI.png" alt="Stormgate in-game HUD â€” labeled UI zones" loading="lazy">
               <div class="hot hot-cy" data-target="cy" style="left:13.4%;top:46.9%;width:21.5%;height:27.2%;"></div>
               <div class="hot hot-cg" data-target="cg" style="left:13.1%;top:76.9%;width:21.8%;height:22.0%;"></div>
               <div class="hot hot-cp" data-target="cp" style="left:36.5%;top:0.9%;width:11.4%;height:21.1%;"></div>
@@ -1220,7 +1299,7 @@
               <div class="cc">
                 <div class="cl">Command Bar</div>
                 <p>The primary in-game control surface: a resource header (game clock, primary and secondary resources,
-                  supply); macro buttons (Q–T) that fire at the nearest appropriate building without requiring a direct
+                  supply); macro buttons (Qâ€“T) that fire at the nearest appropriate building without requiring a direct
                   selection; and a context-sensitive command grid (two rows of five) that reconfigures entirely on
                   selection change. The grid architecture supports per-faction, per-structure, and per-unit remapping.
                 </p>
@@ -1229,7 +1308,7 @@
             <div class="callout cp">
               <div class="cb"></div>
               <div class="cc">
-                <div class="cl">Selection → Live Data / Unit Info Panel</div>
+                <div class="cl">Selection â†’ Live Data / Unit Info Panel</div>
                 <p>Two connected boxes: the selected structure in the game world (top purple) and the live data panel it
                   drives (bottom purple), showing name, owner, health, and active build progress in real time. The panel
                   adapts its layout to its selection. In this case, structures show the structure name and owner,
@@ -1254,20 +1333,20 @@
       </div>
 
       <div class="sub-block">
-        <div class="sub-title">Unit Info Panel — Group</div>
+        <div class="sub-title">Unit Info Panel â€” Group</div>
         <p class="sub-intro">The group selection panel links in-world selection state to three synchronized UI areas.
           Switching focus between unit groups updates all three simultaneously, no duplicate bindings, no per-group
           wiring.</p>
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
-              <img src="img/InGameGroupSelect.png" alt="Stormgate group selection — labeled UI zones" loading="lazy">
+              <img src="img/SG_InGameGroupSelect.png" alt="Stormgate group selection â€” labeled UI zones" loading="lazy">
               <!-- outer boxes first -->
               <div class="hot hot-cy" data-target="cy" style="left:29.5%;top:23.0%;width:33.1%;height:44.3%;"></div>
               <div class="hot hot-cg" data-target="cg" style="left:13.4%;top:83.3%;width:21.6%;height:15.7%;"></div>
               <div class="hot hot-cg" data-target="cg" style="left:63.0%;top:82.0%;width:6.9%;height:16.9%;"></div>
               <div class="hot hot-cy" data-target="cy" style="left:35.7%;top:81.8%;width:26.9%;height:17.3%;"></div>
-              <!-- inner boxes last — take hover priority over outer yellow -->
+              <!-- inner boxes last â€” take hover priority over outer yellow -->
               <div class="hot hot-cg" data-target="cg" style="left:50.0%;top:82.3%;width:9.1%;height:5.8%;"></div>
               <div class="hot hot-ct" data-target="ct" style="left:36.0%;top:82.3%;width:2.3%;height:2.3%;"></div>
             </div>
@@ -1306,7 +1385,7 @@
     </div>
   </section>
 
-  <div class="divider"><span>◆</span></div>
+  <div class="divider"><span>â—†</span></div>
 
   <!-- S04: TOOLTIP SYSTEM -->
   <section id="s04" class="bg2">
@@ -1320,7 +1399,7 @@
       <div class="img-annotated reveal">
         <div class="img-side">
           <div class="img-wrap">
-            <img src="img/ToltipsAndBars.png" alt="Stormgate tooltip anatomy — labeled UI zones" loading="lazy">
+            <img src="img/SG_ToltipsAndBars.png" alt="Stormgate tooltip anatomy â€” labeled UI zones" loading="lazy">
             <div class="hot hot-cp" data-target="cp" style="left:30.3%;top:28.8%;width:11.0%;height:6.4%;"></div>
             <div class="hot hot-cy" data-target="cy" style="left:14.0%;top:53.1%;width:7.3%;height:3.2%;"></div>
             <div class="hot hot-cg" data-target="cg" style="left:14.0%;top:56.8%;width:20.4%;height:11.4%;"></div>
@@ -1374,7 +1453,7 @@
           type.</p>
         <div class="tg-grid">
           <div class="tg-item">
-            <img src="img/TooltipUnit.png" alt="Stormgate unit tooltip" loading="lazy">
+            <img src="img/SG_TooltipUnit.png" alt="Stormgate unit tooltip" loading="lazy">
             <div class="tg-title">Unit Tooltip</div>
             <p class="tg-desc">Tiered attribute system: Attack Power, Durability, Speed as qualitative tiers with
               numeric value in parentheses. Combat tags and faction identifiers are colored by gameplay tag assignment,
@@ -1382,21 +1461,21 @@
               data specifies them.</p>
           </div>
           <div class="tg-item">
-            <img src="img/TooltipBase2.png" alt="Stormgate upgrade tooltip — base state" loading="lazy">
-            <div class="tg-title">Upgrade — Base State</div>
+            <img src="img/SG_TooltipBase2.png" alt="Stormgate upgrade tooltip â€” base state" loading="lazy">
+            <div class="tg-title">Upgrade â€” Base State</div>
             <p class="tg-desc">Armor and Move Speed values shown in white, unmodified. The rich text parser reads the
               base value from the unit archetype and renders it inline. Shown alongside the post-upgrade state below.
             </p>
           </div>
           <div class="tg-item">
-            <img src="img/TooltipModified.png" alt="Stormgate upgrade tooltip — post-upgrade" loading="lazy">
-            <div class="tg-title">Upgrade — Post-Upgrade</div>
+            <img src="img/SG_TooltipModified.png" alt="Stormgate upgrade tooltip â€” post-upgrade" loading="lazy">
+            <div class="tg-title">Upgrade â€” Post-Upgrade</div>
             <p class="tg-desc">After the upgrade is applied, the affected value recalculates at display time and renders
               in a distinct color. The parser fetches upgrade data by object path, applies the mathematical operation
               against the base value, and renders the result inline, no static override, no per-upgrade authoring.</p>
           </div>
           <div class="tg-item">
-            <img src="img/TooltipLongRequirements.png" alt="Stormgate research tooltip" loading="lazy">
+            <img src="img/SG_TooltipLongRequirements.png" alt="Stormgate research tooltip" loading="lazy">
             <div class="tg-title">Research Tooltip</div>
             <p class="tg-desc">Entity reference coloring: unit type names in the description are colored by their
               faction or type gameplay tag. The requirements list scales to accommodate multiple entries; unmet
@@ -1404,14 +1483,14 @@
               research object, not just structures.</p>
           </div>
           <div class="tg-item">
-            <img src="img/TooltipOptionals.png" alt="Stormgate active ability tooltip" loading="lazy">
+            <img src="img/SG_TooltipOptionals.png" alt="Stormgate active ability tooltip" loading="lazy">
             <div class="tg-title">Active Ability Tooltip</div>
             <p class="tg-desc">Conditional fields absent from passive tooltips: inline bold sub-ability names
               (Detonate), secondary effect descriptions in distinct colors, detector tags, and an auto-cast hint. Each
               field only renders if the ability data specifies it, same VM, different optional field population.</p>
           </div>
           <div class="tg-item">
-            <img src="img/TooltipStructure.png" alt="Stormgate structure tooltip" loading="lazy">
+            <img src="img/SG_TooltipStructure.png" alt="Stormgate structure tooltip" loading="lazy">
             <div class="tg-title">Structure Tooltip</div>
             <p class="tg-desc">Structure-specific fields surface here that don't appear on unit or ability tooltips:
               Morph Time, Produced Power (contributes to the power grid), and a Cannot Attack flag as a colored tag.
@@ -1422,7 +1501,7 @@
     </div>
   </section>
 
-  <div class="divider"><span>◆</span></div>
+  <div class="divider"><span>â—†</span></div>
 
   <!-- S05: INPUT REMAPPING -->
   <section id="s05">
@@ -1437,7 +1516,7 @@
       <div class="img-annotated reveal">
         <div class="img-side">
           <div class="img-wrap">
-            <img src="img/HotkeyBinding.png" alt="Stormgate hotkey binding — Grid mode" loading="lazy">
+            <img src="img/SG_HotkeyBinding.png" alt="Stormgate hotkey binding â€” Grid mode" loading="lazy">
             <div class="hot hot-cg" data-target="cg" style="left:28.8%;top:23.7%;width:60.4%;height:5.6%;"></div>
             <div class="hot hot-cg" data-target="cg" style="left:8.4%;top:26.0%;width:19.2%;height:13.6%;"></div>
           </div>
@@ -1464,13 +1543,13 @@
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
-              <img src="img/hotkeybindingability2.png" alt="Stormgate hotkey binding — By Command mode" loading="lazy">
+              <img src="img/SG_hotkeybindingability2.png" alt="Stormgate hotkey binding â€” By Command mode" loading="lazy">
               <!-- outer boxes first -->
               <div class="hot hot-cy" data-target="cy" style="left:27.7%;top:13.5%;width:63.9%;height:17.4%;"></div>
               <div class="hot hot-cy" data-target="cy" style="left:8.8%;top:39.0%;width:17.7%;height:4.4%;"></div>
               <div class="hot hot-cg" data-target="cg" style="left:27.7%;top:31.3%;width:63.9%;height:39.1%;"></div>
               <div class="hot hot-cp" data-target="cp" style="left:27.6%;top:70.9%;width:64.0%;height:12.4%;"></div>
-              <!-- inner boxes last — take hover priority over outer containers -->
+              <!-- inner boxes last â€” take hover priority over outer containers -->
               <div class="hot hot-cg" data-target="cg" style="left:28.4%;top:18.9%;width:3.5%;height:5.9%;"></div>
               <div class="hot hot-cp" data-target="cp" style="left:28.7%;top:44.1%;width:4.1%;height:6.9%;"></div>
             </div>
@@ -1479,7 +1558,7 @@
             <div class="callout cy">
               <div class="cb"></div>
               <div class="cc">
-                <div class="cl">Category → Content Header</div>
+                <div class="cl">Category â†’ Content Header</div>
                 <p>By Command mode changes the left panel to a faction and category hierarchy. The selected category
                   (Vanguard) drives what populates the binding view, and the yellow box draws the connection between
                   that left-panel selection and the labeled content header above the panel.</p>
@@ -1511,7 +1590,7 @@
     </div>
   </section>
 
-  <div class="divider"><span>◆</span></div>
+  <div class="divider"><span>â—†</span></div>
 
   <!-- S06: OPTIONS SCREEN -->
   <section id="s06" class="bg2">
@@ -1525,14 +1604,14 @@
       <div class="img-annotated reveal">
         <div class="img-side">
           <div class="img-wrap">
-            <img src="img/Settings.png" alt="Stormgate settings screen — labeled UI zones" loading="lazy">
+            <img src="img/SG_Settings.png" alt="Stormgate settings screen â€” labeled UI zones" loading="lazy">
             <!-- outer boxes first -->
             <div class="hot hot-cy" data-target="cy" style="left:8.6%;top:14.2%;width:12.6%;height:17.0%;"></div>
             <div class="hot hot-cy" data-target="cy" style="left:21.6%;top:13.4%;width:48.9%;height:9.6%;"></div>
             <div class="hot hot-ct" data-target="ct" style="left:71.1%;top:18.4%;width:20.1%;height:42.1%;"></div>
             <div class="hot hot-cp" data-target="cp" style="left:22.0%;top:58.4%;width:46.4%;height:10.6%;"></div>
             <div class="hot hot-cg" data-target="cg" style="left:21.9%;top:24.1%;width:46.4%;height:5.2%;"></div>
-            <!-- inner boxes last — take hover priority over outer containers -->
+            <!-- inner boxes last â€” take hover priority over outer containers -->
             <div class="hot hot-ct" data-target="ct" style="left:54.0%;top:25.6%;width:5.0%;height:2.2%;"></div>
             <div class="hot hot-cg" data-target="cg" style="left:71.7%;top:19.1%;width:6.6%;height:2.4%;"></div>
           </div>
@@ -1578,7 +1657,7 @@
     </div>
   </section>
 
-  <div class="divider"><span>◆</span></div>
+  <div class="divider"><span>â—†</span></div>
 
   <!-- S07: REPLAY SYSTEM -->
   <section id="s07">
@@ -1592,7 +1671,7 @@
       <div class="img-annotated reveal">
         <div class="img-side">
           <div class="img-wrap">
-            <img src="img/Replay.png" alt="Stormgate replay widget — standard" loading="lazy">
+            <img src="img/SG_Replay.png" alt="Stormgate replay widget â€” standard" loading="lazy">
             <div class="hot hot-cy" data-target="cy" style="left:4.2%;top:10.2%;width:18.0%;height:17.0%;"></div>
             <div class="hot hot-cg" data-target="cg" style="left:3.9%;top:30.7%;width:25.5%;height:24.4%;"></div>
             <div class="hot hot-cy" data-target="cy" style="left:31.2%;top:30.1%;width:36.6%;height:26.1%;"></div>
@@ -1640,15 +1719,15 @@
 
       <div class="replay-states reveal">
         <div class="replay-state">
-          <img src="img/replayExpanded.png" alt="Stormgate replay widget — expanded" loading="lazy">
-          <div class="state-label">Expanded — Timeline Scrubber</div>
+          <img src="img/SG_replayExpanded.png" alt="Stormgate replay widget â€” expanded" loading="lazy">
+          <div class="state-label">Expanded â€” Timeline Scrubber</div>
           <p class="state-note">The expanded state adds a timeline scrubber below the time display, showing current
             position against total replay length. Draggable to jump to any point in the replay without playing through
             to it.</p>
         </div>
         <div class="replay-state">
-          <img src="img/replayCollapsed.png" alt="Stormgate replay widget — collapsed" loading="lazy">
-          <div class="state-label">Collapsed — Minimal Footprint</div>
+          <img src="img/SG_replayCollapsed.png" alt="Stormgate replay widget â€” collapsed" loading="lazy">
+          <div class="state-label">Collapsed â€” Minimal Footprint</div>
           <p class="state-note">Widget reduces to just the perspective dropdown and expand arrow, minimizing screen
             footprint while keeping perspective switching accessible. The collapsed state is a first-class design
             target, not just a hidden panel.</p>
@@ -1663,7 +1742,7 @@
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
-              <img src="img/ReplayMenu.png" alt="Stormgate replay browser — labeled UI zones" loading="lazy">
+              <img src="img/SG_ReplayMenu.png" alt="Stormgate replay browser â€” labeled UI zones" loading="lazy">
               <div class="hot hot-cg" data-target="cg" style="left:3.4%;top:13.4%;width:64.3%;height:71.0%;"></div>
               <div class="hot hot-cy" data-target="cy" style="left:67.8%;top:20.7%;width:27.9%;height:63.7%;"></div>
               <div class="hot hot-ct" data-target="ct" style="left:23.0%;top:88.0%;width:4.0%;height:6.5%;"></div>
@@ -1703,7 +1782,7 @@
     </div>
   </section>
 
-  <div class="divider"><span>◆</span></div>
+  <div class="divider"><span>â—†</span></div>
 
   <!-- S08: LOCALIZATION TOOLING -->
   <section id="s08" class="bg2">
@@ -1718,7 +1797,7 @@
       <div class="img-annotated reveal">
         <div class="img-side">
           <div class="img-wrap">
-            <img src="img/EditorWithString.png" alt="Stormgate editor localization field — labeled UI zones"
+            <img src="img/SG_EditorWithString.png" alt="Stormgate editor localization field â€” labeled UI zones"
               loading="lazy">
             <div class="hot hot-cy" data-target="cy" style="left:46.9%;top:73.5%;width:50.3%;height:14.1%;"></div>
             <div class="hot hot-cg" data-target="cg" style="left:92.6%;top:75.1%;width:2.0%;height:3.4%;"></div>
@@ -1749,11 +1828,11 @@
       </div>
 
       <div class="sub-block">
-        <div class="sub-title">String Field Widget — Valid State</div>
+        <div class="sub-title">String Field Widget â€” Valid State</div>
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
-              <img src="img/StringSelector.png" alt="Stormgate string selector — labeled UI zones" loading="lazy">
+              <img src="img/SG_StringSelector.png" alt="Stormgate string selector â€” labeled UI zones" loading="lazy">
               <div class="hot hot-cg" data-target="cg" style="left:49.4%;top:1.8%;width:50.3%;height:55.2%;"></div>
               <div class="hot hot-cy" data-target="cy" style="left:3.2%;top:31.9%;width:8.9%;height:33.7%;"></div>
               <div class="hot hot-cp" data-target="cp" style="left:49.7%;top:77.9%;width:24.3%;height:20.2%;"></div>
@@ -1784,7 +1863,7 @@
               <div class="cc">
                 <div class="cl">Open CSV</div>
                 <p>Opens the namespace's CSV file in VS Code and checks it out from Perforce in a single action. The
-                  namespace-to-CSV mapping is 1:1 (pegasus_core → pegasus_core.csv), so the correct file is always
+                  namespace-to-CSV mapping is 1:1 (pegasus_core â†’ pegasus_core.csv), so the correct file is always
                   opened without navigating.</p>
               </div>
             </div>
@@ -1808,7 +1887,7 @@
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
-              <img src="img/StringEditor.png" alt="Stormgate string editor dialog — labeled UI zones" loading="lazy">
+              <img src="img/SG_StringEditor.png" alt="Stormgate string editor dialog â€” labeled UI zones" loading="lazy">
               <div class="hot hot-cy" data-target="cy" style="left:6.2%;top:35.9%;width:40.5%;height:8.1%;"></div>
               <div class="hot hot-cg" data-target="cg" style="left:49.0%;top:24.1%;width:46.7%;height:49.0%;"></div>
               <div class="hot hot-ct" data-target="ct" style="left:67.5%;top:42.9%;width:15.2%;height:3.4%;"></div>
@@ -1830,7 +1909,7 @@
               <div class="cc">
                 <div class="cl">String ID + Namespace</div>
                 <p>The string ID is the unique identifier within its namespace. The namespace maps directly to a CSV
-                  filename (pegasus_core → pegasus_core.csv). Introducing a new namespace requires a new CSV file; the
+                  filename (pegasus_core â†’ pegasus_core.csv). Introducing a new namespace requires a new CSV file; the
                   system picks it up automatically when the selector is populated.</p>
               </div>
             </div>
@@ -1860,6 +1939,398 @@
     </div>
   </section>
 
+  </div><!-- /panel-sg -->
+
+  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <!-- AVOWED PANEL -->
+  <div id="panel-av" class="game-panel">
+
+    <section class="bg2">
+      <div class="container">
+        <div class="sec-label">Obsidian Entertainment Â· UE5 Â· 2019â€“2022</div>
+        <div class="sec-title">Avowed</div>
+        <p class="alt-intro">Work below spans the time I was on the project before the UI artist who finalized the visual direction came on board â€” the bones of how these systems work mechanically are unchanged in the shipped title, though the art changed substantially after I rolled off. Every system shown here is something I had direct ownership of.</p>
+      </div>
+    </section>
+
+    <div class="divider"><span>â—†</span></div>
+
+    <!-- AV: SCREEN STACK / PAUSE MENU -->
+    <section id="av01">
+      <div class="container">
+        <div class="sec-label">System 01 / 05</div>
+        <div class="sec-title">Screen Stack &amp; Pause Menu</div>
+        <p class="sec-intro">The pause menu sits on top of a layered stack architecture I designed: separate stack layers for dialogs, menus, HUD overlays, and the HUD itself. Input is routed top-to-bottom â€” each layer can claim and process input or pass it through to the layer below. This is the system that makes it possible for a dialog to sit on top of a menu, a menu to sit on top of a notification overlay, and the HUD to remain fully visible beneath all of it without any layer knowing about the others.</p>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/AV_PauseMenu.png" alt="Avowed pause menu" loading="lazy">
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Layered Stack Architecture</div>
+                <p>The stack is divided into named layers â€” dialog, menu, HUD overlay, HUD â€” each itself a stack. A dialog pushed onto the dialog layer sits above everything in the menu layer without either layer knowing about the other. Collapsing a layer is a single operation.</p>
+              </div>
+            </div>
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Input Routing</div>
+                <p>Input passes through layers top-to-bottom. Each layer can claim the input and stop propagation or let it fall through. A dialog claiming a Back input never reaches the menu below it; a HUD notification that doesn't care about a given input passes it straight through to gameplay.</p>
+              </div>
+            </div>
+            <div class="callout ct">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Art Reskin</div>
+                <p>This pause menu is largely unchanged from the version I built â€” the structure, navigation behavior, and input handling are the same. The visual treatment was updated after the UI artist came on board.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"><span>â—†</span></div>
+
+    <!-- AV: HUD -->
+    <section id="av02" class="bg2">
+      <div class="container">
+        <div class="sec-label">System 02 / 05</div>
+        <div class="sec-title">HUD</div>
+        <p class="sec-intro">The HUD work covers the minimap, objective tracker, player vitals and abilities, and notification system. The project also moved to Enhanced Input during my time on it, enabling chorded inputs and holds. A handoff subsystem bridges player state updates to the UI, acting as a lightweight view model without a full MVVM implementation.</p>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/AV_HUD.png" alt="Avowed HUD" loading="lazy">
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Minimap</div>
+                <p>Initial implementation including compass masking and enemy icon display. The minimap logic handles icon visibility based on detection state and masks to the compass ring shape.</p>
+              </div>
+            </div>
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Objective Tracker</div>
+                <p>Reads the active tracked quest from player state and surfaces the current step's relevant data. Quest state comes through Obsidian's proprietary quest system rather than Unreal's native quest framework.</p>
+              </div>
+            </div>
+            <div class="callout cp">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Vitals, Abilities &amp; Enhanced Input</div>
+                <p>Player vitals and equipped abilities at the bottom are backed by a state handoff subsystem that acts as a lightweight view model. The project was migrated to Enhanced Input during this period, adding chorded and hold inputs for ability activation. Cooldown and state tracking for each ability is associated with its UI counterpart via this subsystem.</p>
+              </div>
+            </div>
+            <div class="callout ct">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Notification System</div>
+                <p>Uses gameplay tags to identify message types, select the correct widget for each, and format text appropriately. Includes a custom Rich Text Decorator so button images from the Paper2D atlas can be embedded directly in notification strings â€” sized and positioned inline with the text.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"><span>â—†</span></div>
+
+    <!-- AV: INVENTORY -->
+    <section id="av03">
+      <div class="container">
+        <div class="sec-label">System 03 / 05</div>
+        <div class="sec-title">Inventory</div>
+        <p class="sec-intro">The inventory splits navigation across two input axes: bumpers cycle the top-level category bar, triggers cycle subcategories within each category. The character card shows primary and secondary weapon slots, armor, and accessories â€” equipping an item applies it to the character immediately. Button and key icons are rendered via a Paper2D pipeline that slices a shared texture atlas rather than loading individual textures per icon, significantly reducing texture memory overhead.</p>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/AV_Inventory.png" alt="Avowed inventory" loading="lazy">
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Bumper / Trigger Navigation</div>
+                <p>The top menu bar is navigated by bumpers; subcategories within a tab (such as item type filters) are navigated by triggers. The two input axes let the player move through the full category hierarchy without leaving the inventory view.</p>
+              </div>
+            </div>
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Character Card &amp; Separate World Render</div>
+                <p>The character is rendered into a small level loaded in a separate world â€” independent lighting and camera controls, no interaction with the main game scene. Equipment slots (primary weapon, secondary weapon, armor, accessories) apply to the character live as items are equipped.</p>
+              </div>
+            </div>
+            <div class="callout ct">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Paper2D Button Icons</div>
+                <p>Controller and keyboard button icons use a shared texture atlas sliced via an import pipeline through Paper2D. One atlas covers all platform icons; each icon is referenced by slice name. Compared to individual icon textures, this significantly reduces texture memory and draw calls for any screen showing input prompts.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"><span>â—†</span></div>
+
+    <!-- AV: DIALOG -->
+    <section id="av04" class="bg2">
+      <div class="container">
+        <div class="sec-label">System 04 / 05</div>
+        <div class="sec-title">Dialog System</div>
+        <p class="sec-intro">The dialog system handles both simple confirmation dialogs and more complex selection dialogs throughout the title. Buttons register their own behavior callbacks at screen creation time â€” no centralized dispatch table. Each button owns its action, so the system is open to new dialog types without touching existing dialog code.</p>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/AV_Dialog.png" alt="Avowed dialog system" loading="lazy">
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Callback Registration</div>
+                <p>Each button registers its own function when the dialog is created, rather than routing through a central switch. The dialog screen receives a list of button configs at creation time â€” label, callback, style â€” and builds itself from that description.</p>
+              </div>
+            </div>
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Simple and Complex Variants</div>
+                <p>The same system handles straightforward confirm/cancel dialogs and multi-option selection dialogs. The selection widget populates based on whatever options are passed in â€” one layout accommodates both.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"><span>â—†</span></div>
+
+    <!-- AV: TITLE SCREEN -->
+    <section id="av05">
+      <div class="container">
+        <div class="sec-label">System 05 / 05</div>
+        <div class="sec-title">Title Screen</div>
+        <p class="sec-intro">The title screen is the game's launch pad and the first screen a player hits. The original implementation supported a 3D background level loaded at startup, and managed TRC and XR compliance flows during game initialization â€” catching certification requirements before the player could reach any content. The visual design changed significantly after I rolled off; the structural behavior remains.</p>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/AV_Title.png" alt="Avowed title screen" loading="lazy">
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">3D Background Level</div>
+                <p>The original title screen loaded a small 3D level behind the menu UI, giving the art team a live scene to dress rather than a static background image. Level load and teardown were tied to the title screen lifecycle.</p>
+              </div>
+            </div>
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">TRC / XR Compliance Flows</div>
+                <p>Platform certification requirements (controller unplugged, sign-in required, storage unavailable) are caught and handled before the player reaches the main menu. Each condition has a defined dialog and resolution path that plays out before any game content becomes accessible.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /panel-av -->
+
+  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <!-- THE OUTER WORLDS PANEL -->
+  <div id="panel-ow" class="game-panel">
+
+    <section class="bg2">
+      <div class="container">
+        <div class="sec-label">Obsidian Entertainment Â· UE4 Â· 2019</div>
+        <div class="sec-title">The Outer Worlds</div>
+        <p class="alt-intro">I joined The Outer Worlds late in development, in the final stretch before ship. The work here reflects what it looks like to come onto a nearly-finished title and fix the systems that weren't working â€” rebuilding input binding from scratch, adding platform compliance dialogs, extending controller support, and building out the weapon tooltip system with full colorblind accessibility.</p>
+      </div>
+    </section>
+
+    <div class="divider"><span>â—†</span></div>
+
+    <!-- OW: WEAPON TOOLTIPS -->
+    <section id="ow01">
+      <div class="container">
+        <div class="sec-label">System 01 / 04</div>
+        <div class="sec-title">Weapon Tooltips</div>
+        <p class="sec-intro">The weapon tooltips carry a lot of information: combat attributes, damage values, narrative description paragraphs, and cost data. Colorblind accessibility is baked in throughout â€” not as a settings toggle but as a design constraint, because one of the game directors is severely colorblind. This meant iconography placement and interpretation had to carry meaning that color alone could not. Tooltips scroll vertically for large content, grow horizontally to accommodate larger text sizes, and detect screen edges â€” flipping to the opposite side of the inventory item if they would be cut off.</p>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/OW_WeaponTooltips.png" alt="The Outer Worlds weapon tooltips" loading="lazy">
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Colorblind-First Iconography</div>
+                <p>Color is never the sole differentiator for any piece of information. Every data point that uses color also uses shape, position, or icon to carry the same meaning independently. Built to the constraint that the UI must be readable by someone who cannot distinguish any of the colors used.</p>
+              </div>
+            </div>
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Scrollable, Growable Layout</div>
+                <p>Tooltips scroll vertically when content exceeds the available height. At larger text sizes they grow horizontally as well, expanding to fit the widest line. Width growth is capped to prevent the tooltip from overtaking the screen â€” at maximum width it scrolls instead of growing further.</p>
+              </div>
+            </div>
+            <div class="callout ct">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Screen-Edge Detection</div>
+                <p>The tooltip detects when it would extend beyond the screen boundary and flips anchor side â€” appearing on the opposite side of the inventory icon rather than being clipped. Works in both horizontal directions independently of tooltip width at the time of display.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"><span>â—†</span></div>
+
+    <!-- OW: KEYBOARD BINDING -->
+    <section id="ow02" class="bg2">
+      <div class="container">
+        <div class="sec-label">System 02 / 04</div>
+        <div class="sec-title">Input Binding</div>
+        <p class="sec-intro">The keyboard and controller binding systems were non-functional when I joined the project â€” work had been started and abandoned midway. The rewrite supports primary and secondary keyboard bindings, displays all functions a given key performs across different hold and press states, and correctly marks bindings as absent when a function has no keyboard equivalent. The system handles the inherent asymmetry between keyboard multi-function keys and their controller counterparts.</p>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/OW_KeyboardBinding.png" alt="The Outer Worlds keyboard binding" loading="lazy">
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Primary &amp; Secondary Bindings</div>
+                <p>Each action supports a primary and optional secondary keyboard binding. The UI surfaces both, allows individual rebinding, and correctly handles the case where no secondary binding exists without leaving a blank slot.</p>
+              </div>
+            </div>
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Multi-Function Key Display</div>
+                <p>A key that performs different functions on press, hold, or in combination is shown with all of its functions listed. Players can see the full picture of what a key does before rebinding it.</p>
+              </div>
+            </div>
+            <div class="callout ct">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Platform Asymmetry</div>
+                <p>Some actions available on controller have no keyboard equivalent â€” these are surfaced correctly as unbound rather than hidden. Keyboard-only actions (not applicable on controller) are similarly handled without affecting controller layout display.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"><span>â—†</span></div>
+
+    <!-- OW: CONTROLLER LAYOUT -->
+    <section id="ow03">
+      <div class="container">
+        <div class="sec-label">System 03 / 04</div>
+        <div class="sec-title">Controller Layout &amp; Profiles</div>
+        <p class="sec-intro">Added controller profiles (preset button layouts) and stick-swap support. The layout display is fully localizable â€” all text is rendered separately from the controller diagram imagery. The Outer Worlds has resizable text support, which required every text container in the layout screen to accommodate both height and width expansion for translated strings without overlapping the diagram or clipping content.</p>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/OW_ControllerLayout.png" alt="The Outer Worlds controller layout" loading="lazy">
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Controller Profiles</div>
+                <p>Preset button layout options selectable by the player â€” the equivalent of preset control schemes seen in most modern action games. Each profile remaps the full button layout; the display updates to reflect the active profile.</p>
+              </div>
+            </div>
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Localizable Diagram</div>
+                <p>Text labels are rendered as separate widgets positioned relative to the diagram, not baked into the image. This means the layout diagram image doesn't need localized variants â€” only the label text changes per language, and the diagram scales independently.</p>
+              </div>
+            </div>
+            <div class="callout ct">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Resizable Text Constraints</div>
+                <p>Every label is laid out to support both height and width expansion at larger text sizes â€” required for resizable text accessibility support and for localized strings that are significantly longer than the English source. Labels use appropriate max-width constraints and wrapping rather than fixed-size containers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"><span>â—†</span></div>
+
+    <!-- OW: SYSTEM DIALOGS -->
+    <section id="ow04" class="bg2">
+      <div class="container">
+        <div class="sec-label">System 04 / 04</div>
+        <div class="sec-title">System Dialogs</div>
+        <p class="sec-intro">Platform compliance dialogs â€” controller disconnects, sign-in requirements, storage errors â€” were not implemented when I joined and were needed before ship. Each dialog is a standalone widget that is created, queued, and forced to the front of the display stack, pausing the title until dismissed. Dialogs for conditions that cannot be bypassed (such as a controller disconnect when the controller is the only input device) are rendered undismissable until the condition is resolved.</p>
+        <div class="img-annotated reveal">
+          <div class="img-side">
+            <div class="img-wrap">
+              <img src="img/OW_Dialog.png" alt="The Outer Worlds system dialogs" loading="lazy">
+            </div>
+          </div>
+          <div class="callouts">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Queued Display</div>
+                <p>Dialogs are created and added to a queue rather than displayed immediately. The queue shows one at a time, in order, so that multiple simultaneous platform events don't stack on screen. Each dialog must be dismissed before the next appears.</p>
+              </div>
+            </div>
+            <div class="callout cg">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Undismissable State</div>
+                <p>When the blocking condition cannot be resolved by the dialog itself (controller unplugged, no alternative input), the dialog is rendered without a dismiss option. It waits for the condition to clear â€” controller reconnect, sign-in complete â€” and dismisses automatically when it does.</p>
+              </div>
+            </div>
+            <div class="callout ct">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Title Pause</div>
+                <p>Any system dialog forces a full pause of the title â€” gameplay, audio, and all other UI interactions are suspended. This was an early version of the dialog architecture I expanded significantly for Avowed.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /panel-ow -->
+
   <footer>
     <div class="footer-links">
       <a href="#top">Back to Top</a>
@@ -1876,6 +2347,35 @@
     <img id="lb-img" src="" alt=""
       style="max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 0 60px rgba(0,0,0,0.8);">
   </div>
+
+  <script>
+    // GAME TAB SWITCHING
+    (function () {
+      var sgNavItems = document.querySelectorAll('.sg-nav');
+
+      function switchPanel(panelId) {
+        document.querySelectorAll('.game-panel').forEach(function (p) { p.classList.remove('active'); });
+        document.querySelectorAll('.g-tab').forEach(function (t) { t.classList.remove('active'); });
+        document.getElementById(panelId).classList.add('active');
+        document.querySelector('[data-panel="' + panelId + '"]').classList.add('active');
+        // Show section nav links only for Stormgate
+        sgNavItems.forEach(function (el) {
+          el.style.display = panelId === 'panel-sg' ? '' : 'none';
+        });
+        // Scroll to top of work area
+        window.scrollTo({ top: document.querySelector('.game-tabs').offsetTop - 60, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.g-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () { switchPanel(tab.dataset.panel); });
+      });
+
+      // If URL hash targets a non-SG section, pick the right panel
+      var hash = window.location.hash;
+      if (hash && hash.match(/^#av/)) switchPanel('panel-av');
+      else if (hash && hash.match(/^#ow/)) switchPanel('panel-ow');
+    })();
+  </script>
 
   <script>
     const obs = new IntersectionObserver(
