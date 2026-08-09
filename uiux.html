@@ -1967,8 +1967,7 @@
               <img src="img/AV_PauseMenu.png" alt="Avowed pause menu" loading="lazy">
               <!-- pause menu panel = cy (dialog layer on top) -->
               <div class="hot hot-cy" data-target="cy" style="left:39.8%;top:21%;width:20.6%;height:55%;"></div>
-              <!-- objective tracker top-left = ct (HUD overlay layer, still visible) -->
-              <div class="hot hot-ct" data-target="ct" style="left:1.9%;top:25.4%;width:24.2%;height:6.4%;"></div>
+
               <!-- HUD bar at bottom = cg (HUD layer beneath, visible but blocked from input) -->
               <div class="hot hot-cg" data-target="cg" style="left:1.5%;top:84.7%;width:67.2%;height:14.9%;"></div>
             </div>
@@ -1986,13 +1985,6 @@
               <div class="cc">
                 <div class="cl">Input Routing</div>
                 <p>Input passes through layers top-to-bottom. Each layer can claim the input and stop propagation or let it fall through. A dialog claiming a Back input never reaches the menu below it; a HUD notification that doesn't care about a given input passes it straight through to gameplay.</p>
-              </div>
-            </div>
-            <div class="callout ct">
-              <div class="cb"></div>
-              <div class="cc">
-                <div class="cl">Art Reskin</div>
-                <p>This pause menu is largely unchanged from the version I built &mdash; the structure, navigation behavior, and input handling are the same. The visual treatment was updated after the UI artist came on board.</p>
               </div>
             </div>
           </div>
@@ -2014,12 +2006,12 @@
               <img src="img/AV_HUD.png" alt="Avowed HUD" loading="lazy">
               <!-- minimap top-left = cy -->
               <div class="hot hot-cy" data-target="cy" style="left:0.3%;top:0.6%;width:12%;height:21.4%;"></div>
-              <!-- objective tracker = cg -->
-              <div class="hot hot-cg" data-target="cg" style="left:0.3%;top:21.8%;width:27.1%;height:11%;"></div>
-              <!-- notification "Bear Claw" right = ct -->
-              <div class="hot hot-ct" data-target="ct" style="left:84.3%;top:55%;width:15.7%;height:11%;"></div>
-              <!-- vitals/abilities bar at bottom = cp -->
-              <div class="hot hot-cp" data-target="cp" style="left:0.3%;top:81%;width:67.4%;height:18.3%;"></div>
+              <!-- objective tracker = cp -->
+              <div class="hot hot-cp" data-target="cp" style="left:0.3%;top:21.8%;width:27.1%;height:11%;"></div>
+              <!-- notification "Bear Claw" right = cg -->
+              <div class="hot hot-cg" data-target="cg" style="left:84.3%;top:55%;width:15.7%;height:11%;"></div>
+              <!-- vitals/abilities bar at bottom = ct -->
+              <div class="hot hot-ct" data-target="ct" style="left:0.3%;top:81%;width:67.4%;height:18.3%;"></div>
             </div>
           </div>
           <div class="callouts">
@@ -2030,21 +2022,21 @@
                 <p>Initial implementation including compass masking and enemy icon display. The minimap logic handles icon visibility based on detection state and masks to the compass ring shape.</p>
               </div>
             </div>
-            <div class="callout cg">
+            <div class="callout cp">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Objective Tracker</div>
                 <p>Reads the active tracked quest from player state and surfaces the current step's relevant data. Quest state comes through Obsidian's proprietary quest system rather than Unreal's native quest framework.</p>
               </div>
             </div>
-            <div class="callout cp">
+            <div class="callout ct">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Vitals, Abilities &amp; Enhanced Input</div>
                 <p>Player vitals and equipped abilities at the bottom are backed by a state handoff subsystem that acts as a lightweight view model. The project was migrated to Enhanced Input during this period, adding chorded and hold inputs for ability activation. Cooldown and state tracking for each ability is associated with its UI counterpart via this subsystem.</p>
               </div>
             </div>
-            <div class="callout ct">
+            <div class="callout cg">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Notification System</div>
@@ -2068,34 +2060,36 @@
           <div class="img-side">
             <div class="img-wrap">
               <img src="img/AV_Inventory.png" alt="Avowed inventory" loading="lazy">
-              <!-- trigger sub-nav icon row = ct (inner, rendered last for priority) -->
-              <div class="hot hot-ct" data-target="ct" style="left:35.6%;top:11%;width:28.7%;height:7.6%;"></div>
-              <!-- bumper nav bar spanning top = cy (outer) -->
-              <div class="hot hot-cy" data-target="cy" style="left:20.8%;top:2.2%;width:59.9%;height:7.6%;"></div>
-              <!-- character card left = cg -->
-              <div class="hot hot-cg" data-target="cg" style="left:2.6%;top:18.6%;width:33.7%;height:67%;"></div>
+              <!-- A/D sub-nav icon row = cg -->
+              <div class="hot hot-cg" data-target="cg" style="left:35.6%;top:11%;width:28.7%;height:7.6%;"></div>
+              <!-- bumper nav bar spanning top = cp -->
+              <div class="hot hot-cp" data-target="cp" style="left:20.8%;top:2.2%;width:59.9%;height:7.6%;"></div>
+              <!-- character card left = cy -->
+              <div class="hot hot-cy" data-target="cy" style="left:2.6%;top:18.6%;width:33.7%;height:67%;"></div>
+              <!-- item list panel center = cg -->
+              <div class="hot hot-cg" data-target="cg" style="left:38%;top:19%;width:41%;height:68%;"></div>
             </div>
           </div>
           <div class="callouts">
-            <div class="callout cy">
+            <div class="callout cp">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Bumper / Trigger Navigation</div>
                 <p>The top menu bar is navigated by bumpers; subcategories within a tab (such as item type filters) are navigated by triggers. The two input axes let the player move through the full category hierarchy without leaving the inventory view.</p>
               </div>
             </div>
-            <div class="callout cg">
+            <div class="callout cy">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Character Card &amp; Separate World Render</div>
                 <p>The character is rendered into a small level loaded in a separate world &mdash; independent lighting and camera controls, no interaction with the main game scene. Equipment slots (primary weapon, secondary weapon, armor, accessories) apply to the character live as items are equipped.</p>
               </div>
             </div>
-            <div class="callout ct">
+            <div class="callout cg">
               <div class="cb"></div>
               <div class="cc">
-                <div class="cl">Paper2D Button Icons</div>
-                <p>Controller and keyboard button icons use a shared texture atlas sliced via an import pipeline through Paper2D. One atlas covers all platform icons; each icon is referenced by slice name. Compared to individual icon textures, this significantly reduces texture memory and draw calls for any screen showing input prompts.</p>
+                <div class="cl">Paper2D Button Icons &amp; A / D Navigation</div>
+                <p>Controller and keyboard button icons use a shared texture atlas sliced via an import pipeline through Paper2D. One atlas covers all platform icons; each icon is referenced by slice name. Within a top-level category, A and D cycle through subcategory tabs &mdash; the icon row and item list both update as the active subcategory changes.</p>
               </div>
             </div>
           </div>
@@ -2117,8 +2111,8 @@
               <img src="img/AV_Dialog.png" alt="Avowed dialog system" loading="lazy">
               <!-- dialog panel = cy (outer) -->
               <div class="hot hot-cy" data-target="cy" style="left:21.6%;top:33.4%;width:56.7%;height:27%;"></div>
-              <!-- Yes/No buttons = cg (inner, rendered last) -->
-              <div class="hot hot-cg" data-target="cg" style="left:40.4%;top:55.5%;width:27.3%;height:9%;"></div>
+              <!-- Yes/No buttons = cp (inner, rendered last) -->
+              <div class="hot hot-cp" data-target="cp" style="left:40.4%;top:55.5%;width:27.3%;height:9%;"></div>
             </div>
           </div>
           <div class="callouts">
@@ -2129,7 +2123,7 @@
                 <p>Each button registers its own function when the dialog is created, rather than routing through a central switch. The dialog screen receives a list of button configs at creation time &mdash; label, callback, style &mdash; and builds itself from that description.</p>
               </div>
             </div>
-            <div class="callout cg">
+            <div class="callout cp">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Simple and Complex Variants</div>
@@ -2153,21 +2147,30 @@
           <div class="img-side">
             <div class="img-wrap">
               <img src="img/AV_Title.png" alt="Avowed title screen" loading="lazy">
+              <!-- AVOWED logo / 3D background level = ct -->
+              <div class="hot hot-ct" data-target="ct" style="left:3%;top:8%;width:44%;height:25%;"></div>
               <!-- menu buttons panel = cy -->
               <div class="hot hot-cy" data-target="cy" style="left:3.4%;top:36.5%;width:37.6%;height:38.5%;"></div>
-              <!-- platform login/TRC flows bottom left = cg -->
-              <div class="hot hot-cg" data-target="cg" style="left:3.3%;top:86.4%;width:19.6%;height:12%;"></div>
+              <!-- platform login/TRC flows bottom left = cp -->
+              <div class="hot hot-cp" data-target="cp" style="left:3.3%;top:86.4%;width:19.6%;height:12%;"></div>
             </div>
           </div>
           <div class="callouts">
-            <div class="callout cy">
+            <div class="callout ct">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">3D Background Level</div>
                 <p>The original title screen loaded a small 3D level behind the menu UI, giving the art team a live scene to dress rather than a static background image. Level load and teardown were tied to the title screen lifecycle.</p>
               </div>
             </div>
-            <div class="callout cg">
+            <div class="callout cy">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Title Screen Navigation</div>
+                <p>The main menu manages state for each option &mdash; Continue is conditionally visible based on whether a save file exists, and New Game clears state before launching the intro flow. Screen lifecycle is tied to the background level: the menu is created after level load and tears down with it on launch.</p>
+              </div>
+            </div>
+            <div class="callout cp">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">TRC / XR Compliance Flows</div>
@@ -2205,23 +2208,16 @@
           <div class="img-side">
             <div class="img-wrap">
               <img src="img/OW_WeaponTooltips.png" alt="The Outer Worlds weapon tooltips" loading="lazy">
-              <!-- full tooltip panel = cg (outer, scrollable layout) -->
-              <div class="hot hot-cg" data-target="cg" style="left:24%;top:18.4%;width:20.3%;height:44%;"></div>
+              <!-- tooltip header = cy (yellow, top strip) -->
+              <div class="hot hot-cy" data-target="cy" style="left:24%;top:18.4%;width:20.3%;height:10%;"></div>
               <!-- selected item slot = ct (screen edge detection trigger point) -->
               <div class="hot hot-ct" data-target="ct" style="left:16%;top:18.9%;width:7.7%;height:13.6%;"></div>
-              <!-- stats area in tooltip = cy (colorblind iconography, inner) -->
-              <div class="hot hot-cy" data-target="cy" style="left:24%;top:29%;width:20.3%;height:30%;"></div>
+              <!-- tooltip body / stats = cp (purple, colorblind iconography) -->
+              <div class="hot hot-cp" data-target="cp" style="left:24%;top:29%;width:20.3%;height:33%;"></div>
             </div>
           </div>
           <div class="callouts">
             <div class="callout cy">
-              <div class="cb"></div>
-              <div class="cc">
-                <div class="cl">Colorblind-First Iconography</div>
-                <p>Color is never the sole differentiator for any piece of information. Every data point that uses color also uses shape, position, or icon to carry the same meaning independently. Built to the constraint that the UI must be readable by someone who cannot distinguish any of the colors used.</p>
-              </div>
-            </div>
-            <div class="callout cg">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Scrollable, Growable Layout</div>
@@ -2233,6 +2229,13 @@
               <div class="cc">
                 <div class="cl">Screen-Edge Detection</div>
                 <p>The tooltip detects when it would extend beyond the screen boundary and flips anchor side &mdash; appearing on the opposite side of the inventory icon rather than being clipped. Works in both horizontal directions independently of tooltip width at the time of display.</p>
+              </div>
+            </div>
+            <div class="callout cp">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Colorblind-First Iconography</div>
+                <p>Color is never the sole differentiator for any piece of information. Every data point that uses color also uses shape, position, or icon to carry the same meaning independently. Built to the constraint that the UI must be readable by someone who cannot distinguish any of the colors used.</p>
               </div>
             </div>
           </div>
@@ -2252,23 +2255,23 @@
           <div class="img-side">
             <div class="img-wrap">
               <img src="img/OW_KeyboardBinding.png" alt="The Outer Worlds keyboard binding" loading="lazy">
-              <!-- primary/secondary column panel = cy -->
-              <div class="hot hot-cy" data-target="cy" style="left:52%;top:14.7%;width:34%;height:61%;"></div>
-              <!-- multi-function key row (highlighted) = cg -->
-              <div class="hot hot-cg" data-target="cg" style="left:7.6%;top:39.3%;width:20.8%;height:10.6%;"></div>
+              <!-- primary/secondary column panel = cp -->
+              <div class="hot hot-cp" data-target="cp" style="left:52%;top:14.7%;width:34%;height:61%;"></div>
+              <!-- multi-function key row (highlighted) = cy -->
+              <div class="hot hot-cy" data-target="cy" style="left:7.6%;top:39.3%;width:20.8%;height:10.6%;"></div>
               <!-- Quick Melee row: T primary + controller icon secondary = ct (platform asymmetry, inner) -->
               <div class="hot hot-ct" data-target="ct" style="left:52%;top:56.5%;width:22%;height:8.1%;"></div>
             </div>
           </div>
           <div class="callouts">
-            <div class="callout cy">
+            <div class="callout cp">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Primary &amp; Secondary Bindings</div>
                 <p>Each action supports a primary and optional secondary keyboard binding. The UI surfaces both, allows individual rebinding, and correctly handles the case where no secondary binding exists without leaving a blank slot.</p>
               </div>
             </div>
-            <div class="callout cg">
+            <div class="callout cy">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Multi-Function Key Display</div>
@@ -2299,23 +2302,23 @@
           <div class="img-side">
             <div class="img-wrap">
               <img src="img/OW_ControllerLayout.png" alt="The Outer Worlds controller layout" loading="lazy">
-              <!-- controller diagram = cg (outer, localizable diagram) -->
-              <div class="hot hot-cg" data-target="cg" style="left:13.3%;top:27.6%;width:72.1%;height:45.9%;"></div>
-              <!-- profile selectors = cy -->
-              <div class="hot hot-cy" data-target="cy" style="left:5.6%;top:15.3%;width:39.4%;height:11%;"></div>
+              <!-- controller diagram = cy (localizable diagram) -->
+              <div class="hot hot-cy" data-target="cy" style="left:13.3%;top:27.6%;width:72.1%;height:45.9%;"></div>
+              <!-- profile selectors = cp -->
+              <div class="hot hot-cp" data-target="cp" style="left:5.6%;top:15.3%;width:39.4%;height:11%;"></div>
               <!-- text labels left of diagram = ct (resizable text, inner) -->
               <div class="hot hot-ct" data-target="ct" style="left:13.3%;top:30.3%;width:19.4%;height:36.7%;"></div>
             </div>
           </div>
           <div class="callouts">
-            <div class="callout cy">
+            <div class="callout cp">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Controller Profiles</div>
                 <p>Preset button layout options selectable by the player &mdash; the equivalent of preset control schemes seen in most modern action games. Each profile remaps the full button layout; the display updates to reflect the active profile.</p>
               </div>
             </div>
-            <div class="callout cg">
+            <div class="callout cy">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Localizable Diagram</div>
@@ -2346,34 +2349,25 @@
           <div class="img-side">
             <div class="img-wrap">
               <img src="img/OW_Dialog.png" alt="The Outer Worlds system dialogs" loading="lazy">
-              <!-- settings screen behind = ct (title paused, outer) -->
-              <div class="hot hot-ct" data-target="ct" style="left:5%;top:17.7%;width:43.7%;height:60.3%;"></div>
-              <!-- dialog panel = cy (inner) -->
+              <!-- dialog panel = cy (queued, title-pausing) -->
               <div class="hot hot-cy" data-target="cy" style="left:30.3%;top:38.1%;width:39.3%;height:23%;"></div>
-              <!-- Keep/Revert buttons = cg (innermost) -->
-              <div class="hot hot-cg" data-target="cg" style="left:39.2%;top:51.7%;width:21.8%;height:7.3%;"></div>
+              <!-- Keep/Revert buttons = cp (undismissable state) -->
+              <div class="hot hot-cp" data-target="cp" style="left:39.2%;top:51.7%;width:21.8%;height:7.3%;"></div>
             </div>
           </div>
           <div class="callouts">
             <div class="callout cy">
               <div class="cb"></div>
               <div class="cc">
-                <div class="cl">Queued Display</div>
-                <p>Dialogs are created and added to a queue rather than displayed immediately. The queue shows one at a time, in order, so that multiple simultaneous platform events don't stack on screen. Each dialog must be dismissed before the next appears.</p>
+                <div class="cl">Queued Display &amp; Title Pause</div>
+                <p>Dialogs are created and added to a queue rather than displayed immediately. The queue shows one at a time, in order, so that multiple simultaneous platform events don't stack on screen. Any system dialog forces a full pause of the title &mdash; gameplay, audio, and all other UI interactions are suspended until the dialog is dismissed.</p>
               </div>
             </div>
-            <div class="callout cg">
+            <div class="callout cp">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Undismissable State</div>
                 <p>When the blocking condition cannot be resolved by the dialog itself (controller unplugged, no alternative input), the dialog is rendered without a dismiss option. It waits for the condition to clear &mdash; controller reconnect, sign-in complete &mdash; and dismisses automatically when it does.</p>
-              </div>
-            </div>
-            <div class="callout ct">
-              <div class="cb"></div>
-              <div class="cc">
-                <div class="cl">Title Pause</div>
-                <p>Any system dialog forces a full pause of the title &mdash; gameplay, audio, and all other UI interactions are suspended. This was an early version of the dialog architecture I expanded significantly for Avowed.</p>
               </div>
             </div>
           </div>
