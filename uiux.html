@@ -471,6 +471,27 @@
       margin-top: 0.2rem;
     }
 
+    /* CRED CARDS AS PANEL NAV */
+    .cred[data-panel] {
+      cursor: pointer;
+      transition: background 0.18s, border-top-color 0.18s, opacity 0.18s;
+    }
+    .cred[data-panel]:not(.panel-active) {
+      opacity: 0.55;
+    }
+    .cred[data-panel]:hover {
+      opacity: 1;
+      background: var(--bg4);
+    }
+    .cred[data-panel].panel-active {
+      opacity: 1;
+      border-top-color: var(--tc);
+      background: var(--bg4);
+    }
+    .cred.feat[data-panel].panel-active {
+      border-top-color: var(--tc-b);
+    }
+
     /* IMAGE + CALLOUT SIDE-BY-SIDE */
     .img-annotated {
       display: grid;
@@ -825,40 +846,6 @@
       }
     }
 
-    /* GAME TABS */
-    .game-tabs {
-      display: flex;
-      gap: 0;
-      background: var(--bg2);
-      padding: 0 3rem;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border-l);
-    }
-
-    .g-tab {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--cream-d);
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      padding: 1rem 1.5rem;
-      cursor: pointer;
-      transition: color 0.18s, border-color 0.18s;
-      margin-bottom: -1px;
-    }
-
-    .g-tab:hover {
-      color: var(--cream);
-    }
-
-    .g-tab.active {
-      color: var(--tc);
-      border-bottom-color: var(--tc);
-    }
-
     .game-panel {
       display: none;
     }
@@ -1037,18 +1024,18 @@
 
       <div class="cred-label">Shipped Credits</div>
       <div class="cred-grid reveal">
-        <div class="cred feat">
+        <div class="cred feat panel-active" data-panel="panel-sg">
           <div class="cred-stamp">Featured Deep-Dive</div>
           <div class="cred-game">Stormgate</div>
           <span class="cred-studio">Frost Giant Studios · Sr. UI Engineer</span>
           <span class="cred-eng">UE5 · 2022&ndash;2024</span>
         </div>
-        <div class="cred">
+        <div class="cred" data-panel="panel-av">
           <div class="cred-game">Avowed</div>
           <span class="cred-studio">Obsidian Entertainment · UI Engineer</span>
           <span class="cred-eng">UE5 · 2019&ndash;2022</span>
         </div>
-        <div class="cred">
+        <div class="cred" data-panel="panel-ow">
           <div class="cred-game">The Outer Worlds</div>
           <span class="cred-studio">Obsidian Entertainment · UI Engineer</span>
           <span class="cred-eng">UE4 · 2019</span>
@@ -1081,13 +1068,6 @@
       </div>
     </div>
   </section>
-
-  <!-- TITLE TABS -->
-  <div class="game-tabs">
-    <button class="g-tab active" data-panel="panel-sg">Stormgate</button>
-    <button class="g-tab" data-panel="panel-av">Avowed</button>
-    <button class="g-tab" data-panel="panel-ow">The Outer Worlds</button>
-  </div>
 
   <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
   <!-- STORMGATE PANEL -->
@@ -2395,25 +2375,27 @@
   </div>
 
   <script>
-    // GAME TAB SWITCHING
+    // PANEL SWITCHING (driven by cred-grid cards)
     (function () {
       var sgNavItems = document.querySelectorAll('.sg-nav');
 
       function switchPanel(panelId) {
         document.querySelectorAll('.game-panel').forEach(function (p) { p.classList.remove('active'); });
-        document.querySelectorAll('.g-tab').forEach(function (t) { t.classList.remove('active'); });
+        document.querySelectorAll('.cred[data-panel]').forEach(function (c) { c.classList.remove('panel-active'); });
         document.getElementById(panelId).classList.add('active');
-        document.querySelector('[data-panel="' + panelId + '"]').classList.add('active');
+        var card = document.querySelector('.cred[data-panel="' + panelId + '"]');
+        if (card) card.classList.add('panel-active');
         // Show section nav links only for Stormgate
         sgNavItems.forEach(function (el) {
           el.style.display = panelId === 'panel-sg' ? '' : 'none';
         });
-        // Scroll to top of work area
-        window.scrollTo({ top: document.querySelector('.game-tabs').offsetTop - 60, behavior: 'smooth' });
+        // Scroll to top of panel content
+        var panel = document.getElementById(panelId);
+        if (panel) window.scrollTo({ top: panel.offsetTop - 60, behavior: 'smooth' });
       }
 
-      document.querySelectorAll('.g-tab').forEach(function (tab) {
-        tab.addEventListener('click', function () { switchPanel(tab.dataset.panel); });
+      document.querySelectorAll('.cred[data-panel]').forEach(function (card) {
+        card.addEventListener('click', function () { switchPanel(card.dataset.panel); });
       });
 
       // If URL hash targets a non-SG section, pick the right panel
