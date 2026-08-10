@@ -2037,6 +2037,8 @@
               <div class="hot hot-cp" data-target="cp" style="left:20.9%;top:2.9%;width:59.4%;height:6.2%;"></div>
               <!-- character card left = cy -->
               <div class="hot hot-cy" data-target="cy" style="left:2.9%;top:17.5%;width:32.5%;height:61.6%;"></div>
+              <!-- button hint bar bottom-right = ct (packed texture atlas) -->
+              <div class="hot hot-ct" data-target="ct" style="left:75.4%;top:92.8%;width:21.2%;height:5.3%;"></div>
             </div>
           </div>
           <div class="callouts">
@@ -2059,6 +2061,13 @@
               <div class="cc">
                 <div class="cl">Paper2D Button Icons &amp; A / D Navigation</div>
                 <p>Controller and keyboard button icons use a shared texture atlas sliced via an import pipeline through Paper2D. One atlas covers all platform icons; each icon is referenced by slice name. Within a top-level category, A and D cycle through subcategory tabs &mdash; the icon row and item list both update as the active subcategory changes.</p>
+              </div>
+            </div>
+            <div class="callout ct">
+              <div class="cb"></div>
+              <div class="cc">
+                <div class="cl">Packed Texture Atlas</div>
+                <p>All controller and keyboard button shapes are packed into a single texture rather than loaded as individual assets. During atlas export, whitespace around each icon is stripped to eliminate wasted texture memory. The import pipeline restores uniform padding around each slice at runtime, so every button image presents at the same size and alignment regardless of the original icon dimensions.</p>
               </div>
             </div>
           </div>
