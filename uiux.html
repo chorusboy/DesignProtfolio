@@ -42,7 +42,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 60px;
+      scroll-padding-top: 100px;
     }
 
     body {
@@ -65,7 +65,7 @@
       background-size: 400px 400px;
     }
 
-    /* NAV */
+    /* NAV - main bar */
     nav {
       position: fixed;
       top: 0;
@@ -75,9 +75,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 3rem;
+      padding: 0 2rem;
       height: 52px;
-      background: rgba(5, 8, 16, 0.92);
+      background: rgba(5, 8, 16, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -89,35 +89,94 @@
       color: var(--tc);
       text-transform: uppercase;
       text-decoration: none;
+      white-space: nowrap;
     }
 
-    nav ul {
+    .nav-titles {
       list-style: none;
       display: flex;
-      gap: 2rem;
+      gap: 0;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
     }
 
-    nav a {
+    .nav-title {
       font-family: var(--mono);
       font-size: 0.58rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--cream-d);
       text-decoration: none;
-      transition: color 0.2s;
+      padding: 0 1.4rem;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      cursor: pointer;
     }
 
-    nav a:hover {
+    .nav-title:hover { color: var(--tc); }
+
+    .nav-title.active {
       color: var(--tc);
+      border-bottom-color: var(--tc);
     }
 
-    .nav-ext {
-      color: var(--cy) !important;
+    .nav-overview {
+      font-family: var(--mono);
+      font-size: 0.52rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-d);
+      text-decoration: none;
+      transition: color 0.2s;
+      white-space: nowrap;
     }
 
-    .nav-ext:hover {
-      color: #f0d060 !important;
+    .nav-overview:hover { color: var(--tc); }
+
+    /* SUB-NAV */
+    #sub-nav {
+      position: fixed;
+      top: 52px;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      height: 38px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
     }
+
+    .sub-list {
+      list-style: none;
+      display: none;
+      flex-direction: row;
+      height: 100%;
+      padding: 0 2rem;
+      gap: 0;
+    }
+
+    .sub-list.active { display: flex; }
+
+    .sub-list a {
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-d);
+      text-decoration: none;
+      padding: 0 0.85rem;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .sub-list a:hover { color: var(--tc); }
 
     /* HERO */
     .hero {
@@ -420,6 +479,21 @@
       background: var(--border);
     }
 
+    .cred-grid--titles {
+      grid-template-columns: repeat(3, 1fr);
+      margin-bottom: 1px;
+    }
+
+    .cred-sub-label {
+      font-family: var(--mono);
+      font-size: 0.52rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--border-l);
+      margin-top: 1.4rem;
+      margin-bottom: 0.9rem;
+    }
+
     .cred {
       background: var(--bg3);
       padding: 1rem 1.2rem;
@@ -428,7 +502,6 @@
 
     .cred.feat {
       background: var(--bg4);
-      border-top-color: var(--tc);
     }
 
     .cred-stamp {
@@ -471,20 +544,8 @@
       margin-top: 0.2rem;
     }
 
-    /* CRED CARDS AS PANEL NAV */
-    .cred[data-panel] {
-      cursor: pointer;
-      transition: background 0.18s, border-top-color 0.18s, opacity 0.18s;
-    }
-    .cred[data-panel]:not(.panel-active) {
-      opacity: 0.55;
-    }
-    .cred[data-panel]:hover {
-      opacity: 1;
-      background: var(--bg4);
-    }
+    /* CRED CARDS - active title indicator only */
     .cred[data-panel].panel-active {
-      opacity: 1;
       border-top-color: var(--tc);
       background: var(--bg4);
     }
@@ -798,6 +859,10 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
+      .cred-grid--titles {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
       .img-annotated {
         grid-template-columns: 1fr;
       }
@@ -814,8 +879,8 @@
         grid-template-columns: 1fr;
       }
 
-      nav ul {
-        gap: 1.2rem;
+      .nav-titles {
+        gap: 0;
       }
 
       .container {
@@ -824,7 +889,8 @@
     }
 
     @media (max-width: 640px) {
-      .cred-grid {
+      .cred-grid,
+      .cred-grid--titles {
         grid-template-columns: 1fr;
       }
 
@@ -841,9 +907,10 @@
         flex: 1 1 auto;
       }
 
-      nav ul {
+      .nav-titles {
         display: none;
       }
+      .nav-overview { display: none; }
     }
 
     .game-panel {
@@ -954,18 +1021,38 @@
 <body>
 
   <nav>
-    <a class="nav-id" href="#top">UI Systems Engineer</a>
-    <ul>
-      <li><a href="#about">Overview</a></li>
-      <li class="sg-nav"><a href="#s01">Main Menu</a></li>
-      <li class="sg-nav"><a href="#s02">Campaign</a></li>
-      <li class="sg-nav"><a href="#s03">HUD</a></li>
-      <li class="sg-nav"><a href="#s04">Tooltips</a></li>
-      <li class="sg-nav"><a href="#s06">Options</a></li>
-      <li class="sg-nav"><a href="#s05">Rebinding</a></li>
-      <li class="sg-nav"><a href="#s07">Replay</a></li>
-      <li class="sg-nav"><a href="#s08">Tooling</a></li>
-      <li><a class="nav-ext" href="index.html">Jonathan Rebar</a></li>
+    <a class="nav-id" href="index.html">Jonathan Rebar</a>
+    <ul class="nav-titles">
+      <li><a class="nav-title active" data-panel="panel-sg">Stormgate</a></li>
+      <li><a class="nav-title" data-panel="panel-av">Avowed</a></li>
+      <li><a class="nav-title" data-panel="panel-ow">The Outer Worlds</a></li>
+    </ul>
+    <a class="nav-overview" href="#about">Overview</a>
+  </nav>
+
+  <nav id="sub-nav">
+    <ul class="sub-list active" data-for="panel-sg">
+      <li><a href="#s01">Main Menu</a></li>
+      <li><a href="#s02">Campaign</a></li>
+      <li><a href="#s03">HUD</a></li>
+      <li><a href="#s04">Tooltips</a></li>
+      <li><a href="#s06">Options</a></li>
+      <li><a href="#s05">Rebinding</a></li>
+      <li><a href="#s07">Replay</a></li>
+      <li><a href="#s08">Tooling</a></li>
+    </ul>
+    <ul class="sub-list" data-for="panel-av">
+      <li><a href="#av01">Pause Menu</a></li>
+      <li><a href="#av02">HUD</a></li>
+      <li><a href="#av03">Inventory</a></li>
+      <li><a href="#av04">Dialog</a></li>
+      <li><a href="#av05">Title Screen</a></li>
+    </ul>
+    <ul class="sub-list" data-for="panel-ow">
+      <li><a href="#ow01">Weapon Tooltips</a></li>
+      <li><a href="#ow02">Keyboard Binding</a></li>
+      <li><a href="#ow03">Controller Layout</a></li>
+      <li><a href="#ow04">System Dialogs</a></li>
     </ul>
   </nav>
 
@@ -1005,25 +1092,22 @@
         <div class="about-blurb reveal">
           <p>Jonathan Rebar is a senior UI systems engineer with 15+ years of game industry experience. Credits include
             Avowed, The Outer Worlds, Stormgate, Bioshock Collection, Sunset Overdrive PC, and Borderlands 3.</p>
-          <p>The work shown here spans three titles: <strong>Stormgate</strong> (Frost Giant Studios, 2022&ndash;2024) as the
-            featured deep-dive, and work from <strong>Avowed</strong> and <strong>The Outer Worlds</strong> (Obsidian
-            Entertainment, 2019&ndash;2022). Use the title tabs below to navigate between them.</p>
+          <p>The work shown here spans three shipped titles across six years: <strong>Stormgate</strong> at Frost Giant Studios
+            as the featured deep-dive, and UI systems work from <strong>Avowed</strong> and <strong>The Outer Worlds</strong>
+            at Obsidian Entertainment. Select a title above to explore its systems.</p>
         </div>
         <div class="meta-panel reveal">
-          <div class="meta-row"><span class="meta-k">Studio</span><span class="meta-v">Frost Giant Studios</span></div>
-          <div class="meta-row"><span class="meta-k">Title</span><span class="meta-v">Stormgate (Early Access)</span>
-          </div>
-          <div class="meta-row"><span class="meta-k">Engine</span><span class="meta-v">Unreal Engine 5</span></div>
-          <div class="meta-row"><span class="meta-k">Framework</span><span class="meta-v">CommonUI / UMG / Slate /
-              MVVM</span></div>
-          <div class="meta-row"><span class="meta-k">Input</span><span class="meta-v">Enhanced Input</span></div>
-          <div class="meta-row"><span class="meta-k">Architecture</span><span class="meta-v">MVVM</span></div>
-          <div class="meta-row"><span class="meta-k">Period</span><span class="meta-v">2022&ndash;2024</span></div>
+          <div class="meta-row"><span class="meta-k">Period</span><span class="meta-v">2019&ndash;2024</span></div>
+          <div class="meta-row"><span class="meta-k">Titles</span><span class="meta-v">Stormgate &middot; Avowed &middot; The Outer Worlds</span></div>
+          <div class="meta-row"><span class="meta-k">Engine</span><span class="meta-v">UE4 &amp; UE5</span></div>
+          <div class="meta-row"><span class="meta-k">Framework</span><span class="meta-v">CommonUI / UMG / Slate / MVVM</span></div>
+          <div class="meta-row"><span class="meta-k">Input</span><span class="meta-v">Enhanced Input &middot; Custom</span></div>
+          <div class="meta-row"><span class="meta-k">Language</span><span class="meta-v">C++</span></div>
         </div>
       </div>
 
       <div class="cred-label">Shipped Credits</div>
-      <div class="cred-grid reveal">
+      <div class="cred-grid cred-grid--titles reveal">
         <div class="cred feat panel-active" data-panel="panel-sg">
           <div class="cred-stamp">Featured Deep-Dive</div>
           <div class="cred-game">Stormgate</div>
@@ -1040,6 +1124,9 @@
           <span class="cred-studio">Obsidian Entertainment · UI Engineer</span>
           <span class="cred-eng">UE4 · 2019</span>
         </div>
+      </div>
+      <div class="cred-sub-label">Additional Credits</div>
+      <div class="cred-grid reveal">
         <div class="cred">
           <div class="cred-game">Bioshock Collection</div>
           <span class="cred-studio">Blind Squirrel Games · Sr. UI Engineer</span>
@@ -2355,33 +2442,47 @@
   </div>
 
   <script>
-    // PANEL SWITCHING (driven by cred-grid cards)
+    // PANEL SWITCHING (driven by nav title tabs)
     (function () {
-      var sgNavItems = document.querySelectorAll('.sg-nav');
-
-      function switchPanel(panelId) {
+      function switchPanel(panelId, scroll) {
+        // Switch panels
         document.querySelectorAll('.game-panel').forEach(function (p) { p.classList.remove('active'); });
-        document.querySelectorAll('.cred[data-panel]').forEach(function (c) { c.classList.remove('panel-active'); });
-        document.getElementById(panelId).classList.add('active');
-        var card = document.querySelector('.cred[data-panel="' + panelId + '"]');
-        if (card) card.classList.add('panel-active');
-        // Show section nav links only for Stormgate
-        sgNavItems.forEach(function (el) {
-          el.style.display = panelId === 'panel-sg' ? '' : 'none';
-        });
-        // Scroll to top of panel content
         var panel = document.getElementById(panelId);
-        if (panel) window.scrollTo({ top: panel.offsetTop - 60, behavior: 'smooth' });
+        if (panel) panel.classList.add('active');
+
+        // Update nav title active state
+        document.querySelectorAll('.nav-title').forEach(function (a) {
+          a.classList.toggle('active', a.dataset.panel === panelId);
+        });
+
+        // Update cred card active highlight
+        document.querySelectorAll('.cred[data-panel]').forEach(function (c) {
+          c.classList.toggle('panel-active', c.dataset.panel === panelId);
+        });
+
+        // Switch sub-nav list
+        document.querySelectorAll('.sub-list').forEach(function (ul) {
+          ul.classList.toggle('active', ul.dataset.for === panelId);
+        });
+
+        // Scroll to top of content area
+        if (scroll !== false && panel) {
+          window.scrollTo({ top: panel.offsetTop - 100, behavior: 'smooth' });
+        }
       }
 
-      document.querySelectorAll('.cred[data-panel]').forEach(function (card) {
-        card.addEventListener('click', function () { switchPanel(card.dataset.panel); });
+      // Nav title tab clicks
+      document.querySelectorAll('.nav-title').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          switchPanel(a.dataset.panel, true);
+        });
       });
 
-      // If URL hash targets a non-SG section, pick the right panel
+      // If URL hash targets a non-SG section, pick the right panel without scrolling (hash handles it)
       var hash = window.location.hash;
-      if (hash && hash.match(/^#av/)) switchPanel('panel-av');
-      else if (hash && hash.match(/^#ow/)) switchPanel('panel-ow');
+      if (hash && hash.match(/^#av/)) switchPanel('panel-av', false);
+      else if (hash && hash.match(/^#ow/)) switchPanel('panel-ow', false);
     })();
   </script>
 
