@@ -1940,16 +1940,14 @@
       <div class="container">
         <div class="sec-label">System 01 / 05</div>
         <div class="sec-title">Screen Stack &amp; Pause Menu</div>
-        <p class="sec-intro">The pause menu sits on top of a layered stack architecture I designed: separate stack layers for dialogs, menus, HUD overlays, and the HUD itself. Input is routed top-to-bottom &mdash; each layer can claim and process input or pass it through to the layer below. This is the system that makes it possible for a dialog to sit on top of a menu, a menu to sit on top of a notification overlay, and the HUD to remain fully visible beneath all of it without any layer knowing about the others.</p>
+        <p class="sec-intro">The pause menu sits on top of a layered stack architecture I designed: separate stack layers for dialogs, menus, HUD overlays, and the HUD itself. Input is routed top-to-bottom &mdash; each layer can claim the input and stop propagation, or let it fall through to the layer below. A dialog claiming a Back input never reaches the menu beneath it; a HUD notification that doesn't consume a given input passes it straight through to gameplay. This is the system that makes it possible for a dialog to sit on top of a menu, a menu to sit on top of a notification overlay, and the HUD to remain fully visible beneath all of it without any layer knowing about the others.</p>
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
               <img src="img/AV_PauseMenu.png" alt="Avowed pause menu" loading="lazy">
               <!-- pause menu panel = cy (dialog layer on top) -->
-              <div class="hot hot-cy" data-target="cy" style="left:39.8%;top:21%;width:20.6%;height:55%;"></div>
+              <div class="hot hot-cy" data-target="cy" style="left:39.9%;top:21.1%;width:20.8%;height:54.3%;"></div>
 
-              <!-- HUD bar at bottom = cg (HUD layer beneath, visible but blocked from input) -->
-              <div class="hot hot-cg" data-target="cg" style="left:1.5%;top:84.7%;width:67.2%;height:14.9%;"></div>
             </div>
           </div>
           <div class="callouts">
@@ -1958,13 +1956,6 @@
               <div class="cc">
                 <div class="cl">Layered Stack Architecture</div>
                 <p>The stack is divided into named layers &mdash; dialog, menu, HUD overlay, HUD &mdash; each itself a stack. A dialog pushed onto the dialog layer sits above everything in the menu layer without either layer knowing about the other. Collapsing a layer is a single operation.</p>
-              </div>
-            </div>
-            <div class="callout cg">
-              <div class="cb"></div>
-              <div class="cc">
-                <div class="cl">Input Routing</div>
-                <p>Input passes through layers top-to-bottom. Each layer can claim the input and stop propagation or let it fall through. A dialog claiming a Back input never reaches the menu below it; a HUD notification that doesn't care about a given input passes it straight through to gameplay.</p>
               </div>
             </div>
           </div>
@@ -1985,13 +1976,13 @@
             <div class="img-wrap">
               <img src="img/AV_HUD.png" alt="Avowed HUD" loading="lazy">
               <!-- minimap top-left = cy -->
-              <div class="hot hot-cy" data-target="cy" style="left:0.3%;top:0.6%;width:12%;height:21.4%;"></div>
+              <div class="hot hot-cy" data-target="cy" style="left:2.3%;top:3.6%;width:9.4%;height:16.5%;"></div>
               <!-- objective tracker = cp -->
-              <div class="hot hot-cp" data-target="cp" style="left:0.3%;top:21.8%;width:27.1%;height:11%;"></div>
+              <div class="hot hot-cp" data-target="cp" style="left:0.8%;top:22.6%;width:25.7%;height:9.3%;"></div>
               <!-- notification "Bear Claw" right = cg -->
-              <div class="hot hot-cg" data-target="cg" style="left:84.3%;top:55%;width:15.7%;height:11%;"></div>
+              <div class="hot hot-cg" data-target="cg" style="left:84.7%;top:54%;width:13.7%;height:10%;"></div>
               <!-- vitals/abilities bar at bottom = ct -->
-              <div class="hot hot-ct" data-target="ct" style="left:0.3%;top:81%;width:67.4%;height:18.3%;"></div>
+              <div class="hot hot-ct" data-target="ct" style="left:0.8%;top:81.5%;width:66.1%;height:16.6%;"></div>
             </div>
           </div>
           <div class="callouts">
@@ -2041,11 +2032,11 @@
             <div class="img-wrap">
               <img src="img/AV_Inventory.png" alt="Avowed inventory" loading="lazy">
               <!-- A/D sub-nav + item list panel (one green box) = cg -->
-              <div class="hot hot-cg" data-target="cg" style="left:34%;top:11%;width:31%;height:63%;"></div>
+              <div class="hot hot-cg" data-target="cg" style="left:35.7%;top:9.7%;width:29%;height:61.7%;"></div>
               <!-- bumper nav bar spanning top = cp -->
-              <div class="hot hot-cp" data-target="cp" style="left:20.8%;top:2.2%;width:59.9%;height:7.6%;"></div>
+              <div class="hot hot-cp" data-target="cp" style="left:20.9%;top:2.9%;width:59.4%;height:6.2%;"></div>
               <!-- character card left = cy -->
-              <div class="hot hot-cy" data-target="cy" style="left:2.6%;top:18.6%;width:33.7%;height:67%;"></div>
+              <div class="hot hot-cy" data-target="cy" style="left:2.9%;top:17.5%;width:32.5%;height:61.6%;"></div>
             </div>
           </div>
           <div class="callouts">
@@ -2088,9 +2079,9 @@
             <div class="img-wrap">
               <img src="img/AV_Dialog.png" alt="Avowed dialog system" loading="lazy">
               <!-- dialog panel = cy (outer) -->
-              <div class="hot hot-cy" data-target="cy" style="left:21.6%;top:33.4%;width:56.7%;height:27%;"></div>
+              <div class="hot hot-cy" data-target="cy" style="left:21.8%;top:33.7%;width:56.5%;height:33%;"></div>
               <!-- Yes/No buttons = cp (inner, rendered last) -->
-              <div class="hot hot-cp" data-target="cp" style="left:40.4%;top:55.5%;width:27.3%;height:9%;"></div>
+              <div class="hot hot-cp" data-target="cp" style="left:41.7%;top:55.7%;width:15.7%;height:7.6%;"></div>
             </div>
           </div>
           <div class="callouts">
