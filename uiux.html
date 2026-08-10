@@ -2491,9 +2491,10 @@
           ul.classList.toggle('active', ul.dataset.for === panelId);
         });
 
-        // Scroll to top of content area
-        if (scroll !== false && panel) {
-          window.scrollTo({ top: panel.offsetTop - 100, behavior: 'smooth' });
+        // Scroll to overview so the highlighted cred card is visible
+        if (scroll !== false) {
+          var about = document.getElementById('about');
+          if (about) window.scrollTo({ top: about.offsetTop - 100, behavior: 'smooth' });
         }
       }
 
