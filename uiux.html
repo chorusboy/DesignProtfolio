@@ -124,19 +124,6 @@
       border-bottom-color: var(--tc);
     }
 
-    .nav-overview {
-      font-family: var(--mono);
-      font-size: 0.52rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cream-d);
-      text-decoration: none;
-      transition: color 0.2s;
-      white-space: nowrap;
-    }
-
-    .nav-overview:hover { color: var(--tc); }
-
     /* SUB-NAV */
     #sub-nav {
       position: fixed;
@@ -147,6 +134,8 @@
       height: 38px;
       background: var(--bg2);
       border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
       overflow: hidden;
     }
 
@@ -154,9 +143,11 @@
       list-style: none;
       display: none;
       flex-direction: row;
+      flex: 1;
       height: 100%;
       padding: 0 2rem;
       gap: 0;
+      overflow: hidden;
     }
 
     .sub-list.active { display: flex; }
@@ -177,6 +168,31 @@
     }
 
     .sub-list a:hover { color: var(--tc); }
+
+    .sub-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--border-l);
+      flex-shrink: 0;
+    }
+
+    .sub-overview {
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-d);
+      text-decoration: none;
+      padding: 0 1.2rem;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      transition: color 0.2s;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .sub-overview:hover { color: var(--tc); }
 
     /* HERO */
     .hero {
@@ -482,6 +498,10 @@
     .cred-grid--titles {
       grid-template-columns: repeat(3, 1fr);
       margin-bottom: 1px;
+    }
+
+    .cred-grid--credits {
+      grid-template-columns: repeat(5, 1fr);
     }
 
     .cred-sub-label {
@@ -863,6 +883,10 @@
         grid-template-columns: repeat(3, 1fr);
       }
 
+      .cred-grid--credits {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
       .img-annotated {
         grid-template-columns: 1fr;
       }
@@ -890,7 +914,8 @@
 
     @media (max-width: 640px) {
       .cred-grid,
-      .cred-grid--titles {
+      .cred-grid--titles,
+      .cred-grid--credits {
         grid-template-columns: 1fr;
       }
 
@@ -910,7 +935,6 @@
       .nav-titles {
         display: none;
       }
-      .nav-overview { display: none; }
     }
 
     .game-panel {
@@ -1027,7 +1051,7 @@
       <li><a class="nav-title" data-panel="panel-av">Avowed</a></li>
       <li><a class="nav-title" data-panel="panel-ow">The Outer Worlds</a></li>
     </ul>
-    <a class="nav-overview" href="#about">Overview</a>
+    <span style="width:120px;"></span><!-- balance the nav-id width -->
   </nav>
 
   <nav id="sub-nav">
@@ -1054,6 +1078,8 @@
       <li><a href="#ow03">Controller Layout</a></li>
       <li><a href="#ow04">System Dialogs</a></li>
     </ul>
+    <div class="sub-sep"></div>
+    <a class="sub-overview" href="#about">Overview</a>
   </nav>
 
   <!-- HERO -->
@@ -1126,7 +1152,7 @@
         </div>
       </div>
       <div class="cred-sub-label">Additional Credits</div>
-      <div class="cred-grid reveal">
+      <div class="cred-grid cred-grid--credits reveal">
         <div class="cred">
           <div class="cred-game">Bioshock Collection</div>
           <span class="cred-studio">Blind Squirrel Games · Sr. UI Engineer</span>
