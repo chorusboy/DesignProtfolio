@@ -2040,14 +2040,12 @@
           <div class="img-side">
             <div class="img-wrap">
               <img src="img/AV_Inventory.png" alt="Avowed inventory" loading="lazy">
-              <!-- A/D sub-nav icon row = cg -->
-              <div class="hot hot-cg" data-target="cg" style="left:35.6%;top:11%;width:28.7%;height:7.6%;"></div>
+              <!-- A/D sub-nav + item list panel (one green box) = cg -->
+              <div class="hot hot-cg" data-target="cg" style="left:34%;top:11%;width:31%;height:63%;"></div>
               <!-- bumper nav bar spanning top = cp -->
               <div class="hot hot-cp" data-target="cp" style="left:20.8%;top:2.2%;width:59.9%;height:7.6%;"></div>
               <!-- character card left = cy -->
               <div class="hot hot-cy" data-target="cy" style="left:2.6%;top:18.6%;width:33.7%;height:67%;"></div>
-              <!-- item list panel center = cg -->
-              <div class="hot hot-cg" data-target="cg" style="left:38%;top:19%;width:41%;height:68%;"></div>
             </div>
           </div>
           <div class="callouts">
@@ -2239,8 +2237,6 @@
               <div class="hot hot-cp" data-target="cp" style="left:52%;top:14.7%;width:34%;height:61%;"></div>
               <!-- multi-function key row (highlighted) = cy -->
               <div class="hot hot-cy" data-target="cy" style="left:7.6%;top:39.3%;width:20.8%;height:10.6%;"></div>
-              <!-- Quick Melee row: T primary + controller icon secondary = ct (platform asymmetry, inner) -->
-              <div class="hot hot-ct" data-target="ct" style="left:52%;top:56.5%;width:22%;height:8.1%;"></div>
             </div>
           </div>
           <div class="callouts">
@@ -2256,13 +2252,6 @@
               <div class="cc">
                 <div class="cl">Multi-Function Key Display</div>
                 <p>A key that performs different functions on press, hold, or in combination is shown with all of its functions listed. Players can see the full picture of what a key does before rebinding it.</p>
-              </div>
-            </div>
-            <div class="callout ct">
-              <div class="cb"></div>
-              <div class="cc">
-                <div class="cl">Platform Asymmetry</div>
-                <p>Some actions available on controller have no keyboard equivalent &mdash; these are surfaced correctly as unbound rather than hidden. Keyboard-only actions (not applicable on controller) are similarly handled without affecting controller layout display.</p>
               </div>
             </div>
           </div>
@@ -2286,8 +2275,6 @@
               <div class="hot hot-cy" data-target="cy" style="left:13.3%;top:27.6%;width:72.1%;height:45.9%;"></div>
               <!-- profile selectors = cp -->
               <div class="hot hot-cp" data-target="cp" style="left:5.6%;top:15.3%;width:39.4%;height:11%;"></div>
-              <!-- text labels left of diagram = ct (resizable text, inner) -->
-              <div class="hot hot-ct" data-target="ct" style="left:13.3%;top:30.3%;width:19.4%;height:36.7%;"></div>
             </div>
           </div>
           <div class="callouts">
@@ -2303,13 +2290,6 @@
               <div class="cc">
                 <div class="cl">Localizable Diagram</div>
                 <p>Text labels are rendered as separate widgets positioned relative to the diagram, not baked into the image. This means the layout diagram image doesn't need localized variants &mdash; only the label text changes per language, and the diagram scales independently.</p>
-              </div>
-            </div>
-            <div class="callout ct">
-              <div class="cb"></div>
-              <div class="cc">
-                <div class="cl">Resizable Text Constraints</div>
-                <p>Every label is laid out to support both height and width expansion at larger text sizes &mdash; required for resizable text accessibility support and for localized strings that are significantly longer than the English source. Labels use appropriate max-width constraints and wrapping rather than fixed-size containers.</p>
               </div>
             </div>
           </div>
