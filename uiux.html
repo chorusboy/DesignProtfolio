@@ -845,29 +845,37 @@
     .resume-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      margin-top: 2rem;
-      padding: 0.55rem 1.4rem;
+      gap: 0.65rem;
+      padding: 0.85rem 2rem;
       border: 1px solid var(--tc);
       color: var(--tc);
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.78rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       text-decoration: none;
-      background: transparent;
-      transition: background .18s, color .18s;
+      background: var(--tc-d);
+      transition: background .18s, color .18s, border-color .18s;
     }
 
     .resume-btn:hover {
       background: var(--tc);
       color: #050810;
+      border-color: var(--tc-b);
     }
 
     .resume-btn svg {
-      width: 0.9em;
-      height: 0.9em;
+      width: 1em;
+      height: 1em;
       fill: currentColor;
+    }
+
+    /* Nav-bar variant — compact to fit the 52px bar */
+    .nav-resume {
+      padding: 0.4rem 1rem;
+      font-size: 0.58rem;
+      gap: 0.45rem;
+      background: transparent;
     }
 
     /* RESPONSIVE */
@@ -1059,7 +1067,12 @@
       <li><a class="nav-title" data-panel="panel-av">Avowed</a></li>
       <li><a class="nav-title" data-panel="panel-ow">The Outer Worlds</a></li>
     </ul>
-    <span style="width:120px;"></span><!-- balance the nav-id width -->
+    <a class="resume-btn nav-resume" href="jonathan_rebar_ui.docx" download="Jonathan_Rebar_Resume.docx">
+      <svg viewBox="0 0 16 16">
+        <path d="M8 12l-4-4h2.5V2h3v6H12L8 12zm-5 2h10v-1.5H3V14z" />
+      </svg>
+      Download Resume
+    </a>
   </nav>
 
   <nav id="sub-nav">
@@ -1109,12 +1122,6 @@
         <div class="stat"><span class="val">UE 3&ndash;5</span><span class="lbl">Engine Range</span></div>
         <div class="stat"><span class="val">C++</span><span class="lbl">Primary Language</span></div>
       </div>
-      <a class="resume-btn" href="jonathan_rebar_ui.docx" download="Jonathan_Rebar_Resume.docx">
-        <svg viewBox="0 0 16 16">
-          <path d="M8 12l-4-4h2.5V2h3v6H12L8 12zm-5 2h10v-1.5H3V14z" />
-        </svg>
-        Download Resume
-      </a>
     </div>
   </section>
 
@@ -1205,7 +1212,7 @@
       <div class="container">
         <div class="sec-label">Frost Giant Studios &middot; UE5 &middot; 2022&ndash;2024</div>
         <div class="sec-title">Stormgate</div>
-        <p class="alt-intro">Senior UI engineer at Frost Giant Studios from 2022 through Early Access launch in 2023. Stormgate is a real-time strategy game built on Unreal Engine 5 with CommonUI &mdash; this is the featured deep-dive of this portfolio. Work spans the full UI layer: menu architecture, in-game HUD, a view-model-driven tooltip system, input remapping, replay interface, and designer tooling built to reduce iteration time on game systems. The sections below document each system in detail.</p>
+        <p class="alt-intro">I was senior UI engineer at Frost Giant Studios from 2022 through Early Access launch in 2023. Stormgate is a real-time strategy game built on Unreal Engine 5 with CommonUI, and this section is the featured deep-dive of this portfolio. Work spans the full UI layer: menu architecture, in-game HUD, a view-model-driven tooltip system, input remapping, replay interface, and designer tooling built to reduce iteration time on game systems. The sections below document each system in detail.</p>
       </div>
     </section>
 
@@ -1415,7 +1422,7 @@
               <div class="cc">
                 <div class="cl">Command Bar</div>
                 <p>The primary in-game control surface: a resource header (game clock, primary and secondary resources,
-                  supply); macro buttons (Q&mdash;T) that fire at the nearest appropriate building without requiring a direct
+                  supply); macro buttons (Q-T) that fire at the nearest appropriate building without requiring a direct
                   selection; and a context-sensitive command grid (two rows of five) that reconfigures entirely on
                   selection change. The grid architecture supports per-faction, per-structure, and per-unit remapping.
                 </p>
@@ -2065,7 +2072,7 @@
       <div class="container">
         <div class="sec-label">Obsidian Entertainment · UE5 · 2019&ndash;2022</div>
         <div class="sec-title">Avowed</div>
-        <p class="alt-intro">Work below spans the time I was on the project before the UI artist who finalized the visual direction came on board &mdash; the bones of how these systems work mechanically are unchanged in the shipped title, though the art changed substantially after I rolled off. Every system shown here is something I had direct ownership of.</p>
+        <p class="alt-intro">I was on Avowed at Obsidian from 2019 through 2022. For a large portion of that time there was no dedicated UI artist or designer on the project, and I was implementing HUD and front end screens myself with the help of another engineer while building the systems to support them. The work shown here is from that period. The visual direction changed substantially after I rolled off, but the systems underneath it are what shipped. Everything here is something I had direct ownership of.</p>
       </div>
     </section>
 
@@ -2076,7 +2083,7 @@
       <div class="container">
         <div class="sec-label">System 01 / 05</div>
         <div class="sec-title">Screen Stack &amp; Pause Menu</div>
-        <p class="sec-intro">The pause menu sits on top of a layered stack architecture I designed: separate stack layers for dialogs, menus, HUD overlays, and the HUD itself. Input is routed top-to-bottom &mdash; each layer can claim the input and stop propagation, or let it fall through to the layer below. A dialog claiming a Back input never reaches the menu beneath it; a HUD notification that doesn't consume a given input passes it straight through to gameplay. This is the system that makes it possible for a dialog to sit on top of a menu, a menu to sit on top of a notification overlay, and the HUD to remain fully visible beneath all of it without any layer knowing about the others.</p>
+        <p class="sec-intro">The pause menu sits on top of a layered stack architecture I designed: separate stack layers for dialogs, menus, HUD overlays, and the HUD itself. Input is routed top-to-bottom. Each layer can claim the input and stop propagation, or let it fall through to the layer below. A dialog claiming a Back input never reaches the menu beneath it; a HUD notification that doesn't consume a given input passes it straight through to gameplay. This is the system that makes it possible for a dialog to sit on top of a menu, a menu to sit on top of a notification overlay, and the HUD to remain fully visible beneath all of it without any layer knowing about the others.</p>
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
@@ -2091,7 +2098,7 @@
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Layered Stack Architecture</div>
-                <p>The stack is divided into named layers &mdash; dialog, menu, HUD overlay, HUD &mdash; each itself a stack. A dialog pushed onto the dialog layer sits above everything in the menu layer without either layer knowing about the other. Collapsing a layer is a single operation.</p>
+                <p>The stack is divided into named layers (dialog, menu, HUD overlay, HUD), each itself a stack. A dialog pushed onto the dialog layer sits above everything in the menu layer without either layer knowing about the other. Collapsing a layer is a single operation.</p>
               </div>
             </div>
           </div>
@@ -2147,7 +2154,7 @@
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Notification System</div>
-                <p>Uses gameplay tags to identify message types, select the correct widget for each, and format text appropriately. Includes a custom Rich Text Decorator so button images from the Paper2D atlas can be embedded directly in notification strings &mdash; sized and positioned inline with the text.</p>
+                <p>Uses gameplay tags to identify message types, select the correct widget for each, and format text appropriately. Includes a custom Rich Text Decorator so button images from the Paper2D atlas can be embedded directly in notification strings, sized and positioned inline with the text.</p>
               </div>
             </div>
           </div>
@@ -2162,7 +2169,7 @@
       <div class="container">
         <div class="sec-label">System 03 / 05</div>
         <div class="sec-title">Inventory</div>
-        <p class="sec-intro">The inventory splits navigation across two input axes: bumpers cycle the top-level category bar, triggers cycle subcategories within each category. The character card shows primary and secondary weapon slots, armor, and accessories &mdash; equipping an item applies it to the character immediately. Button and key icons are rendered via a Paper2D pipeline that slices a shared texture atlas rather than loading individual textures per icon, significantly reducing texture memory overhead.</p>
+        <p class="sec-intro">The inventory splits navigation across two input axes: bumpers cycle the top-level category bar, triggers cycle subcategories within each category. The character card shows primary and secondary weapon slots, armor, and accessories, and equipping an item applies it to the character live.</p>
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
@@ -2189,21 +2196,21 @@
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Character Card &amp; Separate World Render</div>
-                <p>The character is rendered into a small level loaded in a separate world &mdash; independent lighting and camera controls, no interaction with the main game scene. Equipment slots (primary weapon, secondary weapon, armor, accessories) apply to the character live as items are equipped.</p>
+                <p>The character is rendered into a small level loaded in a separate world, with independent lighting and camera controls and no interaction with the main game scene. Equipment slots (primary weapon, secondary weapon, armor, accessories) apply to the character live as items are equipped.</p>
               </div>
             </div>
             <div class="callout cg">
               <div class="cb"></div>
               <div class="cc">
-                <div class="cl">Paper2D Button Icons &amp; A / D Navigation</div>
-                <p>Controller and keyboard button icons use a shared texture atlas sliced via an import pipeline through Paper2D. One atlas covers all platform icons; each icon is referenced by slice name. Within a top-level category, A and D cycle through subcategory tabs &mdash; the icon row and item list both update as the active subcategory changes.</p>
+                <div class="cl">Sub-navigation &amp; Item Selection</div>
+                <p>A and D cycle through subcategory tabs within a top-level category, filtering the item list. Selecting an item maps directly to the character card, equipping or unequipping it live. Items that stack can be managed from the same selection.</p>
               </div>
             </div>
             <div class="callout ct">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Packed Texture Atlas</div>
-                <p>All controller and keyboard button shapes are packed into a single texture rather than loaded as individual assets. During atlas export, whitespace around each icon is stripped to eliminate wasted texture memory. The import pipeline restores uniform padding around each slice at runtime, so every button image presents at the same size and alignment regardless of the original icon dimensions.</p>
+                <p>Controller and keyboard button icons are loaded through a Paper2D pipeline that slices a shared texture atlas rather than loading individual textures per icon. One atlas covers all platform icons and each icon is referenced by its slice name. During atlas export, whitespace around each icon is stripped to reduce texture memory. The import pipeline restores uniform padding around each slice at runtime so every button image presents at the same size and alignment regardless of the original icon dimensions.</p>
               </div>
             </div>
           </div>
@@ -2218,7 +2225,7 @@
       <div class="container">
         <div class="sec-label">System 04 / 05</div>
         <div class="sec-title">Dialog System</div>
-        <p class="sec-intro">The dialog system handles both simple confirmation dialogs and more complex selection dialogs throughout the title. Buttons register their own behavior callbacks at screen creation time &mdash; no centralized dispatch table. Each button owns its action, so the system is open to new dialog types without touching existing dialog code.</p>
+        <p class="sec-intro">The dialog system handles both simple confirmation dialogs and more complex selection dialogs throughout the title. Buttons register their own behavior callbacks at screen creation time, with no centralized dispatch table. Each button owns its action, so the system is open to new dialog types without touching existing dialog code.</p>
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
@@ -2234,14 +2241,14 @@
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Callback Registration</div>
-                <p>Each button registers its own function when the dialog is created, rather than routing through a central switch. The dialog screen receives a list of button configs at creation time &mdash; label, callback, style &mdash; and builds itself from that description.</p>
+                <p>Each button registers its own function when the dialog is created, rather than routing through a central switch. The dialog screen receives a list of button configs at creation time (label, callback, style) and builds itself from that description.</p>
               </div>
             </div>
             <div class="callout cp">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Simple and Complex Variants</div>
-                <p>The same system handles straightforward confirm/cancel dialogs and multi-option selection dialogs. The selection widget populates based on whatever options are passed in &mdash; one layout accommodates both.</p>
+                <p>The same system handles straightforward confirm/cancel dialogs and multi-option selection dialogs. The selection widget populates based on whatever options are passed in, and one layout accommodates both.</p>
               </div>
             </div>
           </div>
@@ -2256,7 +2263,7 @@
       <div class="container">
         <div class="sec-label">System 05 / 05</div>
         <div class="sec-title">Title Screen</div>
-        <p class="sec-intro">The title screen is the game's launch pad and the first screen a player hits. The original implementation supported a 3D background level loaded at startup, and managed TRC and XR compliance flows during game initialization &mdash; catching certification requirements before the player could reach any content. The visual design changed significantly after I rolled off; the structural behavior remains.</p>
+        <p class="sec-intro">The title screen is the game's launch pad and the first screen a player hits. The original implementation supported a 3D background level loaded at startup. Platform identification and Xbox service integration run during initialization before the title screen becomes interactive, establishing the correct context for whichever platform the game is running on. TRC and XR compliance checks run on top of that foundation. The visual design changed significantly after I rolled off. The structural behavior remains.</p>
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
@@ -2281,14 +2288,14 @@
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Title Screen Navigation</div>
-                <p>The main menu manages state for each option &mdash; Continue is conditionally visible based on whether a save file exists, and New Game clears state before launching the intro flow. Screen lifecycle is tied to the background level: the menu is created after level load and tears down with it on launch.</p>
+                <p>The main menu manages state for each option. Continue is conditionally visible based on whether a save file exists, and New Game clears state before launching the intro flow. Screen lifecycle is tied to the background level: the menu is created after level load and tears down with it on launch.</p>
               </div>
             </div>
             <div class="callout cp">
               <div class="cb"></div>
               <div class="cc">
-                <div class="cl">TRC / XR Compliance Flows</div>
-                <p>Platform certification requirements (controller unplugged, sign-in required, storage unavailable) are caught and handled before the player reaches the main menu. Each condition has a defined dialog and resolution path that plays out before any game content becomes accessible.</p>
+                <div class="cl">Platform ID &amp; Compliance Flows</div>
+                <p>Platform identity is resolved at startup, establishing the correct Xbox service context regardless of which platform the game is running on. TRC and XR compliance checks run after that context is in place, catching certification conditions (controller unplugged, sign-in required, storage unavailable) before the player reaches any game content. Each condition has a defined dialog and resolution path.</p>
               </div>
             </div>
           </div>
@@ -2306,7 +2313,7 @@
       <div class="container">
         <div class="sec-label">Obsidian Entertainment · UE4 · 2019</div>
         <div class="sec-title">The Outer Worlds</div>
-        <p class="alt-intro">I joined The Outer Worlds late in development, in the final stretch before ship. The work here reflects what it looks like to come onto a nearly-finished title and fix the systems that weren't working &mdash; rebuilding input binding from scratch, adding platform compliance dialogs, extending controller support, and building out the weapon tooltip system with full colorblind accessibility.</p>
+        <p class="alt-intro">I joined The Outer Worlds late in development, in the final stretch before ship. The work here reflects what it looks like to come onto a nearly-finished title and fix the systems that weren't working, rebuilding input binding from scratch, adding platform compliance dialogs, extending controller support, and building out the weapon tooltip system with full colorblind accessibility.</p>
       </div>
     </section>
 
@@ -2317,7 +2324,7 @@
       <div class="container">
         <div class="sec-label">System 01 / 04</div>
         <div class="sec-title">Weapon Tooltips</div>
-        <p class="sec-intro">The weapon tooltips carry a lot of information: combat attributes, damage values, narrative description paragraphs, and cost data. Colorblind accessibility is baked in throughout &mdash; not as a settings toggle but as a design constraint, because one of the game directors is severely colorblind. This meant iconography placement and interpretation had to carry meaning that color alone could not. Tooltips scroll vertically for large content, grow horizontally to accommodate larger text sizes, and detect screen edges &mdash; flipping to the opposite side of the inventory item if they would be cut off.</p>
+        <p class="sec-intro">The weapon tooltips carry a lot of information: combat attributes, damage values, narrative description paragraphs, and cost data. Colorblind accessibility is baked in throughout, not as a settings toggle but as a design constraint, because one of the game directors is severely colorblind. This meant iconography placement and interpretation had to carry meaning that color alone could not. Tooltips scroll vertically for large content, grow horizontally to accommodate larger text sizes, and detect screen edges, flipping to the opposite side of the inventory item if they would be cut off.</p>
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
@@ -2335,14 +2342,14 @@
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Scrollable, Growable Layout</div>
-                <p>Tooltips scroll vertically when content exceeds the available height. At larger text sizes they grow horizontally as well, expanding to fit the widest line. Width growth is capped to prevent the tooltip from overtaking the screen &mdash; at maximum width it scrolls instead of growing further.</p>
+                <p>Tooltips scroll vertically when content exceeds the available height. At larger text sizes they grow horizontally as well, expanding to fit the widest line. Width growth is capped to prevent the tooltip from overtaking the screen, and at maximum width it scrolls instead of growing further.</p>
               </div>
             </div>
             <div class="callout ct">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Screen-Edge Detection</div>
-                <p>The tooltip detects when it would extend beyond the screen boundary and flips anchor side &mdash; appearing on the opposite side of the inventory icon rather than being clipped. Works in both horizontal directions independently of tooltip width at the time of display.</p>
+                <p>The tooltip detects when it would extend beyond the screen boundary and flips to the opposite side of the inventory icon rather than being clipped. Works in both horizontal directions independently of tooltip width at the time of display.</p>
               </div>
             </div>
             <div class="callout cp">
@@ -2364,7 +2371,7 @@
       <div class="container">
         <div class="sec-label">System 02 / 04</div>
         <div class="sec-title">Input Binding</div>
-        <p class="sec-intro">The keyboard and controller binding systems were non-functional when I joined the project &mdash; work had been started and abandoned midway. The rewrite supports primary and secondary keyboard bindings, displays all functions a given key performs across different hold and press states, and correctly marks bindings as absent when a function has no keyboard equivalent. The system handles the inherent asymmetry between keyboard multi-function keys and their controller counterparts.</p>
+        <p class="sec-intro">The keyboard and controller binding systems were non-functional when I joined the project. Work had been started and abandoned midway. The rewrite supports primary and secondary keyboard bindings, displays all functions a given key performs across different hold and press states, and correctly marks bindings as absent when a function has no keyboard equivalent. The system handles the inherent asymmetry between keyboard multi-function keys and their controller counterparts.</p>
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
@@ -2402,7 +2409,7 @@
       <div class="container">
         <div class="sec-label">System 03 / 04</div>
         <div class="sec-title">Controller Layout &amp; Profiles</div>
-        <p class="sec-intro">Added controller profiles (preset button layouts) and stick-swap support. The layout display is fully localizable &mdash; all text is rendered separately from the controller diagram imagery. The Outer Worlds has resizable text support, which required every text container in the layout screen to accommodate both height and width expansion for translated strings without overlapping the diagram or clipping content.</p>
+        <p class="sec-intro">Added controller profiles (preset button layouts) and stick-swap support. The layout display is fully localizable, and all text is rendered separately from the controller diagram imagery. The Outer Worlds has resizable text support, which required every text container in the layout screen to accommodate both height and width expansion for translated strings without overlapping the diagram or clipping content.</p>
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
@@ -2418,14 +2425,14 @@
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Controller Profiles</div>
-                <p>Preset button layout options selectable by the player &mdash; the equivalent of preset control schemes seen in most modern action games. Each profile remaps the full button layout; the display updates to reflect the active profile.</p>
+                <p>Preset button layout options selectable by the player, equivalent to the control scheme presets seen in most modern action games. Each profile remaps the full button layout; the display updates to reflect the active profile.</p>
               </div>
             </div>
             <div class="callout cy">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Localizable Diagram</div>
-                <p>Text labels are rendered as separate widgets positioned relative to the diagram, not baked into the image. This means the layout diagram image doesn't need localized variants &mdash; only the label text changes per language, and the diagram scales independently.</p>
+                <p>Text labels are rendered as separate widgets positioned relative to the diagram, not baked into the image. This means the layout diagram image doesn't need localized variants, and only the label text changes per language, and the diagram scales independently.</p>
               </div>
             </div>
           </div>
@@ -2440,7 +2447,7 @@
       <div class="container">
         <div class="sec-label">System 04 / 04</div>
         <div class="sec-title">System Dialogs</div>
-        <p class="sec-intro">Platform compliance dialogs &mdash; controller disconnects, sign-in requirements, storage errors &mdash; were not implemented when I joined and were needed before ship. Each dialog is a standalone widget that is created, queued, and forced to the front of the display stack, pausing the title until dismissed. Dialogs for conditions that cannot be bypassed (such as a controller disconnect when the controller is the only input device) are rendered undismissable until the condition is resolved.</p>
+        <p class="sec-intro">Platform compliance dialogs (controller disconnects, sign-in requirements, storage errors) were not implemented when I joined and were needed before ship. Each dialog is a standalone widget that is created, queued, and forced to the front of the display stack, pausing the title until dismissed. Dialogs for conditions that cannot be bypassed (such as a controller disconnect when the controller is the only input device) are rendered undismissable until the condition is resolved.</p>
         <div class="img-annotated reveal">
           <div class="img-side">
             <div class="img-wrap">
@@ -2456,14 +2463,14 @@
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Queued Display &amp; Title Pause</div>
-                <p>Dialogs are created and added to a queue rather than displayed immediately. The queue shows one at a time, in order, so that multiple simultaneous platform events don't stack on screen. Any system dialog forces a full pause of the title &mdash; gameplay, audio, and all other UI interactions are suspended until the dialog is dismissed.</p>
+                <p>Dialogs are created and added to a queue rather than displayed immediately. The queue shows one at a time, in order, so that multiple simultaneous platform events don't stack on screen. Any system dialog forces a full pause of the title, suspending gameplay, audio, and all other UI interactions until the dialog is dismissed.</p>
               </div>
             </div>
             <div class="callout cp">
               <div class="cb"></div>
               <div class="cc">
                 <div class="cl">Undismissable State</div>
-                <p>When the blocking condition cannot be resolved by the dialog itself (controller unplugged, no alternative input), the dialog is rendered without a dismiss option. It waits for the condition to clear &mdash; controller reconnect, sign-in complete &mdash; and dismisses automatically when it does.</p>
+                <p>When the blocking condition cannot be resolved by the dialog itself (controller unplugged, no alternative input), the dialog is rendered without a dismiss option. It waits for the condition to clear (controller reconnect, sign-in complete) and dismisses automatically when it does.</p>
               </div>
             </div>
           </div>
